@@ -605,7 +605,7 @@ const CHURCH_DATA = {
                 en: "Holy Eucharist",
                 time: "매주 일요일 오전 11:00",
                 duration: "약 1시간 소요",
-                desc: "성공회 전례의 중심인 감사성찬례(Eucharist)입니다. 말씀과 성찬 안에서 예수 그리스도를 만납니다. 세례받은 그리스도인은 누구나 성체를 모실 수 있습니다. 반려동물과 함께 오셨다면 예배 후 신부님께 강복(축복 기도)을 청하셔도 됩니다.",
+                desc: "성공회 전례의 중심인 감사성찬례(Eucharist)입니다. 말씀과 성찬 안에서 예수 그리스도를 만납니다. 세례받은 그리스도인은 누구나 성체를 모실 수 있습니다. 반려동물과 함께 오셨다면 예배 후 사제님께 강복(축복 기도)을 청하셔도 됩니다.",
                 summary: "말씀과 성찬을 나누는 성공회의 주일 예배입니다."
             },
             {
@@ -912,7 +912,7 @@ const CHURCH_DATA = {
             greenchurch: { title: "작은 실천으로 창조세계를 돌봅니다", actions: ["worship", "contact"] },
             links:       { title: "2023년 녹색교회로 선정되었습니다",      actions: ["greenchurch", "worship"] },
             media:       { title: "주일 예배를 마치면 애찬을 함께합니다",     actions: ["newcomer", "community", "worship"] },
-            news:        { title: "예배 순서는 주일 주보에 있습니다",             actions: ["bulletin"] },
+            news:        { title: "예배 순서는 주일 주보에 있습니다",             actions: ["bulletin", "community", "worship"] },
             newcomer:    { title: "예배당은 광명시 아방리에 있습니다",               actions: ["worship", "visit"] },
             smallgroup:  { title: "소그룹 참여는 교회로 문의해 주세요",               actions: ["contact", "community"] },
             sundays:     { title: "교회력을 따라 함께 예배합니다",     actions: ["worship", "newcomer", "visit"] },
