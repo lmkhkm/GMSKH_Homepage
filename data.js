@@ -266,7 +266,7 @@ const CHURCH_DATA = {
             title: "예배 안내"   // 항목을 누르면 예배 안내로 가므로 「보기」 버튼은 두지 않는다(2026-11-29)
         },
         visit: {
-            title: "찾아오시는 길",
+            title: "오시는 길",
             phoneLabel: "전화하기",
             more: "오시는 길"
         }
@@ -611,7 +611,7 @@ const CHURCH_DATA = {
             {
                 id: "children",
                 href: "children.html",
-                summary: "교육관에서 함께 놀고 기도하며 하느님의 사랑을 배웁니다.",
+                summary: "감사성찬례와 같은 시간에 교육관에서 드리는 어린이 예배입니다.",
                 linkLabel: "어린이 예배 안내",
                 title: "어린이 예배",
                 time: "일요일 오전 11:00",
