@@ -1780,9 +1780,6 @@ html.swipe-arrive :is(.home-hero-copy, .home-hero-image, .home-hero-visit) { ani
 }
 .home-worship-row strong {
     font-weight: 700;
-    text-decoration: underline;
-    text-decoration-color: var(--md-outline);
-    text-underline-offset: 0.22em;
 }
 .home-worship-meta,
 .home-worship-summary {
@@ -4296,6 +4293,11 @@ footer {
 }
 .gallery-lb-meta {
     color: #fff;
+}
+/* 글자 칸만 눌림으로 잡히도록 폭을 글자에 맞춘다(빈 영역은 배경으로 닫힌다) */
+.gallery-lb-meta p {
+    width: fit-content;
+    max-width: 100%;
 }
 .gallery-lb-title {
     font-size: 1.05rem;
