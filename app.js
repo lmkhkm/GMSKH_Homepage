@@ -2001,6 +2001,8 @@ const ScrollReveal = {
             '.newcomer-cta',
             '.liturgy-inner-quote',
             '.next-step-cta',
+            // 홈: 섹션 카드가 한 덩어리로 떠오른다. 안쪽 요소를 따로 움직이면 스크롤 중 끊겨 보인다(2026-11-29)
+            '.home main > .section > .container',
         ].forEach(sel => {
             document.querySelectorAll(sel).forEach(el => el.classList.add('reveal'));
         });
@@ -2013,16 +2015,11 @@ const ScrollReveal = {
             { sel: '.mission-marks',  step: 0.07 },
             { sel: '.liturgy-steps',  step: 0.07 },
             { sel: '.resource-grid',  step: 0.07 },
-            // 홈: 섹션 제목이 먼저 오르고 본문 문장·버튼·카드가 하나씩 뒤따른다(2026-11-29)
-            { sel: '#about-brief-content', step: 0.14, start: 1 },
-            { sel: '.home-worship-list', step: 0.1, start: 1 },
-            { sel: '#location-card', step: 0.14, start: 1 },
-            { sel: '#home-end-links', step: 0.05 },
-        ].forEach(({ sel, step, start = 0 }) => {
+        ].forEach(({ sel, step }) => {
             document.querySelectorAll(sel).forEach(container => {
                 Array.from(container.children).forEach((child, i) => {
                     child.classList.add('reveal');
-                    child.style.transitionDelay = `${(i + start) * step}s`;
+                    child.style.transitionDelay = `${i * step}s`;
                 });
             });
         });
@@ -2030,6 +2027,12 @@ const ScrollReveal = {
         // Standalone info-cards not inside a grid
         document.querySelectorAll('.info-card').forEach(el => {
             if (!el.closest('.grid')) el.classList.add('reveal');
+        });
+
+        // 등장 상자 안의 등장 요소는 겹쳐 움직이므로 바깥 하나만 남긴다
+        document.querySelectorAll('.reveal .reveal').forEach(el => {
+            el.classList.remove('reveal');
+            el.style.transitionDelay = '';
         });
 
         const observer = new IntersectionObserver((entries) => {
@@ -2042,7 +2045,20 @@ const ScrollReveal = {
         }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
         signal?.addEventListener('abort', () => observer.disconnect(), { once: true });
 
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        // 스와이프로 넘어오면 새 페이지가 옆에서 밀려 들어온다. 그동안 첫 화면 카드까지 위로 떠오르면
+        // 가로·세로 움직임이 겹쳐 버벅이므로, 첫 화면에 보이는 요소는 바로 보여 주고 아래쪽만 떠오르게 한다.
+        const instant = SwipePageTransition.arrived() ? [] : null;
+        document.querySelectorAll('.reveal').forEach(el => {
+            if (instant && el.getBoundingClientRect().top < window.innerHeight) {
+                el.classList.add('reveal-instant', 'visible');
+                instant.push(el);
+                return;
+            }
+            observer.observe(el);
+        });
+        if (instant?.length) {
+            setTimeout(() => instant.forEach(el => el.classList.remove('reveal-instant')), 400);
+        }
     }
 };
 
@@ -2131,6 +2147,13 @@ const SwipePageTransition = {
         }
     },
 
+    // 스와이프로 막 도착한 페이지인지. pagereveal 전에는 저장된 상태로, 뒤에는 기록한 값으로 판단한다.
+    arrived() {
+        if (this._arrived) return true;
+        if (!window.PageRevealEvent) return false;
+        return this._read()?.to === window.location.href;
+    },
+
     _activate(transition, travel) {
         const style = document.documentElement.style;
         style.setProperty('--menu-swipe-travel', travel + 'px');
@@ -2159,6 +2182,7 @@ const SwipePageTransition = {
             const state = this._read();
             try { sessionStorage.removeItem(this._key); } catch {}
             if (transition && state?.to === window.location.href) {
+                this._arrived = true;
                 transition.types.add(this._type);
                 this._activate(transition, state.travel);
             } else {
@@ -2398,7 +2422,8 @@ const SwipeNavigation = {
         if (!nav.isConnected || dx === 0) return null;
         const selector = onTabs ? 'a[href]' : ':scope > .nav-item > .nav-link';
         const links = Array.from(nav.querySelectorAll(selector));
-        if (onHome) return dx < 0 ? links[0] : null;
+        // 홈과 메뉴는 고리로 이어진다: 홈 ← 왼쪽으로 밀면 첫 메뉴, 오른쪽으로 밀면 마지막 메뉴.
+        if (onHome) return dx < 0 ? links[0] : links[links.length - 1] || null;
         const pending = onTabs && PageSwitch.pendingFile();
         const current = links.findIndex(link => pending
             ? link.getAttribute('href') === pending
@@ -2424,9 +2449,10 @@ const SwipeNavigation = {
                 return dx > 0 ? parent : null;
             }
         }
-        // 첫 메뉴(교회 소개)에서 오른쪽으로 밀면 홈으로 돌아간다. 홈에서 왼쪽으로 밀면 첫 메뉴로 가는 것과 짝.
-        if (!onTabs && current === 0 && dx > 0) return document.querySelector('a.nav-logo[href]');
-        return links[current + (dx < 0 ? 1 : -1)];
+        // 첫 메뉴에서 오른쪽으로, 마지막 메뉴에서 왼쪽으로 밀면 홈으로 돌아가 고리가 닫힌다.
+        const next = links[current + (dx < 0 ? 1 : -1)];
+        if (!onTabs && !next) return document.querySelector('a.nav-logo[href]');
+        return next;
     },
 
     warm() {
