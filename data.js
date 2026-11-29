@@ -1590,7 +1590,7 @@ const CHURCH_DATA = {
     // 사진 갤러리 (gallery.html)
     photoGallery: {
         intro: "예배, 공동체 모임, 교회 풍경 등 광명교회의 순간들을 모았습니다.",
-        categories: ["전체", "예배", "공동체", "교회 풍경"],
+        categories: ["전체", "예배", "어린이 예배", "공동체", "교회 풍경"],
         photos: [
             {
                 id: "p01",
@@ -1665,8 +1665,8 @@ const CHURCH_DATA = {
             {
                 id: "p17",
                 title: "하늘과 들판 위의 교회",
-                desc: "어린이 예배 아이들이 벽에 그린 교회 그림.",
-                category: "공동체",
+                desc: "",
+                category: "어린이 예배",
                 date: "",
                 src: "images/gallery/community/children-mural-church.webp",
                 thumb: "images/gallery/community/children-mural-church-thumb.webp",
@@ -1675,8 +1675,8 @@ const CHURCH_DATA = {
             {
                 id: "p18",
                 title: "천사와 교회를 그린 벽화",
-                desc: "아이들이 직접 색을 골라 붓으로 벽에 그렸습니다.",
-                category: "공동체",
+                desc: "",
+                category: "어린이 예배",
                 date: "",
                 src: "images/gallery/community/children-mural-angel.webp",
                 thumb: "images/gallery/community/children-mural-angel-thumb.webp",
@@ -1684,9 +1684,9 @@ const CHURCH_DATA = {
             },
             {
                 id: "p19",
-                title: "벽에 색을 칠하는 아이",
-                desc: "어린이 예배 아이들이 함께 벽화를 그립니다.",
-                category: "공동체",
+                title: "",
+                desc: "",
+                category: "어린이 예배",
                 date: "",
                 src: "images/gallery/community/children-painting-together.webp",
                 thumb: "images/gallery/community/children-painting-together-thumb.webp",
@@ -1704,9 +1704,9 @@ const CHURCH_DATA = {
             },
             {
                 "id": "children-painting-joy",
-                "title": "붓을 들고 웃는 아이",
+                "title": "",
                 "desc": "",
-                "category": "공동체",
+                "category": "어린이 예배",
                 "date": "",
                 "src": "images/children/painting-joy.webp",
                 "thumb": "images/children/painting-joy-sm.webp",
@@ -1714,9 +1714,9 @@ const CHURCH_DATA = {
             },
             {
                 "id": "children-card-presenting",
-                "title": "사제님께 카드를 전하는 아이들",
+                "title": "",
                 "desc": "",
-                "category": "공동체",
+                "category": "어린이 예배",
                 "date": "",
                 "src": "images/children/card-presenting.webp",
                 "thumb": "images/children/card-presenting-sm.webp",
@@ -1724,9 +1724,9 @@ const CHURCH_DATA = {
             },
             {
                 "id": "children-card-note",
-                "title": "아이들이 쓰고 그린 카드",
+                "title": "",
                 "desc": "",
-                "category": "공동체",
+                "category": "어린이 예배",
                 "date": "",
                 "src": "images/children/card-note.webp",
                 "thumb": "images/children/card-note-sm.webp",
