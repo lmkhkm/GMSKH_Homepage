@@ -371,7 +371,7 @@ const FooterRenderer = {
                         ${services.map(s => `
                         <div class="footer-service-row">
                             <span class="footer-service-label">${s.title}</span>
-                            <span class="footer-service-time">${s.time.replace('매주 일요일 ', '')}</span>
+                            <span class="footer-service-time">${s.time.replace('일요일 ', '')}</span>
                         </div>`).join('')}
                         <div class="footer-info-row footer-info-row--first">
                             <span class="footer-info-label">주소</span>
@@ -531,12 +531,12 @@ const IndexRenderer = {
         const { main, guide: guideText } = CHURCH_DATA.worship;
         const home = CHURCH_DATA.home.worship;
         this._header('worship-header', home);
-        // 오른쪽 칸에는 예배 시각을 보인다. 소요 시간은 설명 줄 끝에 붙인다(2026-11-29 사용자 승인).
+        // 오른쪽 칸에는 예배 시각을 보인다. data.js에 duration이 있으면 설명 줄 끝에 붙인다(2026-11-29 사용자 지시로 감사성찬례·어린이 예배는 제거).
         el.innerHTML = `
             <ul class="home-worship-list">
                 ${main.map(w => {
                     const detail = w.time;
-                    const summary = w.duration ? `${w.summary} ${w.duration}됩니다.` : w.summary;   // 예: 「…주일 예배입니다. 약 1시간 소요됩니다.」
+                    const summary = w.duration ? `${w.summary} ${w.duration}됩니다.` : w.summary;   // 예: 「…주일 예배입니다. 약 1시간 소요됩니다.」(duration이 있을 때만)
                     return `
                         <li><a href="worship.html#${w.id}">
                             <span class="home-worship-row">
@@ -866,7 +866,7 @@ const NewcomerRenderer = {
                     <div class="newcomer-key-facts">
                         <div class="newcomer-key-row">
                             <span class="newcomer-key-label">예배</span>
-                            <span class="newcomer-key-value"><strong>주일 감사성찬례</strong><br>매주 일요일 오전 11:00</span>
+                            <span class="newcomer-key-value"><strong>주일 감사성찬례</strong><br>일요일 오전 11:00</span>
                         </div>
                         <div class="newcomer-key-row">
                             <span class="newcomer-key-label">장소</span>
@@ -1674,9 +1674,6 @@ const PhotoGalleryRenderer = {
                     <button class="photo-item${isPending ? ' photo-item--pending' : ''}"
                             data-category="${p.category}"
                             data-src="${p.src}"
-                            data-title="${p.title}"
-                            data-desc="${p.desc}"
-                            data-date="${p.date}"
                             data-pending="${isPending}"
                             type="button"
                             aria-label="${isPending ? p.title + ' (사진 준비 중)' : p.alt + ' 크게 보기'}">
@@ -1688,8 +1685,6 @@ const PhotoGalleryRenderer = {
                             : `<img src="${p.thumb}" alt="${p.alt}" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} width="480" height="320">
                                <div class="photo-overlay" aria-hidden="true">
                                    <span class="photo-cat-badge">${p.category}</span>
-                                   <p class="photo-caption">${p.title}</p>
-                                   ${p.date ? `<p class="photo-date">${p.date}</p>` : ''}
                                </div>`
                         }
                     </button>`;
@@ -1723,9 +1718,6 @@ const PhotoGalleryRenderer = {
         const lb      = document.getElementById('gallery-lightbox');
         if (!lb) return;
         const lbImg   = lb.querySelector('.gallery-lb-img');
-        const lbTitle = lb.querySelector('.gallery-lb-title');
-        const lbDesc  = lb.querySelector('.gallery-lb-desc');
-        const lbDate  = lb.querySelector('.gallery-lb-date');
         const lbClose = lb.querySelector('.gallery-lb-close');
 
         // 닫은 뒤 키보드 사용자가 보던 사진으로 돌아오도록 연 항목을 기억한다.
@@ -1734,9 +1726,6 @@ const PhotoGalleryRenderer = {
             opener = item;
             lbImg.src      = item.dataset.src;
             lbImg.alt      = item.querySelector('img').alt;
-            lbTitle.textContent = item.dataset.title;
-            lbDesc.textContent  = item.dataset.desc;
-            lbDate.textContent  = item.dataset.date || '';
             lb.classList.add('is-open');
             document.body.style.overflow = 'hidden';
             lbClose.focus();
@@ -1754,7 +1743,7 @@ const PhotoGalleryRenderer = {
         lbClose.addEventListener('click', closeLb);
         // 사진·설명 글자·닫기 버튼이 아닌 곳(빈 배경, 안쪽 여백)을 누르면 닫는다
         lb.addEventListener('click', e => {
-            if (!e.target.closest('.gallery-lb-img, .gallery-lb-meta p, .gallery-lb-close')) closeLb();
+            if (!e.target.closest('.gallery-lb-img, .gallery-lb-close')) closeLb();
         });
         document.addEventListener('keydown', e => {
             if (!lb.classList.contains('is-open')) return;

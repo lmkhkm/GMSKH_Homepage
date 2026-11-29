@@ -102,7 +102,7 @@ const CHURCH_DATA = {
         slogan: "모든 생명을 환대하는 교회",
         vision: "하느님 나라를 살아가는 사랑의 공동체",
         diocese: "대한성공회 서울교구 서부교무구",
-        aboutLead: "성공회 기도서로 예배하는 녹색교회입니다. 주일 예배를 마치면 비건 음식을 곁들인 애찬을 함께합니다.",
+        aboutLead: "성공회 기도서로 예배하는 녹색교회입니다.<br>주일 예배를 마친 뒤에는 비건 음식을 곁들인 <span class=\"about-brief-tail\">애찬을 함께 나눕니다.</span>",
         award: { year: "2023", title: "녹색교회 선정", org: "기독교환경운동연대", href: "greenchurch.html#press", newsUrl: "https://www.newsis.com/view/NISX20230515_0002303502" },
         established: "1990년 2월 11일",
         address: "경기도 광명시 아방리 2길 10",
@@ -604,8 +604,7 @@ const CHURCH_DATA = {
                 id: "main",
                 title: "주일 감사성찬례",
                 en: "Holy Eucharist",
-                time: "매주 일요일 오전 11:00",
-                duration: "약 1시간 소요",
+                time: "일요일 오전 11:00",
                 desc: "성공회 전례의 중심인 감사성찬례(Eucharist)입니다. 말씀과 성찬 안에서 예수 그리스도를 만납니다. 세례받은 그리스도인은 누구나 성체를 모실 수 있습니다. 반려동물과 함께 오셨다면 예배 후 사제님께 강복(축복 기도)을 청하셔도 됩니다.",
                 summary: "말씀과 성찬을 나누는 성공회의 주일 예배입니다."
             },
@@ -615,7 +614,7 @@ const CHURCH_DATA = {
                 summary: "함께 놀고 기도하며 하느님의 사랑을 배웁니다.",
                 linkLabel: "어린이 예배 안내",
                 title: "어린이 예배",
-                time: "매주 일요일 오전 11:00",
+                time: "일요일 오전 11:00",
                 desc: "교육관에서 드리는 어린이 예배입니다. 성공회 전례를 어린이 눈높이에 맞게 풀어서 드립니다."
             }
         ],
