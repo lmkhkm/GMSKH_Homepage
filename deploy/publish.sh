@@ -13,7 +13,7 @@
 # 위험하기 때문에, 저장소와 문서 루트를 분리합니다.
 #
 # 수동 실행:  sudo /srv/gmchurch/deploy/publish.sh
-# 자동 실행:  systemd 타이머가 2시간마다, 주일 10:00~11:10에는 10분마다 호출합니다
+# 자동 실행:  systemd 타이머가 2시간마다, 주일에는 하루 종일 5분마다 호출합니다
 
 set -euo pipefail
 
