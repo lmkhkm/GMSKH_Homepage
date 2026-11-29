@@ -8,7 +8,7 @@ GitHub (lmkhkm/GMSKH_Homepage)
         │  push
         ▼
   [ main 브랜치 ]
-        │  서버가 2시간마다 git fetch (주일 10:00~11:10은 10분마다)
+        │  서버가 2시간마다 git fetch (주일은 하루 종일 5분마다)
         ▼
 NCP 서버 /srv/gmchurch  ──rsync──▶  /var/www/gmchurch  ──▶  nginx  ──▶  방문자
 ```
@@ -136,7 +136,7 @@ chmod +x setup-server.sh
 2. 저장소를 `/srv/gmchurch` 에 clone
 3. nginx 설정 배치 (도메인 자동 치환)
 4. 웹에 공개할 파일만 골라 `/var/www/gmchurch` 로 복사
-5. **2시간마다(주일 10:00~11:10은 10분마다) git 을 확인해서 자동 배포하는 systemd 타이머 등록**
+5. **2시간마다(주일은 하루 종일 5분마다) git 을 확인해서 자동 배포하는 systemd 타이머 등록**
 6. 도메인이 이미 서버를 가리키고 있으면 HTTPS 인증서까지 자동 발급
 
 여러 번 실행해도 안전합니다.
@@ -223,8 +223,8 @@ CSP(`Content-Security-Policy`)는 Cloudflare Web Analytics·jsDelivr 글꼴·Aba
 지금까지 하던 것과 똑같습니다. `data.js` 를 고쳐서 `main` 에 push 하면
 서버가 **최대 2시간 안에** 알아서 받아갑니다.
 
-주일 아침은 주보가 올라오므로 **10:00부터 11:10까지 10분마다** 확인합니다
-(한국시간 기준, 10:00·10:10·…·11:10 모두 8번). 주보를 그 사이에 올리면 10분 안에 반영됩니다.
+주일은 주보·교회소식이 수시로 올라오므로 **하루 종일 5분마다** 확인합니다
+(한국시간 기준, 00:00·00:05·…·23:55 모두 288번). 주일에는 언제 올려도 5분 안에 반영됩니다.
 
 ### 타이머 주기 바꾸기
 
@@ -326,7 +326,7 @@ deploy/
 ├── publish.sh                 git → 문서 루트 반영 (타이머가 호출)
 ├── nginx-gmchurch.conf        nginx 사이트 설정
 ├── gmchurch-publish.service   systemd 서비스
-└── gmchurch-publish.timer     systemd 타이머 (2시간 간격, 주일 10:00~11:10은 10분 간격)
+└── gmchurch-publish.timer     systemd 타이머 (2시간 간격, 주일은 하루 종일 5분 간격)
 
 scripts/
 └── set-site-url.js            사이트 절대주소 일괄 변경
