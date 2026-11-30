@@ -1926,7 +1926,7 @@ const CHURCH_DATA = {
             items: [
                 { label: "인사말",         href: "newcomer.html#newcomer" },
                 { label: "참여 안내",      href: "newcomer.html#firsttime" },
-                { label: "성공회 전례란?", href: "newcomer.html#liturgy" },
+                { label: "성공회 전례",   href: "newcomer.html#liturgy" },
                 { label: "전례 공간 안내", href: "newcomer.html#worship-space" },
                 { label: "영성체 안내",    href: "newcomer.html#communion" },
                 { label: "자주 묻는 질문", href: "faq.html" },

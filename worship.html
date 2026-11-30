@@ -31,7 +31,7 @@
     <link rel="preload" href="fonts/pretendard/woff2/PretendardVariable.subset.90.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
     <link rel="preload" href="fonts/pretendard/woff2/PretendardVariable.subset.89.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
     <link rel="preload" href="fonts/brand-serif.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=524377d">
+    <link rel="stylesheet" href="style.css?v=63a91c0">
     <script>
         try {
             if (sessionStorage.getItem('menu-swipe-transition')) {
@@ -62,6 +62,16 @@
             </picture>
         </div>
     </div>
+
+    <!-- ── 섹션 내비게이션 (sticky) ──────────────────────── -->
+    <nav class="gc-page-nav" aria-label="예배 섹션 이동">
+        <div class="container">
+            <a href="#eucharist-order" class="gc-nav-link" data-worship-section="eucharist-order">감사성찬례 순서</a>
+            <a href="#bcp-hymnal" class="gc-nav-link" data-worship-section="bcp-hymnal">공동기도서와 성가</a>
+            <a href="#daily-office" class="gc-nav-link" data-worship-section="daily-office">성무일과(매일기도)</a>
+            <a href="#resources" class="gc-nav-link" data-worship-section="resources">예배 자료</a>
+        </div>
+    </nav>
 
     <!-- ── 예배 안내 ────────────────────────────────────────── -->
     <section class="section" id="services-section">
@@ -105,8 +115,8 @@
 
     <footer id="main-footer"></footer>
 
-    <script src="data.js?v=524377d" defer></script>
-    <script src="app.js?v=524377d" defer></script>
+    <script src="data.js?v=63a91c0" defer></script>
+    <script src="app.js?v=63a91c0" defer></script>
     <span id="swipe-ready" hidden></span>
 </body>
 </html>

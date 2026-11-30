@@ -1855,10 +1855,9 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 @media (max-width: 460px) {
     #main-footer .footer-inner {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.5rem 1.25rem;
+        column-gap: 1.25rem;
     }
     #main-footer .footer-col:nth-child(-n+2) { grid-column: 1 / -1; }
-    .home #main-footer .footer-inner { margin-bottom: 1.5rem; }
 }
 
 
@@ -3249,6 +3248,34 @@ footer {
 .footer-bottom-links a { white-space: nowrap; }   /* 좁은 화면에서 '봉헌/안내'처럼 단어 중간이 끊기지 않게 */
 .footer-privacy-link { color: inherit; transition: opacity var(--dur); display: inline-block; padding: 0.4rem 0; }
 .footer-privacy-link:hover { opacity: 1; }
+
+/* 공통 푸터: 장식보다 정보 위계와 정렬을 우선한다. */
+#main-footer { padding: clamp(1.5rem, 4vw, 3rem) 0 clamp(1.25rem, 2.5vw, 2rem); }
+#main-footer .footer-inner { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.25fr) repeat(2, minmax(0, 0.85fr)); gap: 1.75rem; margin-bottom: 1.5rem; }
+#main-footer .footer-col { min-width: 0; }
+#main-footer .footer-col h2 { font-size: var(--fs-sm); letter-spacing: 0; margin-bottom: 0.65rem; }
+#main-footer .footer-brand { margin-bottom: 0.65rem; }
+#main-footer .footer-brand-slogan { font-style: normal; line-height: 1.55; margin-bottom: 0.4rem; color: var(--text); }
+#main-footer .footer-brand-meta { line-height: 1.6; }
+#main-footer .footer-service-summary { display: grid; gap: 0.2rem; }
+#main-footer .footer-service-summary .footer-service-time { font-size: var(--fs-body); line-height: 1.4; }
+#main-footer .footer-service-summary .footer-service-label { font-size: var(--fs-sm); line-height: 1.5; }
+#main-footer .footer-service-row, #main-footer .footer-col .footer-ext-link { border-bottom: 0; }
+#main-footer .footer-info-row--first { margin-top: 0.7rem; }
+#main-footer .footer-info-row { align-items: center; padding-block: 0; gap: 0.55rem; }
+#main-footer .footer-info-label { padding: 0; letter-spacing: 0; }
+#main-footer .footer-info-link { align-items: center; min-width: 0; overflow-wrap: anywhere; }
+#main-footer .footer-col .footer-ext-link { min-height: 36px; padding-block: 0.25rem; }
+#main-footer .footer-bottom { padding-top: 0.75rem; gap: 0.5rem; }
+#main-footer .footer-visitors { font-size: var(--fs-label); color: var(--text-muted); white-space: normal; }
+#main-footer .footer-visitors[hidden] { display: none; }
+@media (max-width: 900px) {
+    #main-footer .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+}
+@media (max-width: 460px) {
+    #main-footer .footer-inner { row-gap: 1.15rem; margin-bottom: 1rem; }
+    #main-footer .footer-col:nth-child(-n+2) { grid-column: 1 / -1; }
+}
 
 /* ── Utilities ───────────────────────────────────────────── */
 .text-muted { color: var(--text-muted); }
@@ -5365,8 +5392,33 @@ mark { background: var(--gold-bg); color: var(--heading); padding: 0 0.1em; bord
     .next-step-cta { padding: 2.5rem 0; }
 
     /* 푸터 */
-    footer { padding: 2.5rem 0 2rem; }
-    .footer-inner { margin-bottom: 2rem; gap: 2rem; }
+    footer { padding: 1.5rem 0 1.25rem; }
+    .footer-inner { margin-bottom: 1rem; gap: 1rem 1.25rem; }
+    .footer-brand { margin-bottom: 0.55rem; }
+    .footer-col .footer-brand-slogan { margin-bottom: 0.35rem; }
+    .footer-col .footer-brand-meta { line-height: 1.6; }
+    .footer-col h2 { margin-bottom: 0.4rem; }
+    .footer-service-row { padding-block: 0.35rem; }
+    .footer-info-row--first { margin-top: 0.25rem; }
+    .footer-info-row { align-items: center; padding-block: 0; }
+    .footer-info-label { padding-top: 0; }
+    #main-footer .footer-info-link { align-items: center; padding-block: 0; }
+    .footer-bottom { padding-top: 0.75rem; }
+    /* 모바일 푸터: 정보 위계와 시각적 리듬을 정리한다. */
+    #main-footer .footer-inner { row-gap: 1rem; }
+    #main-footer .footer-col h2 { font-size: var(--fs-sm); letter-spacing: 0; margin-bottom: 0.35rem; }
+    #main-footer .footer-brand-slogan { font-style: normal; line-height: 1.55; }
+    #main-footer .footer-service-row { border-bottom: 0; gap: 0.5rem; }
+    #main-footer .footer-col .footer-ext-link { border-bottom: 0; padding-block: 0.25rem; min-height: 36px; }
+    #main-footer .footer-info-label { letter-spacing: 0; }
+    #main-footer .footer-info-link { min-width: 0; min-height: 36px; overflow-wrap: anywhere; }
+    #main-footer .footer-bottom { gap: 0.25rem; }
+    #main-footer .footer-bottom-links { column-gap: 0.85rem; }
+    #main-footer .footer-privacy-link { min-height: 36px; }
+}
+#main-footer a:focus-visible {
+    outline: 2px solid var(--md-primary);
+    outline-offset: 2px;
 }
 
 /* 홈 '처음 오셨나요?' 카드 — 선 아이콘, 모바일은 2×2 타일(설명 생략)로 세로 길이를 줄인다 */
