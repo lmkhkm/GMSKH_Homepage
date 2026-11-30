@@ -144,14 +144,18 @@ const NavRenderer = {
 
         const items = CHURCH_DATA.navigation.map((item, index) => {
             const isActive = item.href === activeHref;
+            // 하위 메뉴는 모두 드롭다운에 보인다. 하위 메뉴가 없으면 화살표도 두지 않는다.
+            const subs = item.items || [];
+            const link = `<a href="${item.href}" class="nav-link${isActive ? ' active' : ''}"${isActive ? ' aria-current="page"' : ''}>${item.label}</a>`;
+            if (!subs.length) return `<li class="nav-item">${link}</li>`;
             return `
             <li class="nav-item has-dropdown">
-                <a href="${item.href}" class="nav-link${isActive ? ' active' : ''}"${isActive ? ' aria-current="page"' : ''}>${item.label}</a>
+                ${link}
                 <button class="nav-chevron" aria-label="${item.label} 하위 메뉴" aria-expanded="false" aria-controls="nav-submenu-${index}">
                     <svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
                 <ul class="dropdown" id="nav-submenu-${index}">
-                    ${item.items.map(sub =>
+                    ${subs.map(sub =>
                         `<li><a href="${sub.href}">${sub.label}${sub.badge ? ` <span class="nav-badge">${sub.badge}</span>` : ''}</a></li>`
                     ).join('')}
                 </ul>
@@ -350,6 +354,7 @@ const FooterRenderer = {
         const services = worship.main;
         const resources = worship.resources || [];
         const worshipNavLabel = (navigation.find(n => n.href === 'worship.html') || {}).label || '예배와 기도';
+        const commonServiceTime = services.length > 1 && services.every(s => s.time === services[0].time) ? services[0].time : null;
         footer.innerHTML = `
             <div class="container">
                 <div class="footer-inner">
@@ -363,15 +368,19 @@ const FooterRenderer = {
                                 <span class="footer-brand-sub">${info.tagline}</span>
                             </div>
                         </div>
-                        <p class="footer-brand-slogan">"${info.slogan}"</p>
+                        <p class="footer-brand-slogan">${info.slogan}</p>
                         <p class="footer-brand-meta">${info.subName} · 설립 ${info.established}<br>${clergy[0].name} ${clergy[0].title.split('·')[0].trim()}</p>
                     </div>
                     <div class="footer-col footer-practical">
                         <h2>${worshipNavLabel}</h2>
-                        ${services.map(s => `
+                        ${commonServiceTime ? `
+                        <div class="footer-service-summary">
+                            <strong class="footer-service-time">${commonServiceTime.replace('일요일 ', '주일 ')}</strong>
+                            <span class="footer-service-label">${services.map(s => s.title.replace(/^주일 /, '')).join(' · ')}</span>
+                        </div>` : services.map(s => `
                         <div class="footer-service-row">
                             <span class="footer-service-label">${s.title}</span>
-                            <span class="footer-service-time">${s.time.replace('일요일 ', '')}</span>
+                            <span class="footer-service-time">${s.time}</span>
                         </div>`).join('')}
                         <div class="footer-info-row footer-info-row--first">
                             <span class="footer-info-label">주소</span>
@@ -388,7 +397,7 @@ const FooterRenderer = {
                     </div>
                     <div class="footer-col">
                         <h2>채널</h2>
-                        <a href="${sns.youtube}"           target="_blank" rel="noopener" class="footer-ext-link">유튜브 채널</a>
+                        <a href="${sns.youtube}"           target="_blank" rel="noopener" class="footer-ext-link">유튜브</a>
                         <a href="${sns.instagram}"         target="_blank" rel="noopener" class="footer-ext-link">인스타그램</a>
                         <a href="${sns['naver blog']}"     target="_blank" rel="noopener" class="footer-ext-link">네이버 블로그</a>
                     </div>
@@ -4071,6 +4080,9 @@ const App = {
         run('NewsRenderer', () => NewsRenderer.render());
         run('SermonsRenderer', () => SermonsRenderer.render(signal));
         run('SundaysRenderer', () => SundaysRenderer.render(signal));
+        run('NewcomerSectionNav', () => AboutNavRenderer.bindSpy(document.querySelectorAll('[data-newcomer-section]'), 'newcomerSection', signal));
+        run('VisitSectionNav', () => AboutNavRenderer.bindSpy(document.querySelectorAll('[data-visit-section]'), 'visitSection', signal));
+        run('WorshipSectionNav', () => AboutNavRenderer.bindSpy(document.querySelectorAll('[data-worship-section]'), 'worshipSection', signal));
         run('NextStepRenderer', () => NextStepRenderer.render());
         run('MoreToggle', () => MoreToggle.render());
         run('SermonReading', () => SermonReading.render(signal));
@@ -4094,8 +4106,11 @@ const App = {
         }
         const navH = parseInt(getComputedStyle(document.documentElement)
             .getPropertyValue('--nav-h')) || 64;
+        // 쪽 안 목차(gc-page-nav)가 머리글 아래에 붙어 있으면 그 높이만큼 더 띄운다. 가로 목차가 아닌 사이드 목차는 그대로 둔다.
+        const subNav = document.querySelector('.gc-page-nav');
+        const subH = subNav && getComputedStyle(subNav).position === 'sticky' ? subNav.getBoundingClientRect().height : 0;
         window.scrollTo({
-            top: el.getBoundingClientRect().top + window.scrollY - navH - 16,
+            top: el.getBoundingClientRect().top + window.scrollY - navH - subH - 16,
             behavior: scrollBehavior()
         });
     },
