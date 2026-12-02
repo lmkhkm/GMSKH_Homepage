@@ -23,6 +23,19 @@ function archMarkSVG({ fill = 'currentColor', cls = '' } = {}) {
     return `<svg viewBox="0 0 40 54"${klass} aria-hidden="true" focusable="false"><path d="${ARCH_MARK_PATH}" fill="${fill}"/></svg>`;
 }
 
+function brandLockup() {
+    const { name, tagline } = CHURCH_DATA.info;
+    return `
+        <span class="nav-logo-mark" aria-hidden="true">
+            ${archMarkSVG()}
+        </span>
+        <span class="nav-logo-text">
+            <span class="nav-logo-name">${name}</span>
+            <span class="nav-logo-sub">${tagline}</span>
+        </span>
+    `;
+}
+
 /* 아이콘 팩 — images/icons.svg 심볼. 스프라이트 캐시는 app.js와 같은 ?v=로 함께 갱신한다 */
 let iconSprite = null;
 function icon(name) {
@@ -165,14 +178,8 @@ const NavRenderer = {
 
         nav.innerHTML = `
             <div class="container nav-inner">
-                <a href="index.html" class="nav-logo">
-                    <span class="nav-logo-mark" aria-hidden="true">
-                        ${archMarkSVG()}
-                    </span>
-                    <span class="nav-logo-text">
-                        <span class="nav-logo-name">${CHURCH_DATA.info.name}</span>
-                        <span class="nav-logo-sub">${CHURCH_DATA.info.tagline}</span>
-                    </span>
+                <a href="index.html" class="nav-logo" aria-label="${CHURCH_DATA.info.name}">
+                    ${brandLockup()}
                 </a>
                 <ul class="nav-menu" id="nav-menu">${items}</ul>
                 <div class="nav-actions">
@@ -356,26 +363,18 @@ const FooterRenderer = {
             <div class="container">
                 <div class="footer-inner">
                     <div class="footer-col">
-                        <div class="footer-brand">
-                            <span class="footer-logo-mark" aria-hidden="true">
-                                ${archMarkSVG()}
-                            </span>
-                            <div>
-                                <strong class="footer-brand-name">${info.name}</strong>
-                                <span class="footer-brand-sub">${info.tagline}</span>
-                            </div>
-                        </div>
+                        <div class="nav-logo footer-brand">${brandLockup()}</div>
                         <p class="footer-brand-slogan">${info.slogan}</p>
                         <p class="footer-brand-meta">${info.subName} · 설립 ${info.established}<br>${clergy[0].name} ${clergy[0].title.split('·')[0].trim()}</p>
                     </div>
-                    <div class="footer-col footer-practical">
-                        <h2>연락처</h2>
+                    <div class="footer-col">
+                        <h2>위치와 문의</h2>
                         <div class="footer-info-row">
-                            <span class="footer-info-label">주소</span>
+                            <span class="footer-info-label">${icon('map')} 오시는 길</span>
                             <a href="${MapHelper.naverUrl}" target="_blank" rel="noopener" class="footer-info-link footer-addr-link">${info.addressShort}</a>
                         </div>
                         <div class="footer-info-row">
-                            <span class="footer-info-label">전화</span>
+                            <span class="footer-info-label">${icon('phone')} 전화</span>
                             <a href="tel:${info.phone}" class="footer-info-link footer-addr-link">${info.phone}</a>
                         </div>
                     </div>
@@ -395,7 +394,7 @@ const FooterRenderer = {
                     <nav class="footer-bottom-links" aria-label="하단 안내">
                         <a href="giving.html" class="footer-privacy-link">헌금 안내</a>
                         <a href="clergy.html#logo-intro" class="footer-privacy-link">로고 소개</a>
-                        <a href="clergy.html#press" class="footer-privacy-link">언론 보도</a>
+                        <a href="press.html" class="footer-privacy-link">언론보도</a>
                         <a href="privacy.html" class="footer-privacy-link">개인정보 처리방침</a>
                     </nav>
                 </div>
@@ -1231,22 +1230,14 @@ const ClergyRenderer = {
         this._clergy();
         this._philosophy();
         this._logo();
+        this._anglicanSymbol();
     },
 
     _logo() {
         const el = document.getElementById('logo-content');
         if (!el || !CHURCH_DATA.logo) return;
-        const { eyebrow, title, church, anglican } = CHURCH_DATA.logo;
+        const { eyebrow, title, church } = CHURCH_DATA.logo;
         const { info } = CHURCH_DATA;
-
-        const elementsHtml = list => list && list.length ? `
-            <div class="logo-elements">
-                ${list.map(e => `
-                    <div class="logo-element-item">
-                        <p class="logo-element-label">${e.label}</p>
-                        <p class="logo-element-desc">${e.desc}</p>
-                    </div>`).join('')}
-            </div>` : '';
 
         // 교회 로고 '열린 빛' — 시안과 같은 가로형 조합(마크 + 워드마크)
         const churchHtml = church ? `
@@ -1271,35 +1262,8 @@ const ClergyRenderer = {
                 </div>
                 <div class="logo-meaning">
                     ${church.desc.map(d => `<p class="logo-desc">${d}</p>`).join('')}
-                    ${elementsHtml(church.elements)}
+                    ${this._logoElements(church.elements)}
                 </div>
-            </div>` : '';
-
-        // 세계성공회 상징 — 캔터베리 십자가
-        const a = anglican;
-        const anglicanHtml = a ? `
-            <div class="logo-anglican">
-                <p class="section-eyebrow">${a.lead}</p>
-                <h3 class="logo-anglican-title">${a.title}</h3>
-                <div class="logo-intro-grid">
-                    <div class="logo-display">
-                        <div class="logo-badge logo-badge--sm">
-                            <svg viewBox="0 0 64 64" role="img" aria-label="캔터베리 십자가">
-                                <path d="${CANTERBURY_CROSS_PATH}" fill="#ffffff" fill-rule="evenodd"/>
-                            </svg>
-                        </div>
-                        <p class="logo-subtitle">${a.subtitle}</p>
-                    </div>
-                    <div class="logo-meaning">
-                        <p class="logo-desc">${a.desc}</p>
-                        ${a.history ? `<p class="logo-history">${a.history}</p>` : ''}
-                        ${elementsHtml(a.elements)}
-                    </div>
-                </div>
-                ${a.refs && a.refs.length ? `
-                <ol class="logo-refs">
-                    ${a.refs.map((r, i) => `<li class="logo-ref-item"><span class="logo-ref-num" aria-hidden="true">${i + 1}</span><span class="logo-ref-text">${r}</span></li>`).join('')}
-                </ol>` : ''}
             </div>` : '';
 
         el.innerHTML = `
@@ -1308,8 +1272,48 @@ const ClergyRenderer = {
                 <h2 class="section-title">${title}</h2>
             </div>
             ${churchHtml}
-            ${anglicanHtml}
         `;
+    },
+
+    _anglicanSymbol() {
+        // 세계성공회 상징 — 캔터베리 십자가
+        const el = document.getElementById('anglican-symbol');
+        const a = CHURCH_DATA.logo?.anglican;
+        if (!el || !a) return;
+        el.innerHTML = `
+            <div class="logo-anglican">
+                <div class="logo-anglican-heading">
+                    <div class="logo-badge logo-badge--sm" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" focusable="false">
+                            <path d="${CANTERBURY_CROSS_PATH}" fill="#ffffff" fill-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="section-eyebrow">${a.lead}</p>
+                        <h3 class="logo-anglican-title">${a.title}</h3>
+                    </div>
+                </div>
+                <div class="logo-meaning">
+                    <p class="logo-desc">${a.desc}</p>
+                    ${a.history ? `<p class="logo-history">${a.history}</p>` : ''}
+                    ${this._logoElements(a.elements)}
+                </div>
+                ${a.refs && a.refs.length ? `
+                <ol class="logo-refs">
+                    ${a.refs.map((r, i) => `<li class="logo-ref-item"><span class="logo-ref-num" aria-hidden="true">${i + 1}</span><span class="logo-ref-text">${r}</span></li>`).join('')}
+                </ol>` : ''}
+            </div>`;
+    },
+
+    _logoElements(list) {
+        return list && list.length ? `
+            <div class="logo-elements">
+                ${list.map(e => `
+                    <div class="logo-element-item">
+                        <p class="logo-element-label">${e.label}</p>
+                        <p class="logo-element-desc">${e.desc}</p>
+                    </div>`).join('')}
+            </div>` : '';
     },
 
     _clergy() {
@@ -1469,7 +1473,17 @@ const AboutNavRenderer = {
                 </div>
             </nav>`;
 
-        this.bindSpy(host.querySelectorAll('[data-about-section]'), 'aboutSection', signal);
+        const track = host.querySelector('.container');
+        this.bindSpy(track.querySelectorAll('[data-about-section]'), 'aboutSection', signal, active => {
+            track.querySelector('[aria-current]')?.removeAttribute('aria-current');
+            if (!active) return;
+            active.setAttribute('aria-current', 'location');
+            if (track.scrollWidth <= track.clientWidth) return;
+            const { left, right } = active.getBoundingClientRect();
+            const bounds = track.getBoundingClientRect();
+            if (left < bounds.left) track.scrollLeft += left - bounds.left;
+            else if (right > bounds.right) track.scrollLeft += right - bounds.right;
+        });
     },
 
     // 현재 보고 있는 섹션을 내비에서 강조 (greenchurch 섹션 내비와 동일 방식)
@@ -1511,13 +1525,9 @@ const MediaRenderer = {
     render() {
         const el = document.getElementById('media-full');
         if (!el || !CHURCH_DATA.media) return;
-        const { intro, channelUrl, videos, shorts } = CHURCH_DATA.media;
+        const { channelUrl, videos, shorts } = CHURCH_DATA.media;
 
         el.innerHTML = `
-            <div class="section-header section-header--intro">
-                <h2 class="sr-only">영상</h2>
-                <p class="section-sub">${intro}</p>
-            </div>
             <div class="video-grid">
                 ${videos.map(v => `
                     <a class="video-card" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer">
@@ -1607,7 +1617,7 @@ const MediaRenderer = {
 };
 
 /* ── MediaHubRenderer ────────────────────────────────────── */
-/* 미디어·자료 허브(media.html)의 섹션 카드 — data.media.hub.cards 기준 */
+/* 미디어 허브(media.html)의 섹션 카드 — data.media.hub.cards 기준 */
 const MediaHubRenderer = {
     render() {
         const el = document.getElementById('media-hub');
@@ -1632,20 +1642,17 @@ const PhotoGalleryRenderer = {
     render(signal) {
         const el = document.getElementById('gallery-full');
         if (!el || !CHURCH_DATA.photoGallery) return;
-        const { intro, badge, note, categories, photos } = CHURCH_DATA.photoGallery;
+        const { badge, note, categories, photos } = CHURCH_DATA.photoGallery;
 
         el.innerHTML = `
             ${badge ? `
             <div class="draft-banner">
                 <span class="draft-badge">${badge}</span>${note}
             </div>` : ''}
-            <div class="section-header section-header--intro">
-                <p class="section-sub">${intro}</p>
-            </div>
             <div class="photo-filters" role="group" aria-label="사진 분류 필터">
                 ${categories.map((c, i) => `
                     <button class="photo-filter-btn${i === 0 ? ' is-active' : ''}"
-                            data-filter="${c}" aria-pressed="${i === 0}" type="button">${c}</button>
+                            data-filter="${c}" aria-pressed="${i === 0}" type="button"><span>${c}</span></button>
                 `).join('')}
             </div>
             <div class="photo-grid" id="photo-grid-items">
@@ -1671,7 +1678,7 @@ const PhotoGalleryRenderer = {
                     </button>`;
                 }).join('')}
             </div>
-            <p class="photo-count" id="photo-count-text">${photos.length}장</p>
+            <p class="photo-count" id="photo-count-text" role="status">${photos.length}장</p>
         `;
 
         const grid    = el.querySelector('#photo-grid-items');
@@ -1793,30 +1800,19 @@ const PressRenderer = {
         const el = document.getElementById('press-table');
         if (!el || !CHURCH_DATA.press) return;
 
-        const groups = [];
-        const seen = {};
-        CHURCH_DATA.press.forEach(p => {
-            const cat = p.category || '기타';
-            if (!seen[cat]) { seen[cat] = []; groups.push({ cat, items: seen[cat] }); }
-            seen[cat].push(p);
-        });
-
-        el.innerHTML = groups.map(g => `
-            <div class="press-category">
-                <h3 class="press-category-title">${g.cat}</h3>
-                <ul class="press-list">
-                    ${g.items.map(p => `
-                        <li class="press-item">
-                            <span class="press-year">${p.year}</span>
-                            <div class="press-main">
-                                <a href="${p.url}" target="_blank" rel="noopener" class="press-link">${p.title}</a>
-                                <span class="press-meta">${p.media} · ${p.date}</span>
-                            </div>
-                        </li>
-                    `).join('')}
-                </ul>
-            </div>
-        `).join('');
+        const articles = [...CHURCH_DATA.press].sort((a, b) => b.date.localeCompare(a.date));
+        el.innerHTML = `
+            <ul class="press-list">
+                ${articles.map(article => `
+                    <li class="press-item">
+                        <div class="press-main">
+                            <a href="${article.url}" target="_blank" rel="noopener" class="press-link">${article.title}</a>
+                            <span class="press-meta">${article.media} · ${article.date}</span>
+                        </div>
+                    </li>
+                `).join('')}
+            </ul>
+        `;
     }
 };
 
@@ -1905,7 +1901,7 @@ const SermonHighlight = {
 const MoreToggle = {
     _TARGETS: [
         { sel: '.clergy-card .bio-section', keep: 0, label: '주요 이력 보기' },
-        { sel: '#logo-content .logo-anglican', keep: 1, label: '캔터베리 십자가 설명 보기' },
+        { sel: '#anglican-symbol .logo-anglican', keep: 1, label: '캔터베리 십자가 설명 보기' },
         { sel: '#worship-bcp .anglican-body', keep: 2, label: '공동기도서와 성가 더 보기' },
         { sel: '#sundays-special .grid', items: 6, label: '특별 주일 더 보기' },
     ],
@@ -4096,7 +4092,9 @@ const App = {
             .getPropertyValue('--nav-h')) || 64;
         // 쪽 안 목차(gc-page-nav)가 머리글 아래에 붙어 있으면 그 높이만큼 더 띄운다. 가로 목차가 아닌 사이드 목차는 그대로 둔다.
         const subNav = document.querySelector('.gc-page-nav');
-        const subH = subNav && getComputedStyle(subNav).position === 'sticky' ? subNav.getBoundingClientRect().height : 0;
+        const stickyNav = subNav?.closest('.side-nav-host') || subNav;
+        const subH = stickyNav && getComputedStyle(stickyNav).position === 'sticky'
+            ? stickyNav.getBoundingClientRect().height : 0;
         window.scrollTo({
             top: el.getBoundingClientRect().top + window.scrollY - navH - subH - 16,
             behavior: scrollBehavior()
@@ -4383,7 +4381,7 @@ const MenuOverlay = {
                      an.title, an.subtitle, an.desc, an.history,
                      (an.elements || []).map(e => join(e.label, e.desc))));
         }
-        (d.press || []).forEach(p => add(p.title, 'clergy.html#press', '언론 보도', join(p.media, p.year)));
+        (d.press || []).forEach(p => add(p.title, 'press.html', '언론보도', join(p.media, p.year)));
 
         // 예배와 기도 (worship.html)
         const wor = d.worship || {};
