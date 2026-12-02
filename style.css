@@ -293,26 +293,26 @@ main h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
 .nav-logo {
     display: flex; align-items: center; gap: 0.7rem;
     flex-shrink: 0;
+    color: var(--heading);
 }
 .nav-logo-mark {
     width: 26px; height: 35px;
     flex-shrink: 0; display: block;
-    color: #f0ece4;   /* 숲 녹 내비 위 크림 마크 (내비는 다크모드에서도 어두움) */
+    color: var(--md-primary);
 }
 .nav-logo-mark svg {
     width: 100%; height: 100%; display: block;
-    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.22));
 }
 .nav-logo-text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
 .nav-logo-name {
     font-family: var(--font-brand);
     font-size: var(--fs-body); font-weight: 700; letter-spacing: 0.01em;
-    color: #ffffff; text-shadow: 0 1px 3px rgba(0,0,0,0.25);
+    color: var(--heading);
 }
 .nav-logo-sub {
     font-family: var(--font-brand);
     font-size: 0.7rem; font-weight: 700; letter-spacing: 0.34em;
-    color: var(--brand-sub);   /* 밝은 세이지 — 반투명 내비가 밝은 본문 위에 있어도 4.6:1 */
+    color: var(--md-primary);
     margin-top: 0.1rem;
 }
 
@@ -707,7 +707,6 @@ main:has(.page-hero) {
 /* 서브 문구가 없는 헤더는 본문과의 간격을 줄여 리듬 정돈 */
 .section-header:not(:has(.section-sub)) { margin-bottom: var(--space-6); }
 /* 페이지 히어로가 이미 제목을 보여 주는 페이지(영상·사진 갤러리): 제목을 되풀이하지 않고 소개 문장만 둔다 */
-.section-header--intro { margin-bottom: var(--space-6); }
 
 /* ── Grid ────────────────────────────────────────────────── */
 .grid {
@@ -1511,10 +1510,6 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     background: var(--white);   /* 반투명이면 뒤 글줄이 로고와 겹쳐 보인다 */
     box-shadow: none;
 }
-#main-nav :is(.nav-logo-mark, .nav-logo-sub),
-#main-footer :is(.footer-logo-mark, .footer-brand-sub) { color: var(--md-primary); }
-#main-nav .nav-logo-mark svg { filter: none; }
-#main-nav .nav-logo-name { color: var(--heading); text-shadow: none; }
 #main-nav :is(.nav-link, .nav-menu-trigger, .nav-toggle) { color: var(--text); }
 #main-nav .nav-toggle span { background: currentColor; }
 #main-nav :is(.nav-link:hover, .nav-item:hover > .nav-link, .nav-link.active) {
@@ -1626,7 +1621,6 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     border: 1px solid color-mix(in srgb, var(--md-primary) 10%, var(--border));
     border-radius: 24px;
 }
-#main-footer > .container { max-width: 66rem; }
 /* PC에서는 「예배 안내」와 「광명교회」 카드를 나란히 둔다. 두 카드의 바깥 끝은 아래 카드(52rem)와 맞춘다(2026-11-29) */
 @media (min-width: 960px) {
     .home main {
@@ -1892,20 +1886,26 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     background: var(--chip);
     box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);   /* 크림 칩이 밝은 배경에 묻히지 않게 */
 }
-.logo-badge--sm { width: 96px; height: 96px; border-radius: var(--radius-md); }
+.logo-badge--sm { width: 3rem; height: 3rem; flex: 0 0 auto; border-radius: var(--radius-sm); box-shadow: none; }
 
-/* 세계성공회 상징(캔터베리 십자가) — 교회 로고 아래 별도 단락 */
+/* 성공회 소개의 캔터베리 십자가 */
 .logo-anglican {
     max-width: 900px;
     margin: 3.5rem auto 0;
     padding-top: 2.5rem;
     border-top: 1px solid var(--border);
 }
+.logo-anglican-heading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
 .logo-anglican-title {
     font-size: 1.3rem;
     font-weight: 700;
     color: var(--heading);
-    margin: 0.35rem 0 1.5rem;
+    margin: 0.25rem 0 0;
 }
 
 
@@ -3067,16 +3067,16 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 
 /* ── Footer ──────────────────────────────────────────────── */
 #main-footer {
-    background: var(--cream);
+    background: color-mix(in srgb, var(--md-primary) 7%, var(--cream));
     color: var(--text-muted);
-    border-top: 1px solid var(--border);
+    border-top: 2px solid color-mix(in srgb, var(--md-primary) 38%, var(--border));
     padding: clamp(1.5rem, 4vw, 3rem) 0 clamp(1.25rem, 2.5vw, 2rem);
     text-align: start;
 }
 #main-footer .footer-inner {
     display: grid;
     grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.25fr) repeat(2, minmax(0, 0.8fr));
-    gap: 1.75rem;
+    gap: clamp(0.85rem, 2.2vw, 2rem);
     margin-bottom: 1.5rem;
     align-items: start;
 }
@@ -3086,39 +3086,18 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     font-size: var(--fs-sm);
     font-weight: 700;
     line-height: 1.4;
-    margin: 0 0 0.5rem;
+    margin: 0 0 0.4rem;
 }
 
 /* Brand */
-#main-footer .footer-brand { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.6rem; }
-#main-footer .footer-brand > div { min-width: 0; }
-#main-footer .footer-logo-mark { width: 26px; height: 35px; display: flex; align-items: center; flex-shrink: 0; }
-#main-footer .footer-logo-mark svg { width: 100%; height: 100%; display: block; }
-#main-footer .footer-brand-name {
-    display: block;
-    font-family: var(--font-brand);
-    font-size: var(--fs-body);
-    font-weight: 700;
-    color: var(--heading);
-    line-height: 1.3;
-    word-break: keep-all;
-    overflow-wrap: anywhere;
-}
-#main-footer .footer-brand-sub {
-    display: block;
-    font-family: var(--font-brand);
-    font-size: var(--fs-label);
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    line-height: 1.3;
-    margin-top: 0.1rem;
-}
+#main-footer .footer-brand { margin-bottom: 0.8rem; }
 #main-footer .footer-brand-slogan { font-size: var(--fs-sm); color: var(--text); line-height: 1.55; margin: 0 0 0.4rem; }
 #main-footer .footer-brand-meta { font-size: var(--fs-md); color: var(--text-muted); line-height: 1.6; margin: 0; }
 
-/* Contact and resource links: one consistent text scale and rhythm. */
 #main-footer .footer-info-row { display: flex; align-items: center; gap: 0.55rem; min-width: 0; }
-#main-footer .footer-info-label { font-size: var(--fs-label); font-weight: 600; color: var(--text-muted); flex: 0 0 1.75rem; }
+#main-footer .footer-info-label { font-size: var(--fs-label); font-weight: 600; color: var(--text-muted); flex: 0 0 auto;
+    display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
+#main-footer .footer-info-label .ico { color: var(--md-primary); }
 #main-footer :is(.footer-info-link, .footer-ext-link, .footer-privacy-link) {
     color: var(--text);
     font-size: var(--fs-sm);
@@ -3126,12 +3105,12 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     line-height: 1.5;
     display: flex;
     align-items: center;
-    min-height: 36px;
+    min-height: 40px;
     padding-block: 0.25rem;
     text-decoration: none;
     transition: color var(--dur);
 }
-#main-footer .footer-info-link { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; text-wrap: wrap; }
+#main-footer .footer-info-link { min-width: 0; flex: 1; font-weight: 600; word-break: keep-all; overflow-wrap: anywhere; text-wrap: wrap; }
 #main-footer .footer-ext-link { word-break: keep-all; overflow-wrap: anywhere; }
 #main-footer a:hover { color: var(--md-primary); text-decoration: underline; text-underline-offset: 3px; }
 
@@ -3159,7 +3138,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 @media (max-width: 600px) {
     #main-footer .footer-inner { gap: 1.25rem; margin-bottom: 1rem; }
     #main-footer .footer-col:nth-child(-n+2) { grid-column: 1 / -1; }
-    #main-footer .footer-bottom-links { gap: 0 0.9rem; }
+    #main-footer .footer-bottom-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 0 0.9rem; }
 }
 @media (max-width: 340px) {
     #main-footer .footer-inner { column-gap: 0.75rem; }
@@ -3311,7 +3290,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 #history-full { max-width: 760px; margin: 0 auto; }
 /* 같은 해 둘째 항목부터 연도를 비우므로 연도 칸을 고정 폭으로 둬 점·세로선이 흔들리지 않게 */
 .history-timeline .bio-year { flex: 0 0 44px; min-width: 0; box-sizing: border-box; }
-.history-timeline::before { left: calc(44px + 0.6rem + 3px); }
+.bio-timeline.history-timeline::before { left: calc(44px + 0.6rem + 3px); }
 .history-timeline .bio-text { display: flex; gap: 0.75rem; }
 .history-date {
     flex: 0 0 5.5em;
@@ -4029,36 +4008,49 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 /* ── Photo Gallery (gallery.html) ───────────────────────── */
 .photo-filters {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 2rem;
+    gap: clamp(0.25rem, 1vw, 0.75rem);
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
 }
-/* M3 filter chip — 8px 모서리(알약 아님), outline 테두리, 선택되면 secondary-container 면 */
 .photo-filter-btn {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0 0.875rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.photo-filter-btn span {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    min-height: 40px;           /* M3 칩 32px보다 키워 터치 영역 확보 */
-    padding: 0 1rem;
-    border: 1px solid var(--md-outline);
-    border-radius: var(--radius-sm);
-    background: transparent;
-    color: var(--text);
-    font-size: var(--md-label-l);
-    font-weight: 500;
-    font-family: inherit;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    transition: background-color var(--dur) var(--md-ease-standard), border-color var(--dur) var(--md-ease-standard);
+    min-height: 44px;
 }
-.photo-filter-btn:hover { background-color: color-mix(in srgb, var(--md-primary) 8%, transparent); }
-.photo-filter-btn:active { background-color: color-mix(in srgb, var(--md-primary) 10%, transparent); }
-.photo-filter-btn.is-active {
-    background: var(--md-secondary-container);
-    border-color: transparent;
-    color: var(--md-on-secondary-container);
-    font-weight: 600;
+.photo-filter-btn[aria-pressed="true"] {
+    color: var(--heading);
 }
-.photo-filter-btn.is-active:hover { background: color-mix(in srgb, var(--md-on-secondary-container) 8%, var(--md-secondary-container)); }
+.photo-filter-btn[aria-pressed="true"] span::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    border-bottom: 2px solid var(--md-primary);
+}
+@media (hover: hover) {
+    .photo-filter-btn:hover { color: var(--heading); }
+}
+.photo-filter-btn:focus-visible { outline-offset: -3px; }
+
+@media (max-width: 640px) {
+    .photo-filters { gap: 0; margin-bottom: 1rem; }
+    .photo-filter-btn { flex-grow: 1; padding-inline: 0.375rem; }
+}
 .photo-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -6161,3 +6153,20 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 #main-nav .nav-toggle { min-width: 44px; min-height: 44px; justify-content: center; align-items: center; }
 /* 교회력·전례독서 이동 버튼의 터치 영역 */
 .lit-cal-nav, .lect-nav-btn { min-width: 44px; min-height: 44px; }
+
+/* 교회 소개 — 이야기의 아이콘과 본문을 같은 줄에서 읽는다. */
+#identity .story-value {
+    flex-direction: row;
+    gap: clamp(0.75rem, 2.5vw, 1.25rem);
+    border-left-width: 1px;
+}
+
+#identity .story-value-icon {
+    font-size: 1.25rem;
+}
+
+#church-identity-meta {
+    max-width: 860px;
+    margin: 0 auto 1.25rem;
+    color: var(--text-muted);
+}
