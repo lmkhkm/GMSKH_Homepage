@@ -963,7 +963,7 @@ const CHURCH_DATA = {
             category: "여성 성직",
             media: "뉴스앤조이",
             title: "\"나는 그저 버틴 사람\"…성공회 첫 여성 성직자원 의장 된 민숙희 사제",
-            date: "인터뷰",
+            date: "2026.12",
             url: "https://www.newsnjoy.or.kr/news/articleView.html?idxno=400950"
         },
         {
@@ -1894,6 +1894,7 @@ const CHURCH_DATA = {
                 { label: "섬기는 이들", href: "clergy.html#priest-section" },
                 { label: "교회 이야기", href: "clergy.html#philosophy" },
                 { label: "교회 연혁",   short: "연혁", href: "clergy.html#history" },
+                { label: "언론보도", href: "clergy.html#press" },
                 { label: "녹색교회",   href: "greenchurch.html" }
             ]
         },
