@@ -102,7 +102,6 @@ const CHURCH_DATA = {
         slogan: "모든 생명을 환대하는 교회",
         vision: "하느님 나라를 살아가는 사랑의 공동체",
         diocese: "대한성공회 서울교구 서부교무구",
-        aboutLead: "성공회 기도서로 예배드리는 녹색교회입니다. 주일 예배 후에는 채식 위주의 식사를 함께 나눕니다.",
         award: { year: "2023", title: "녹색교회 선정", org: "기독교환경운동연대", href: "greenchurch.html#press", newsUrl: "https://www.newsis.com/view/NISX20230515_0002303502" },
         established: "1990년 2월 11일",
         address: "경기도 광명시 아방리 2길 10",
@@ -188,7 +187,6 @@ const CHURCH_DATA = {
         "timeLabel": "시간",
         "joinIntro": "궁금한 점은 교회로 문의해 주세요.",
         "contactLabel": "어린이 예배 문의",
-        "backLabel": "전체 예배 안내",
         "parentsIntro": "아이를 신앙 안에서 키우는 일은 부모 혼자 감당하기 어렵습니다. 어린이 예배에 자녀를 보내는 양육자들이 매달 모여 가정의 신앙 교육에 관해 이야기하고 서로를 위해 기도합니다.",
         "parentsScheduleLabel": "일정",
         "parentsPlaceLabel": "장소",
@@ -206,7 +204,7 @@ const CHURCH_DATA = {
         title: "광명 희망터",
         summary: "지역의 소외된 이웃과 함께하는 나눔 사역",
         intro: "광명교회는 2004년 3월 부설기관 광명 희망터를 세웠습니다. 하느님의 사랑을 실천하고 이웃의 필요에 귀 기울이려는 뜻이었습니다.",
-        heroImage: { src: "kitchen", alt: "희망터 주방에서 고개 숙여 기도하는 봉사자 세 사람", width: 1440, height: 665 },
+        kitchenImage: { src: "kitchen", alt: "희망터 주방에서 고개 숙여 기도하는 봉사자 세 사람", width: 1440, height: 665 },
         facts: [
             { label: "설립", value: "2004년 3월" },
             { label: "지원", value: "10가정" },
@@ -235,8 +233,7 @@ const CHURCH_DATA = {
         joinIntro: "희망터 활동은 교우 여러분의 봉사와 봉헌으로 이어집니다. 기도로도 함께해 주세요.",
         officerRole: "희망터 총무",
         contactLabel: "희망터 문의",
-        givingLabel: "헌금 안내",
-        communityLabel: "공동체 전체 보기"
+        givingLabel: "헌금 안내"
     },
 
     ui: {
@@ -260,6 +257,10 @@ const CHURCH_DATA = {
         newcomerLabel: "처음 오신 분",
         about: {
             title: "광명교회",
+            items: [
+                { title: "녹색교회", summary: "생태 보전을 신앙의 과제로 삼습니다.", href: "greenchurch.html" },
+                { title: "함께하는 식사", summary: "주일 예배 후에는 채식 위주의 식사를 함께 나눕니다.", href: "community.html#agape" }
+            ],
             more: "교회 소개 보기"
         },
         worship: {
@@ -628,18 +629,48 @@ const CHURCH_DATA = {
         },
         firstVisit: {
             title: "방문 전 확인",
-            worshipHeading: "예배 시간",
-            travelHeading: "주소와 교통",
-            serviceLabel: "주일 예배",
+            travelHeading: "오시는 길",
+            timeLabel: "시간",
+            durationLabel: "소요 시간",
             duration: "약 1시간",
-            welcome: "교회가 처음이거나 세례를 받지 않으셨어도 함께 예배하실 수 있습니다.",
+            childLabel: "어린이 예배",
+            sameTimeLabel: "같은 시간",
             addressLabel: "주소",
             mapLink: "지도·길찾기",
+            joinTitle: "참여 안내",
+            welcome: "교회가 처음이거나 세례를 받지 않으셨어도 함께 예배하실 수 있습니다.",
+            tips: [
+                { icon: "people", title: "앉고 서기", text: "예배 중에는 <strong>앉고 서는</strong> 순서가 있습니다. 몸이 불편하시면 앉아 계셔도 됩니다." },
+                { icon: "books", title: "주보와 기도서", text: "예배 순서는 <strong>주보</strong>에 있습니다. 응답은 <strong>자리에 놓인 기도서</strong>를 펴고 함께 읽으시면 됩니다." },
+                { icon: "music", title: "성가", text: "성가는 듣기만 하셔도 됩니다. 도움이 필요하면 옆자리 교우나 안내위원에게 말씀해 주세요." },
+                { icon: "paw", title: "반려동물", text: "반려동물과 함께 오셨다면 예배 후 사제님께 강복(축복 기도)을 청하셔도 됩니다." }
+            ],
             orderLink: "감사성찬례 순서",
-            spaceLink: "제대·성수대 등 둘러보기",
-            expand: "펼치기",
-            collapse: "접기",
-            pets: "반려동물과 함께 오셨다면 예배 후 사제님께 강복(축복 기도)을 청하셔도 됩니다."
+            contactTitle: "예배 문의",
+            mailLabel: "사제에게 이메일"
+        },
+        communion: {
+            title: "영성체 안내",
+            groups: [
+                {
+                    title: "세례받으신 분",
+                    lead: "성공회의 성찬은 모든 그리스도인에게 열려 있습니다. 교파에 관계없이 <strong>세례받은 그리스도인이라면 누구나</strong> 그리스도의 몸과 피를 모실 수 있습니다.",
+                    items: [
+                        "제대 앞으로 나와 두 손을 펴고 빵을 받으십시오.",
+                        "받은 빵은 포도주에 찍어 <strong>영하십시오</strong>.<span class=\"liturgy-gloss\">영하다: 성체를 받아 모시다</span>",
+                        "빵과 포도주를 받을 때 \"아멘\"으로 응답합니다.",
+                        "성찬 받는 방법이 궁금하시면 안내위원에게 문의해 주세요."
+                    ]
+                },
+                {
+                    title: "아직 세례를 받지 않으신 분",
+                    lead: "<strong>제대 앞으로 나오시면 강복(축복)을 받으실 수 있습니다.</strong>",
+                    items: [
+                        "두 손을 가슴에 X자로 모으시면 집전자가 머리에 손을 얹고 강복해 드립니다.",
+                        "이때 하느님께서 여러분을 맞이하십니다."
+                    ]
+                }
+            ]
         },
         eucharistOrder: [
             {
@@ -677,6 +708,7 @@ const CHURCH_DATA = {
             }
         ],
         spaceGuide: {
+            title: "전례 공간 안내",
             intro: "성공회 성당에 처음 들어서면 낯선 공간과 물건이 눈에 띕니다.",
             items: [
                 {
@@ -912,7 +944,7 @@ const CHURCH_DATA = {
             news:        { label: "교회 소식",       icon: "book",        href: "news.html" },
             worship:     { label: "예배 안내",       icon: "church",      href: "worship.html" },
             eucharist:   { label: "감사성찬례 순서", icon: "book",        href: "worship.html#eucharist-order" },
-            newcomer:    { label: "함께하기",        icon: "dove",        href: "newcomer.html" },
+            newcomer:    { label: "처음 오신 분",        icon: "dove",        href: "newcomer.html" },
             visit:       { label: "오시는 길",       icon: "map",         href: "visit.html" },
             community:   { label: "공동체 소개",     icon: "people",      href: "community.html" },
             greenchurch: { label: "녹색교회",        icon: "leaf",        href: "greenchurch.html" },
@@ -1367,12 +1399,12 @@ const CHURCH_DATA = {
             },
             {
                 id: "join",
-                title: "함께하기",
+                title: "첫 방문과 예배",
                 icon: "people",
                 items: [
                     {
                         q: "교파를 옮기거나 신앙을 새로 시작해야 하나요?",
-                        a: "꼭 그렇지 않습니다. 성공회는 다른 교단의 세례를 인정하므로 <strong>교적 이전 없이도 함께 예배하실 수 있습니다</strong>.\n\n천주교나 개신교에서 신앙생활을 해 오셨다면 그 신앙의 길을 그대로 존중합니다. 자세한 안내는 <a href='newcomer.html'>함께하기</a> 페이지를 참고해 주세요.",
+                        a: "꼭 그렇지 않습니다. 성공회는 다른 교단의 세례를 인정하므로 <strong>교적 이전 없이도 함께 예배하실 수 있습니다</strong>.\n\n천주교나 개신교에서 신앙생활을 해 오셨다면 그 신앙의 길을 그대로 존중합니다. 자세한 안내는 <a href='newcomer.html'>처음 오신 분</a> 안내를 참고해 주세요.",
                         refs: []
                     },
                     {
@@ -1922,7 +1954,7 @@ const CHURCH_DATA = {
 
     navigation: [
         {
-            label: "함께하기",
+            label: "처음 오신 분",
             href: "newcomer.html",
             items: [
                 { label: "방문 전 확인",    href: "newcomer.html#newcomer" },
@@ -1953,9 +1985,9 @@ const CHURCH_DATA = {
                 { label: "주일 감사성찬례",  href: "worship.html#main" },
                 { label: "어린이 예배",     href: "children.html" },
                 { label: "감사성찬례 순서",  href: "worship.html#eucharist-order" },
+                { label: "공동기도서와 성가", href: "worship.html#bcp-hymnal" },
                 { label: "성무일과(매일기도)", href: "worship.html#daily-office" },
                 { label: "예배 자료",       href: "worship.html#resources" },
-                { label: "공동기도서와 성가", href: "worship.html#bcp-hymnal" },
                 { label: "교회력",         href: "sundays.html" }
             ]
         },
@@ -1973,7 +2005,8 @@ const CHURCH_DATA = {
             items: [
                 { label: "광명 희망터",   href: "hopecenter.html" },
                 { label: "엠마우스 코스", href: "emmaus.html" },
-                { label: "소그룹 모임",  href: "smallgroup.html" }
+                { label: "소그룹 모임",  href: "smallgroup.html" },
+                { label: "주일 애찬",    href: "community.html#agape" }
             ]
         },
         {

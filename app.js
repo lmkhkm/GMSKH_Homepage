@@ -53,7 +53,8 @@ function prefersReducedMotion() {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 function scrollBehavior() {
-    return prefersReducedMotion() ? 'auto' : 'smooth';
+    // 설교 원고는 「목차」 창과 「맨 위로」도 미끄러지지 않는다
+    return prefersReducedMotion() || document.querySelector('.sermon-reading') ? 'auto' : 'smooth';
 }
 
 /* ── MapHelper ───────────────────────────────────────────── */
@@ -357,21 +358,21 @@ const FooterRenderer = {
     render() {
         const footer = document.getElementById('main-footer');
         if (!footer) return;
-        const { info, clergy, sns, worship } = CHURCH_DATA;
+        const { info, sns, worship } = CHURCH_DATA;
         const resources = worship.resources || [];
+        const newWindow = `<span class="footer-ext-mark">${icon('external')}</span><span class="sr-only">(새 창)</span>`;
         footer.innerHTML = `
             <div class="container">
                 <div class="footer-inner">
                     <div class="footer-col">
                         <div class="nav-logo footer-brand">${brandLockup()}</div>
                         <p class="footer-brand-slogan">${info.slogan}</p>
-                        <p class="footer-brand-meta">${info.subName} · 설립 ${info.established}<br>${clergy[0].name} ${clergy[0].title.split('·')[0].trim()}</p>
                     </div>
                     <div class="footer-col">
                         <h2>위치와 문의</h2>
                         <div class="footer-info-row">
-                            <span class="footer-info-label">${icon('map')} 오시는 길</span>
-                            <a href="${MapHelper.naverUrl}" target="_blank" rel="noopener" class="footer-info-link footer-addr-link">${info.addressShort}</a>
+                            <span class="footer-info-label">${icon('map')} 주소</span>
+                            <span class="footer-info-link footer-addr-link">${info.addressShort}</span>
                         </div>
                         <div class="footer-info-row">
                             <span class="footer-info-label">${icon('phone')} 전화</span>
@@ -380,21 +381,23 @@ const FooterRenderer = {
                     </div>
                     <div class="footer-col">
                         <h2>예배 자료</h2>
-                        ${resources.map(r => `<a href="${r.url}" target="_blank" rel="noopener" class="footer-ext-link">${r.title}</a>`).join('')}
+                        <div class="footer-links">
+                            ${resources.map(r => `<a href="${r.url}" target="_blank" rel="noopener" class="footer-ext-link">${r.title}${newWindow}</a>`).join('')}
+                        </div>
                     </div>
                     <div class="footer-col">
                         <h2>채널</h2>
-                        <a href="${sns.youtube}"           target="_blank" rel="noopener" class="footer-ext-link">유튜브</a>
-                        <a href="${sns.instagram}"         target="_blank" rel="noopener" class="footer-ext-link">인스타그램</a>
-                        <a href="${sns['naver blog']}"     target="_blank" rel="noopener" class="footer-ext-link">네이버 블로그</a>
+                        <div class="footer-links">
+                            <a href="${sns.youtube}" target="_blank" rel="noopener" class="footer-ext-link">유튜브${newWindow}</a>
+                            <a href="${sns.instagram}" target="_blank" rel="noopener" class="footer-ext-link">인스타그램${newWindow}</a>
+                            <a href="${sns['naver blog']}" target="_blank" rel="noopener" class="footer-ext-link">네이버 블로그${newWindow}</a>
+                        </div>
                     </div>
                 </div>
                 <div class="footer-bottom">
                     <span>© ${new Date().getFullYear()} ${info.name}<span class="footer-visitors" id="footer-visitors" hidden></span></span>
                     <nav class="footer-bottom-links" aria-label="하단 안내">
                         <a href="giving.html" class="footer-privacy-link">헌금 안내</a>
-                        <a href="clergy.html#logo-intro" class="footer-privacy-link">로고 소개</a>
-                        <a href="press.html" class="footer-privacy-link">언론보도</a>
                         <a href="privacy.html" class="footer-privacy-link">개인정보 처리방침</a>
                     </nav>
                 </div>
@@ -500,11 +503,19 @@ const IndexRenderer = {
     _about() {
         const el = document.getElementById('about-brief-content');
         if (!el) return;
-        const { aboutLead } = CHURCH_DATA.info;
+        const { established } = CHURCH_DATA.info;
         const { about } = CHURCH_DATA.home;
         this._header('about-brief-header', about);
         el.innerHTML = `
-            <p class="about-brief-lead">${aboutLead}</p>
+            <p class="home-worship-time">${icon('calendar')}<span>설립 ${established}</span></p>
+            <ul class="home-worship-list">
+                ${about.items.map(item => `
+                        <li><a href="${item.href}">
+                            <span class="home-worship-row"><strong>${item.title}</strong></span>
+                            <span class="home-worship-summary">${item.summary}</span>
+                        </a></li>
+                    `).join('')}
+            </ul>
             <div class="home-about-more">
                 <a href="clergy.html" class="home-detail-link">${about.more}</a>
             </div>
@@ -567,6 +578,13 @@ const BcpRenderer = {
     }
 };
 
+/* 같은 상위 메뉴의 형제 페이지 탭 — 이름과 순서는 상단 메뉴(data.js navigation)를 따른다 */
+function siblingTabs(parentHref, currentHref, label) {
+    const items = (CHURCH_DATA.navigation.find(n => n.href === parentHref)?.items || []).filter(it => !it.href.includes('#'));
+    return `<nav class="gc-page-nav" aria-label="${label}" data-swipe-tabs><div class="container">${items.map(it =>
+        `<a href="${it.href}" class="gc-nav-link${it.href === currentHref ? ' is-active' : ''}"${it.href === currentHref ? ' aria-current="page"' : ''}>${it.short || it.label}</a>`).join('')}</div></nav>`;
+}
+
 /* ── WorshipRenderer ─────────────────────────────────────── */
 const ChildrenRenderer = {
     render() {
@@ -579,20 +597,22 @@ const ChildrenRenderer = {
             ? `<img src="images/children/${name}.webp" srcset="images/children/${name}-sm.webp 480w, images/children/${name}.webp 640w" sizes="(max-width: 768px) 50vw, 400px" alt="${alt}" width="640" height="914" loading="lazy" decoding="async">`
             : `<img src="images/children/${name}.webp" srcset="images/children/${name}-sm.webp 720w, images/children/${name}.webp 1440w" sizes="(max-width: 1040px) 50vw, 40vw" alt="${alt}" width="1440" height="1080" loading="lazy" decoding="async">`;
         el.innerHTML = `
-            <div class="page-hero">
-                <p class="section-eyebrow">${d.heroEyebrow}</p>
-                <h1>${service.title}</h1>
-                <p>${service.summary}</p>
+            <div class="page-hero page-hero--illustrated">
+                <div class="container page-hero-layout">
+                    <div>
+                        <p class="section-eyebrow">${d.heroEyebrow}</p>
+                        <h1>${service.title}</h1>
+                        <p>${service.summary}</p>
+                    </div>
+                    <img class="hero-illustration" src="images/children/welcome-hairstyles.webp" alt="${d.heroAlt}" width="1679" height="937" fetchpriority="high" decoding="async">
+                </div>
             </div>
             <section class="section children-intro">
-                <div class="container children-hero-inner">
-                    <div class="children-illustration"><img src="images/children/welcome-hairstyles.webp" alt="${d.heroAlt}" width="1679" height="937" fetchpriority="high" decoding="async"></div>
-                    <div class="children-hero-details">
-                        <dl class="children-service-summary">
-                            <div><dt>${d.timeLabel}</dt><dd>${service.time}</dd></div>
-                            <div><dt>${d.placeLabel}</dt><dd>${d.place}</dd></div>
-                        </dl>
-                    </div>
+                <div class="container">
+                    <dl class="children-service-summary">
+                        <div><dt>${d.timeLabel}</dt><dd>${service.time}</dd></div>
+                        <div><dt>${d.placeLabel}</dt><dd>${d.place}</dd></div>
+                    </dl>
                 </div>
             </section>
             <section class="section children-rhythm"><div class="container">
@@ -609,9 +629,8 @@ const ChildrenRenderer = {
                 <div><p class="section-eyebrow">${d.eyebrow}</p><h2 class="section-title">${d.joinTitle}</h2><p class="children-lead">${d.joinIntro}</p></div>
                 <div class="children-service"><dl><div><dt>${d.timeLabel}</dt><dd>${service.time}</dd></div><div><dt>${d.placeLabel}</dt><dd>${d.place}</dd></div></dl>${service.detail ? `<p>${service.detail}</p>` : ''}</div>
                 <div class="next-step-cta-actions">
-                    <a class="btn-next btn-next--primary" href="tel:${CHURCH_DATA.info.phone}">${icon('phone')} ${d.contactLabel}</a>
                     <a class="btn-next" href="visit.html">${d.visitLabel}</a>
-                    <a class="btn-next" href="worship.html">${d.backLabel}</a>
+                    <a class="btn-next btn-next--primary" href="tel:${CHURCH_DATA.info.phone}">${icon('phone')} ${d.contactLabel}</a>
                 </div>
             </div></section>
             ${parents ? `<section class="section gc-section-alt children-parents"><div class="container children-join">
@@ -638,17 +657,26 @@ const HopeCenterRenderer = {
         const picture = (img, sizes, w = 1440, h = 960, eager = false) => `<img src="images/hopecenter/${img.src}.webp?v=${d.imageVersion}" srcset="images/hopecenter/${img.src}-sm.webp?v=${d.imageVersion} 720w, images/hopecenter/${img.src}.webp?v=${d.imageVersion} ${w}w" sizes="${sizes}" alt="${img.alt}" width="${w}" height="${h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
         const stepSize = { prayer: [960, 640], dishes: [1440, 960], handoff: [1055, 703] };
         el.innerHTML = `
-            <div class="page-hero">
-                <p class="section-eyebrow">${d.heroEyebrow}</p>
-                <h1>${d.title}</h1>
-                <p>${d.summary}</p>
+            <div class="page-hero page-hero--illustrated">
+                <div class="container page-hero-layout">
+                    <div>
+                        <p class="section-eyebrow">${d.heroEyebrow}</p>
+                        <h1>${d.title}</h1>
+                        <p>${d.summary}</p>
+                    </div>
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="images/hero/hopecenter-basket-paper-m.webp 1x, images/hero/hopecenter-basket-paper.webp 2x">
+                        <img class="hero-illustration" src="images/hero/hopecenter-basket-paper.webp" width="1152" height="768" alt="" fetchpriority="high">
+                    </picture>
+                </div>
             </div>
+            ${siblingTabs('community.html', 'hopecenter.html', '공동체 페이지 이동')}
             <section class="section hope-intro"><div class="container">
-                <figure class="hope-intro-photo">${picture(d.heroImage, '(max-width: 1040px) calc(100vw - 2rem), 1000px', d.heroImage.width, d.heroImage.height, true)}</figure>
                 <p class="children-lead hope-intro-lead">${d.intro}</p>
                 <dl class="children-service-summary hope-facts">
                     ${d.facts.map(f => `<div><dt>${f.label}</dt><dd>${f.value}</dd></div>`).join('')}
                 </dl>
+                <figure class="hope-intro-photo">${picture(d.kitchenImage, '(max-width: 1040px) calc(100vw - 2rem), 1000px', d.kitchenImage.width, d.kitchenImage.height)}</figure>
             </div></section>
             <section class="section gc-section-alt hope-weekly" id="weekly"><div class="container">
                 <div class="children-story-heading"><p class="section-eyebrow">${d.weeklyEyebrow}</p><h2 class="section-title">${d.weeklyTitle}</h2><p class="children-lead">${d.weeklyIntro}</p></div>
@@ -671,11 +699,10 @@ const HopeCenterRenderer = {
             </div></section>
             <section class="section hope-join" id="join"><div class="container children-join">
                 <div><p class="section-eyebrow">${d.joinEyebrow}</p><h2 class="section-title">${d.joinTitle}</h2><p class="children-lead">${d.joinIntro}</p></div>
-                ${officer ? `<div class="children-service"><dl><div><dt>${officer.role}</dt><dd>${officer.members.join(', ')}</dd></div></dl></div>` : ''}
+                <div class="children-service"><dl>${officer ? `<div><dt>${officer.role}</dt><dd>${officer.members.join(', ')}</dd></div>` : ''}<div><dt>${CHURCH_DATA.visit.labels.phone}</dt><dd>${CHURCH_DATA.info.phone}</dd></div></dl></div>
                 <div class="next-step-cta-actions">
-                    <a class="btn-next btn-next--primary" href="tel:${CHURCH_DATA.info.phone}">${icon('phone')} ${d.contactLabel} · ${CHURCH_DATA.info.phone}</a>
                     <a class="btn-next" href="giving.html">${d.givingLabel}</a>
-                    <a class="btn-next" href="community.html">${d.communityLabel}</a>
+                    <a class="btn-next btn-next--primary" href="tel:${CHURCH_DATA.info.phone}">${icon('phone')} ${d.contactLabel}</a>
                 </div>
             </div></section>`;
     }
@@ -697,6 +724,7 @@ const WorshipRenderer = {
 
     _services({ main, guide, liturgicalSeason: s }) {
         return `
+            <h2 class="sr-only">예배 안내</h2>
             <div class="worship-services-grid grid">
                 ${main.map(w => `
                     <div class="info-card" id="${w.id}">
@@ -830,135 +858,95 @@ const NewcomerRenderer = {
     render() {
         const el = document.getElementById('newcomer-full');
         if (!el) return;
-        const { firstVisit, spaceGuide, main } = CHURCH_DATA.worship;
+        const { firstVisit: f, communion, spaceGuide, main } = CHURCH_DATA.worship;
         const { info, clergy, visit, childrenWorship } = CHURCH_DATA;
         const sunday = main.find(service => service.id === 'main');
         const children = main.find(service => service.id === 'children');
         const primary = clergy[0] || {};
+        const L = visit.labels;
+        const row = (label, value) => `<div class="info-row"><strong>${label}</strong><span>${value}</span></div>`;
+        const tile = (iconName, name, desc) => `
+            <div class="space-item">
+                <span class="space-icon" aria-hidden="true">${icon(iconName)}</span>
+                <div class="space-text">
+                    <h3 class="space-name">${name}</h3>
+                    <p class="space-desc">${desc}</p>
+                </div>
+            </div>`;
 
         el.innerHTML = `
-            <div class="liturgy-guide" id="newcomer">
-
-                <div class="newcomer-intro">
-                    <h2 class="newcomer-intro-title">${firstVisit.title}</h2>
-                    <div class="newcomer-key-facts">
-                        <div class="newcomer-fact-group">
-                            <h3>${firstVisit.worshipHeading}</h3>
-                            <dl>
-                                <div class="newcomer-key-row">
-                                    <dt class="newcomer-key-label">${firstVisit.serviceLabel}</dt>
-                                    <dd class="newcomer-key-value">
-                                        <strong>${sunday.time}</strong><br>
-                                        ${sunday.title} · ${firstVisit.duration}
-                                    </dd>
-                                </div>
-                                <div class="newcomer-key-row">
-                                    <dt class="newcomer-key-label">${children.title}</dt>
-                                    <dd class="newcomer-key-value">${children.time} · ${childrenWorship.place}</dd>
-                                </div>
-                            </dl>
+            <section class="section" id="newcomer" aria-labelledby="newcomer-visit-title">
+                <div class="container">
+                    <h2 class="sr-only" id="newcomer-visit-title">${f.title}</h2>
+                    <div class="grid newcomer-visit">
+                        <div class="info-card">
+                            <h3>${sunday.title}</h3>
+                            ${row(f.timeLabel, `<span class="worship-time">${sunday.time}</span>`)}
+                            ${row(f.durationLabel, f.duration)}
+                            ${row(f.childLabel, `${children.time === sunday.time ? f.sameTimeLabel : children.time} · ${childrenWorship.place}`)}
+                            <a class="btn-next" href="${children.href}">${children.linkLabel}</a>
                         </div>
-                        <div class="newcomer-fact-group">
-                            <h3>${firstVisit.travelHeading}</h3>
-                            <dl>
-                                <div class="newcomer-key-row">
-                                    <dt class="newcomer-key-label">${firstVisit.addressLabel}</dt>
-                                    <dd class="newcomer-key-value">${info.addressShort}</dd>
-                                </div>
-                                <div class="newcomer-key-row">
-                                    <dt class="newcomer-key-label">${visit.labels.bus}</dt>
-                                    <dd class="newcomer-key-value">
-                                        ${visit.bus.stop}<br>
-                                        ${visit.bus.routes.map(route => route.no).join(' · ')}
-                                    </dd>
-                                </div>
-                                <div class="newcomer-key-row">
-                                    <dt class="newcomer-key-label">${visit.labels.parking}</dt>
-                                    <dd class="newcomer-key-value">${visit.parking}</dd>
-                                </div>
-                            </dl>
-                        </div>
-                    </div>
-                    <div class="newcomer-detail-links">
-                        <a class="btn-next" href="visit.html#location">${firstVisit.mapLink}</a>
-                        <a class="btn-next" href="${children.href}">${children.linkLabel}</a>
-                    </div>
-                </div>
-
-                <div class="liturgy-section" id="firsttime">
-                    <p class="section-eyebrow">First Visit</p>
-                    <h2 class="section-title">참여 안내</h2>
-                    <p class="liturgy-body">${firstVisit.welcome}</p>
-                    <ul class="liturgy-checklist">
-                        <li>예배 중에는 <strong>앉고 서는</strong> 순서가 있습니다. 몸이 불편하시면 앉아 계셔도 됩니다.</li>
-                        <li>예배 순서는 <strong>주보</strong>에 있습니다. 응답은 <strong>자리에 놓인 기도서</strong>를 펴고 함께 읽으시면 됩니다.</li>
-                        <li>성가는 듣기만 하셔도 됩니다. 도움이 필요하면 옆자리 교우나 안내위원에게 말씀해 주세요.</li>
-                        <li>${firstVisit.pets}</li>
-                    </ul>
-                    <div class="newcomer-detail-links" id="liturgy"><a class="btn-next" href="worship.html#eucharist-order">${firstVisit.orderLink}</a></div>
-                </div>
-
-                <div class="liturgy-section" id="communion">
-                    <p class="section-eyebrow">Holy Communion</p>
-                    <h2 class="section-title">영성체 안내</h2>
-                    <div class="communion-grid">
-                        <div class="communion-card">
-                            <h3>세례받으신 분</h3>
-                            <p class="liturgy-body">성공회의 성찬은 모든 그리스도인에게 열려 있습니다. 교파에 관계없이 <strong>세례받은 그리스도인이라면 누구나</strong> 그리스도의 몸과 피를 모실 수 있습니다.</p>
-                            <ul class="liturgy-list">
-                                <li>제대 앞으로 나와 두 손을 펴고 빵을 받으십시오.</li>
-                                <li>받은 빵은 포도주에 찍어 <strong>영하십시오</strong>.<br><small style="color:var(--text-muted); font-size:0.82em;">영하다: 성체를 받아 모시다</small></li>
-                                <li>빵과 포도주를 받을 때 <em>"아멘"</em>으로 응답합니다.</li>
-                                <li>성찬 받는 방법이 궁금하시면 안내위원에게 문의해 주세요.</li>
-                            </ul>
-                        </div>
-                        <div class="communion-card">
-                            <h3>아직 세례를 받지 않으신 분</h3>
-                            <p class="liturgy-body"><strong>제대 앞으로 나오시면 강복(축복)을 받으실 수 있습니다.</strong></p>
-                            <ul class="liturgy-list">
-                                <li>두 손을 가슴에 X자로 모으시면 집전자가 머리에 손을 얹고 강복해 드립니다.</li>
-                                <li>이때 하느님께서 여러분을 맞이하십니다.</li>
-                            </ul>
+                        <div class="info-card">
+                            <h3>${f.travelHeading}</h3>
+                            ${row(f.addressLabel, info.addressShort)}
+                            ${row(L.bus, `${visit.bus.stop}
+                                <span class="bus-list">${visit.bus.routes.map(r => `<span class="bus-chip bus-${r.type}">${r.no}</span>`).join('')}</span>`)}
+                            ${row(L.parking, visit.parking)}
+                            <a class="btn-next" href="visit.html#location">${f.mapLink}</a>
                         </div>
                     </div>
                 </div>
+            </section>
 
-                ${spaceGuide && spaceGuide.items && spaceGuide.items.length ? `
-                <div class="liturgy-section" id="worship-space">
-                    <p class="section-eyebrow">Inside the Church</p>
-                    <h2 class="section-title">전례 공간 안내</h2>
-                    <details class="newcomer-space-details">
-                        <summary>
-                            <span>${firstVisit.spaceLink}</span>
-                            <span class="newcomer-toggle-state">
-                                <span class="newcomer-toggle-expand">${firstVisit.expand}</span>
-                                <span class="newcomer-toggle-collapse">${firstVisit.collapse}</span>
-                                <span class="newcomer-toggle-chevron" aria-hidden="true"></span>
-                            </span>
-                        </summary>
-                        <div class="space-grid">
-                            ${spaceGuide.items.map(item => `
-                                <div class="space-item">
-                                    <span class="space-icon" aria-hidden="true">${icon(item.icon)}</span>
-                                    <div class="space-text">
-                                        <h3 class="space-name">${item.name} <span class="space-en">${item.en}</span></h3>
-                                        <p class="space-desc">${item.desc}</p>
-                                    </div>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </details>
+            <section class="section gc-section-alt" id="firsttime">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 class="section-title">${f.joinTitle}</h2>
+                        <p class="section-sub section-sub--read">${f.welcome}</p>
+                    </div>
+                    <div class="space-grid newcomer-tips">
+                        ${f.tips.map(t => tile(t.icon, t.title, t.text)).join('')}
+                    </div>
+                    <div class="newcomer-actions"><a class="btn-next" href="worship.html#eucharist-order">${f.orderLink}</a></div>
                 </div>
-                ` : ''}
+            </section>
 
-                <div class="newcomer-cta" id="contact">
-                    <h3>예배 문의</h3>
-                    <div class="newcomer-cta-actions">
-                        ${primary.contact ? `<a href="mailto:${primary.contact}" class="newcomer-cta-link" aria-label="${primary.name} 사제에게 이메일">${icon('mail')} 사제에게 이메일</a>` : ''}
-                        <a href="tel:${info.phone}" class="newcomer-cta-link" aria-label="교회 사무실 ${info.phone}에 전화">${icon('phone')} ${info.phone}</a>
+            <section class="section" id="communion">
+                <div class="container">
+                    <div class="section-header"><h2 class="section-title">${communion.title}</h2></div>
+                    <div class="grid newcomer-communion">
+                        ${communion.groups.map(g => `
+                            <div class="info-card">
+                                <h3>${g.title}</h3>
+                                <p class="liturgy-body">${g.lead}</p>
+                                <ul class="liturgy-list">${g.items.map(item => `<li>${item}</li>`).join('')}</ul>
+                            </div>
+                        `).join('')}
                     </div>
                 </div>
-            </div>
+            </section>
+
+            <section class="section gc-section-alt" id="worship-space">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 class="section-title">${spaceGuide.title}</h2>
+                        <p class="section-sub section-sub--read">${spaceGuide.intro}</p>
+                    </div>
+                    <div class="space-grid">
+                        ${spaceGuide.items.map(item => tile(item.icon, `${item.name} <span class="space-en">${item.en}</span>`, item.desc)).join('')}
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="contact">
+                <div class="container">
+                    <div class="section-header"><h2 class="section-title">${f.contactTitle}</h2></div>
+                    <div class="newcomer-actions">
+                        ${primary.contact ? `<a href="mailto:${primary.contact}" class="btn-next" aria-label="${primary.name} ${f.mailLabel}">${icon('mail')} ${f.mailLabel}</a>` : ''}
+                        <a href="tel:${info.phone}" class="btn-next" aria-label="교회 사무실 ${info.phone}에 전화">${icon('phone')} ${info.phone}</a>
+                    </div>
+                </div>
+            </section>
         `;
     }
 };
@@ -969,6 +957,7 @@ const CommunityRenderer = {
         const el = document.getElementById('community-full');
         if (!el) return;
         el.innerHTML = `
+            <h2 class="sr-only">모임 안내</h2>
             <div class="grid">
                 ${CHURCH_DATA.community.groups.map(g => `
                     <div class="card" id="${g.id}" style="text-align:center;">
@@ -1032,6 +1021,7 @@ const GivingRenderer = {
         const { bankName, bank, holder, report, receiptInfo } = CHURCH_DATA.giving;
 
         el.innerHTML = `
+            <h2 class="sr-only">헌금 안내</h2>
             <div class="info-card" id="offering" style="max-width:640px; margin:0 auto;">
                 <h3>헌금 계좌</h3>
                 <div class="bank-card">
@@ -1058,6 +1048,7 @@ const VisitRenderer = {
         const tel = `<a href="tel:${phone}" class="link-plain">${phone}</a>`;
 
         el.innerHTML = `
+            <h2 class="sr-only">주소와 교통</h2>
             <div class="info-card info-card--wide" id="location">
                 <h3>${v.locationTitle}</h3>
                 ${MapHelper.html()}
@@ -1555,6 +1546,7 @@ const MediaRenderer = {
         const { channelUrl, videos, shorts } = CHURCH_DATA.media;
 
         el.innerHTML = `
+            <h2 class="sr-only">영상 목록</h2>
             <div class="video-grid">
                 ${videos.map(v => `
                     <a class="video-card" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer">
@@ -1828,18 +1820,32 @@ const PressRenderer = {
         if (!el || !CHURCH_DATA.press) return;
 
         const articles = [...CHURCH_DATA.press].sort((a, b) => b.date.localeCompare(a.date));
-        el.innerHTML = `
-            <ul class="press-list">
-                ${articles.map(article => `
-                    <li class="press-item">
-                        <div class="press-main">
-                            <a href="${article.url}" target="_blank" rel="noopener" class="press-link">${article.title}</a>
-                            <span class="press-meta">${article.media} · ${article.date}</span>
-                        </div>
-                    </li>
-                `).join('')}
-            </ul>
-        `;
+        const years = new Map();
+        articles.forEach(article => {
+            const year = article.date.slice(0, 4);
+            if (!years.has(year)) years.set(year, []);
+            years.get(year).push(article);
+        });
+
+        const itemHtml = ({ category, media, title, date, url }) => {
+            const month = date.slice(5, 7);
+            return `
+                <li class="press-item">
+                    <p class="press-meta">
+                        <span class="press-category">${category}</span>
+                        <span>${media}</span>
+                        <time datetime="${date.slice(0, 4)}-${month}">${Number(month)}월</time>
+                    </p>
+                    <a href="${url}" target="_blank" rel="noopener" class="press-link">${title}<span class="sr-only">(새 창)</span></a>
+                    <span class="press-mark">${icon('external')}</span>
+                </li>`;
+        };
+
+        el.innerHTML = [...years].map(([year, list]) => `
+            <section class="press-group" aria-labelledby="press-${year}">
+                <h2 class="press-year" id="press-${year}">${year}</h2>
+                <ul class="press-list">${list.map(itemHtml).join('')}</ul>
+            </section>`).join('');
     }
 };
 
@@ -1885,34 +1891,6 @@ const FaqRenderer = {
             ${faq.lead ? `<p class="faq-lead">${faq.lead}</p>` : ''}
             ${catsHtml}
         `;
-    }
-};
-
-/* ── SermonHighlight ───────────────────────────────────────
-   설교·강연의 편집자 강조 문장에 형광펜 밑칠을 긋는다(2026-11-29 사용자 선택).
-   문장이 화면 아래쪽 1/4 위로 올라오면 한 번만 그어지고, 그 뒤로는 그대로 남는다.
-   동작 줄이기를 켰거나 IntersectionObserver가 없으면 아무것도 하지 않는다(처음부터 칠해진 상태). */
-const SermonHighlight = {
-    init(signal) {
-        const body = document.querySelector('.sermon-reading .sermon-body');
-        if (!body || prefersReducedMotion() || !window.IntersectionObserver) return;
-        const marks = [...body.querySelectorAll('.sermon-em')];
-        if (!marks.length) return;
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.add('is-drawn');
-                observer.unobserve(entry.target);
-            });
-        }, { rootMargin: '0px 0px -25% 0px' });
-        // 이미 지나간 문장(주소의 #위치로 들어온 경우 등)은 바로 칠해 둔다
-        const fold = innerHeight * 0.75;
-        marks.forEach(mark => {
-            if (mark.getBoundingClientRect().top < fold) mark.classList.add('is-drawn');
-            else observer.observe(mark);
-        });
-        body.dataset.highlightReady = '';
-        signal?.addEventListener('abort', () => observer.disconnect(), { once: true });
     }
 };
 
@@ -2010,7 +1988,7 @@ const MoreToggle = {
     }
 };
 
-/* 스크롤해 내려가면 아래쪽 블록이 스르륵 떠오른다(모든 페이지, 2026-11-29 전면 개편).
+/* 스크롤해 내려가면 아래쪽 블록이 스르륵 떠오른다(설교 원고를 뺀 페이지, 2026-11-29 전면 개편).
    - 처음 열었을 때 화면에 이미 보이는 요소는 손대지 않는다. 보이던 것을 숨겼다가 다시 띄우면 번쩍인다.
    - 같은 순간 들어온 블록끼리만 70ms씩 차례로 띄운다. 고정 지연을 두면 늦게 스크롤해도 굼뜨다.
    - 다 떠오르면 등장용 클래스를 떼어 요소 본래의 transition·hover로 돌려 놓는다. */
@@ -2021,7 +1999,7 @@ const ScrollReveal = {
     // 고정·sticky 요소와 탭은 움직이지 않는다(조상에 transform이 걸리면 위치 기준이 바뀐다)
     _skip: 'dialog, .page-switch, nav[data-swipe-tabs], .gc-page-nav, .side-nav-host, .sermon-toc, .reading-contents-head',
     // 안으로 들어가 자식을 대상으로 삼는 감싸개
-    _wrappers: 'section, article, .container, .sermon-reading-layout, .sermon-reading-text, .side-nav-layout, .side-nav-content',
+    _wrappers: 'section, article, .container, .sermon-reading-layout, .sermon-reading-text',
 
     _targets(main) {
         const found = [];
@@ -2065,6 +2043,8 @@ const ScrollReveal = {
             if (el.dataset.revealDelay !== undefined) { el.style.transitionDelay = el.dataset.revealDelay; delete el.dataset.revealDelay; }
         });
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        // 설교·강연 원고는 읽는 글이라 움직이지 않는다(2026-12-03 사용자 지적: 어지럽다)
+        if (document.querySelector('.sermon-reading')) return;
         if (!window.IntersectionObserver) return;
         const main = document.querySelector('main');
         if (!main) return;
@@ -3114,10 +3094,11 @@ const NextStepRenderer = {
         document.querySelectorAll('[data-next-step]').forEach(el => {
             const p = d.pages[el.dataset.nextStep];
             if (!p) return;
+            // data.js의 첫 버튼이 주된 행동이다. 녹색으로 만들고 오른쪽에 놓는다.
             const actions = p.actions.map((key, i) => {
                 const l = d.links[key];
                 return `<a href="${l.href}" class="btn-next${i === 0 ? ' btn-next--primary' : ''}">${icon(l.icon)} ${l.label}</a>`;
-            }).join('');
+            }).reverse().join('');
             el.innerHTML = `
                 <div class="container">
                     <h2 class="next-step-cta-eyebrow" id="next-step-title">${d.eyebrow}</h2>
@@ -3922,7 +3903,7 @@ const TapFeedback = {
 // 어절 간격은 건드리지 않고, 변화량은 눈에 띄지 않는 범위로 제한한다. 대상 목록은 style.css의 ≤480px 본문 규칙과 같다.
 const TextFit = {
     SELECTOR: '.story-value-text, .faq-a-text, .faq-a-lead, .info-card p, .liturgy-body, .anglican-para, .space-desc, ' +
-        '.emmaus-lead, .emmaus-stage-desc, .clergy-desc, .bishop-desc, .newcomer-intro-body, ' +
+        '.emmaus-lead, .emmaus-stage-desc, .clergy-desc, .bishop-desc, ' +
         '.worship-card-desc, .worship-card-detail, .logo-desc, .logo-history, .bio-ministry-note',
     CANDIDATES: [0, -0.01, -0.02, 0.01, 0.015],
     _isMobile() { return typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 480px)').matches; },
@@ -4036,7 +4017,6 @@ const App = {
         run('hashScroll', () => this._handleHashScroll());
         // 등장 효과는 해시 이동으로 스크롤 위치가 정해진 뒤에 고른다(처음 보이는 요소는 건드리지 않는다)
         run('ScrollReveal', () => ScrollReveal.init(this._page?.signal));
-        run('SermonHighlight', () => SermonHighlight.init(this._page?.signal));
         run('ScrollProgress', () => ScrollProgress.init());
         run('PageSwitch', () => PageSwitch.init());
         run('SwipeNavigation', () => SwipeNavigation.init());
@@ -4117,9 +4097,9 @@ const App = {
         }
         const navH = parseInt(getComputedStyle(document.documentElement)
             .getPropertyValue('--nav-h')) || 64;
-        // 쪽 안 목차(gc-page-nav)가 머리글 아래에 붙어 있으면 그 높이만큼 더 띄운다. 가로 목차가 아닌 사이드 목차는 그대로 둔다.
+        // 쪽 안 목차(gc-page-nav)가 머리글 아래에 붙어 있으면 그 높이만큼 더 띄운다. 붙지 않는 목차는 더하지 않는다.
         const subNav = document.querySelector('.gc-page-nav');
-        const stickyNav = subNav?.closest('.side-nav-host') || subNav;
+        const stickyNav = subNav;
         const subH = stickyNav && getComputedStyle(stickyNav).position === 'sticky'
             ? stickyNav.getBoundingClientRect().height : 0;
         window.scrollTo({
