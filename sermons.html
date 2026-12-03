@@ -34,7 +34,7 @@
     <link rel="preload" href="fonts/brand-serif.woff2" as="font" type="font/woff2" crossorigin>
     <!-- JS가 꺼져 있으면 메뉴 막대가 끝내 비어 있으므로 그 자리를 숨기고 여백을 줄인다(설교 읽기 페이지) -->
     <noscript><style>.nav-header:empty:has(+ .sermon-reading) { display: none; } .nav-header:empty + .sermon-reading { padding-block-start: clamp(1rem, 2vw, 2rem); }</style></noscript>
-    <link rel="stylesheet" href="style.css?v=f378bf5">
+    <link rel="stylesheet" href="style.css?v=2f9a5a5">
     <script>
         try {
             if (sessionStorage.getItem('menu-swipe-transition')) {
@@ -55,19 +55,28 @@
     <div class="page-hero">
         <p class="section-eyebrow">Sermons</p>
         <h1>설교와 강연</h1>
-        <p>광명교회의 설교와 강연을 모았습니다.</p>
     </div>
+
+    <nav class="gc-page-nav" aria-label="미디어 페이지 이동" data-swipe-tabs>
+        <div class="container">
+            <a href="sermons.html" class="gc-nav-link is-active" aria-current="page">설교와 강연</a>
+            <a href="videos.html" class="gc-nav-link">영상 갤러리</a>
+            <a href="gallery.html" class="gc-nav-link">사진 갤러리</a>
+            <a href="press.html" class="gc-nav-link">언론보도</a>
+        </div>
+    </nav>
 
     <div class="container sermon-content">
         <div id="sermons-full" class="sermon-column"></div>
     </div>
 
+    <section class="section next-step-cta" data-next-step="sermons" aria-labelledby="next-step-title"></section>
     </main>
 
     <footer id="main-footer"></footer>
 
-    <script src="data.js?v=f378bf5" defer></script>
-    <script src="app.js?v=f378bf5" defer></script>
+    <script src="data.js?v=2f9a5a5" defer></script>
+    <script src="app.js?v=2f9a5a5" defer></script>
     <span id="swipe-ready" hidden></span>
 </body>
 </html>
