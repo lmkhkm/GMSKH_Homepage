@@ -135,7 +135,7 @@ const CHURCH_DATA = {
             },
             {
                 "title": "묻고 이야기하기",
-                "desc": "궁금한 것은 자유롭게 말하고, 서로 귀 기울여 듣습니다. 함께 노는 시간도 있습니다."
+                "desc": "궁금한 것은 자유롭게 묻고, 서로 귀 기울여 듣습니다. 함께 노는 시간도 있습니다."
             },
             {
                 "title": "영성체",
@@ -183,6 +183,7 @@ const CHURCH_DATA = {
         ],
         "joinTitle": "참여 안내",
         "placeLabel": "장소",
+        "heroLead": "주일 감사성찬례와 같은 시간에 교육관에서 예배합니다.",
         "place": "교육관",
         "timeLabel": "시간",
         "joinIntro": "궁금한 점은 교회로 문의해 주세요.",
@@ -192,7 +193,7 @@ const CHURCH_DATA = {
         "parentsPlaceLabel": "장소",
         "parentsPlace": "교회 내 소모임 공간",
         "parentsAudienceLabel": "대상",
-        "parentsAudience": "어린이 예배에 아이가 다니고 있다면 누구나",
+        "parentsAudience": "어린이 예배에 자녀를 보내는 양육자라면 누구나",
         "parentsLinkLabel": "양육자모임 안내 보기"
     },
 
@@ -215,12 +216,12 @@ const CHURCH_DATA = {
         weeklyIntro: "광명 희망터는 홀로 사는 어르신과 장애인 가정 등 모두 10가정에 반찬을 전합니다. 매주 토요일 봉사자들이 모여 반찬을 만들고 각 가정에 직접 배달합니다.",
         steps: [
             { title: "한자리에 모입니다", desc: "매주 토요일, 봉사자들이 희망터 주방에 모입니다.", image: { src: "prayer", alt: "주방 조리대 앞에서 두 손을 모으고 기도하는 봉사자들" } },
-            { title: "반찬을 조리합니다", desc: "이웃 가정에 드릴 반찬을 정성껏 만듭니다.", image: { src: "dishes", alt: "용기에 나누어 담은 오이부추무침과 양념장에 담근 달걀" } },
+            { title: "반찬을 만듭니다", desc: "이웃 가정에 드릴 반찬을 정성껏 준비합니다.", image: { src: "dishes", alt: "용기에 나누어 담은 오이부추무침과 양념장에 담근 달걀" } },
             { title: "가정에 전합니다", desc: "만든 반찬을 각 가정에 직접 배달합니다.", image: { src: "handoff", alt: "봉사자가 이웃에게 반찬 봉투를 건네는 모습" } }
         ],
         historyEyebrow: "Our Journey",
         historyTitle: "걸어온 길",
-        historyIntro: "광명 희망터는 어르신 일자리 사업과 노숙인 급식 사업을 해 왔습니다. 홀로 사는 어르신에게 반찬도 전해 왔습니다.",
+        historyIntro: "광명 희망터가 그동안 해 온 일입니다.",
         historyImage: { src: "delivery", alt: "나눔 물품 상자를 가득 실은 차량 앞에 선 봉사자 세 사람", caption: "나눔 물품을 싣고" },
         programs: [
             { title: "노인 일자리 사업", icon: "people" },
@@ -245,7 +246,7 @@ const CHURCH_DATA = {
     home: {
         explore: { title: "광명교회 둘러보기" },
         endLinks: [
-            { label: "교회 주보", href: "bulletin.html", icon: "pen" },
+            { label: "주일 주보", href: "bulletin.html", icon: "pen" },
             { label: "교회 소식", href: "news.html", icon: "mail" },
             { label: "설교·강연", href: "sermons.html", icon: "book" },
             { label: "교회력", href: "sundays.html", icon: "calendar" },
@@ -485,12 +486,40 @@ const CHURCH_DATA = {
 
     bishop: {
         name: "김장환(엘리야)",
-        title: "제7대 서울교구장 주교",
+        title: "제7대 서울교구장 주교 · 대한성공회 의장주교",
         diocese: "대한성공회 서울교구",
         ordained: "2024년 9월 26일 성품 및 승좌",
         photo: "images/clergy/bishop-portrait.jpg",
         photoThumb: "images/clergy/bishop-portrait-450.jpg",
-        desc: "대한성공회 제7대 서울교구장 주교로, 2024년 9월 26일 서울주교좌성당에서 성품식과 승좌식을 거쳐 취임했습니다. 1964년에 태어나 서강대 불어불문학과를 졸업했습니다. 1995년 성공회 사목신학연구원을 마쳤고 1998년 사제 서품을 받았습니다. 오산세마대교회 관할사제, 서울교구 선교교육훈련국장, 대학로교회 관할사제 등을 지냈습니다. 취임사에서는 '사도성을 회복하는 성공회'를 강조했습니다. 세계성공회 선교정신에 따라 교회와 세상을 위해 기도하고 복음을 선포하는 데 전념하겠다고 밝혔습니다.",
+        // 약력 출처: KMC뉴스(2024-04-19), 성공회신문 인터뷰(2024-04-23), 아시아투데이(2026-06-15)
+        desc: "1964년에 태어나 서강대 불어불문학과를 졸업했습니다. 1998년 사제 서품을 받고 수원·오산세마대·분당·대학로교회에서 사목했습니다. 2024년 9월 26일 서울주교좌성당에서 제7대 서울교구장에 승좌했습니다. 2026년 6월 전국의회는 만장일치로 대한성공회 의장주교에 선출했습니다.",
+        quote: "사제가 살아야 교회가 삽니다.",
+        direction: [
+            "선출 직후 성공회신문 인터뷰에서 사제들을 북돋는 일에 전념하겠다고 말했습니다. 사제의 책임과 역량을 기르고 교구의 변화는 선교를 향해야 한다고 밝혔습니다.",
+            "취임사에서는 '사도성을 회복하는 성공회'를 강조했습니다. 세계성공회 선교정신에 따라 기도하고 복음을 선포하는 데 전념하겠다고 밝혔습니다."
+        ],
+        bio: {
+            milestones: [
+                { year: "1986", text: "서강대 불어불문학과 졸업" },
+                { year: "1995", text: "성공회 사목신학연구원 졸업" },
+                { year: "1996", text: "부제 서품" },
+                { year: "1998", text: "사제 서품 · 수원교회 보좌사제" },
+                { year: "2001", text: "동수원교회(현 오산세마대교회) 관할사제" },
+                { year: "2015", text: "서울교구 선교국장 · 교육훈련국장" },
+                { year: "2017", text: "분당교회 관할사제" },
+                { year: "2020", text: "서울교구 강남교무구 총사제" },
+                { year: "2022", text: "대학로교회 관할사제" },
+                { year: "2024", text: "제7대 서울교구장 주교 성품 · 승좌" },
+                { year: "2026", text: "대한성공회 의장주교 선출" }
+            ],
+            roles: ["서울교구장", "대한성공회 의장주교"],
+            externalRoles: ["대한성서공회 이사", "한국교회환경연구소 이사"]
+        },
+        sources: [
+            { label: "성공회신문 인터뷰", url: "http://www.skhnews.or.kr/news/articleView.html?idxno=634" },
+            { label: "KMC뉴스", url: "http://www.kmcnews.kr/news/articleView.html?idxno=16355" },
+            { label: "아시아투데이", url: "https://www.asiatoday.co.kr/kn/view.php?key=20260615010005229" }
+        ],
         note: "광명교회는 대한성공회 서울교구 소속 교회입니다."
     },
 
@@ -500,30 +529,7 @@ const CHURCH_DATA = {
             "광명교회는 모든 존재가 존중받는 공동체, 모든 이가 참여하고 누리는 평등한 교회, 모든 생명이 보호받는 생태적 성소를 지향합니다.",
             "우리는 생명을 가리지 않고 환영합니다. 장애인, 성소수자, 이주노동자, 어린이와 노인, 그리고 동물들까지 — 하느님의 모든 피조물은 이곳에서 환대받습니다."
         ],
-        values: [
-            {
-                icon: "leaf",
-                title: "녹색교회",
-                desc: "생태 보전을 신앙의 과제로 삼고 환경 보호와 동물복지를 실천합니다. 주일 애찬에는 비건 음식도 마련합니다.",
-                href: "greenchurch.html",
-                cta: "녹색교회 자세히 보기"
-            },
-            {
-                icon: "hands-heart",
-                title: "열린 교회",
-                desc: "성소수자·장애인·이주노동자·어린이·노인·동물 등 사회적 소수자와 모든 생명에 열려 있습니다."
-            },
-            {
-                icon: "scales",
-                title: "평등한 교회",
-                desc: "성별·나이·지위에 관계없이 누구나 동등하게 예배에 참여하고 봉사합니다."
-            },
-            {
-                icon: "cross",
-                title: "전례 중심",
-                desc: "성공회 기도서에 따른 전례와 성찬을 예배의 중심에 둡니다."
-            }
-        ],
+        searchWords: "녹색교회 열린 교회 평등한 공동체 전례 전통 성찬 주일 애찬 비건 환대 광명 희망터 동물복지",
         closing: "광명교회는 신앙과 일상, 사람과 이웃이 이어지는 열린 공동체입니다."
     },
 
@@ -600,10 +606,11 @@ const CHURCH_DATA = {
         main: [
             {
                 id: "main",
+                href: "#eucharist-order",
+                linkLabel: "감사성찬례 순서 보기",
                 title: "주일 감사성찬례",
                 en: "Holy Eucharist",
                 time: "일요일 오전 11:00",
-                desc: "성서 봉독과 설교를 듣고 함께 성찬을 나눕니다.",
                 summary: "말씀과 성찬을 나누는 성공회의 주일 예배입니다."
             },
             {
@@ -613,11 +620,11 @@ const CHURCH_DATA = {
                 linkLabel: "어린이 예배 안내",
                 title: "어린이 예배",
                 time: "일요일 오전 11:00",
-                desc: "교육관에서 어린이 눈높이에 맞춰 성공회 전례로 예배합니다."
+                place: "교육관"
             }
         ],
         guide: "",
-        eucharistIntro: "성공회 주일 예배의 중심은 <strong>감사성찬례</strong>입니다. 천주교의 '미사', 개신교의 '성만찬'에 해당하는 예배로, 그리스도교 예배의 뿌리이자 중심입니다.",
+        eucharistIntro: "성공회 주일 예배의 중심은 <strong>감사성찬례</strong>입니다. 천주교의 '미사', 개신교의 '성만찬'에 해당하는 예배입니다. 그리스도교 예배의 뿌리이기도 합니다.",
         eucharistIntroQuote: "감사성찬례는 예수님의 마지막 만찬에서 비롯되었습니다.",
         liturgy: {
             title: "성공회 전례",
@@ -638,10 +645,10 @@ const CHURCH_DATA = {
             addressLabel: "주소",
             mapLink: "지도·길찾기",
             joinTitle: "참여 안내",
-            welcome: "교회가 처음이거나 세례를 받지 않으셨어도 함께 예배하실 수 있습니다.",
+            welcome: "교회가 처음이신 분도, 세례를 받지 않으신 분도 함께 예배하실 수 있습니다.",
             tips: [
-                { icon: "people", title: "앉고 서기", text: "예배 중에는 <strong>앉고 서는</strong> 순서가 있습니다. 몸이 불편하시면 앉아 계셔도 됩니다." },
-                { icon: "books", title: "주보와 기도서", text: "예배 순서는 <strong>주보</strong>에 있습니다. 응답은 <strong>자리에 놓인 기도서</strong>를 펴고 함께 읽으시면 됩니다." },
+                { icon: "people", title: "앉고 서기", text: "예배 중에는 <strong>일어서거나 앉는</strong> 때가 있습니다. 몸이 불편하시면 앉아 계셔도 됩니다." },
+                { icon: "books", title: "주보와 기도서", text: "예배 순서는 <strong>주보</strong>에 있습니다. 응답할 때는 <strong>자리에 놓인 기도서</strong>를 펴고 함께 읽으시면 됩니다." },
                 { icon: "music", title: "성가", text: "성가는 듣기만 하셔도 됩니다. 도움이 필요하면 옆자리 교우나 안내위원에게 말씀해 주세요." },
                 { icon: "paw", title: "반려동물", text: "반려동물과 함께 오셨다면 예배 후 사제님께 강복(축복 기도)을 청하셔도 됩니다." }
             ],
@@ -684,7 +691,7 @@ const CHURCH_DATA = {
             {
                 title: "말씀의 전례",
                 items: [
-                    "제1독서(구약) · 성시(시편) · 제2독서(서신서)",
+                    "제1독서 · 성시(시편) · 제2독서",
                     "복음환호송(<em>\"알렐루야, 알렐루야\"</em>) 후 <strong>복음서 봉독</strong>과 설교",
                     "니케아 신경 또는 사도신경으로 신앙을 함께 고백합니다.",
                     "교회와 세상, 이웃과 자신을 위한 중보기도 — 회중은 <em>\"주여, 우리의 기도를 들으소서\"</em>로 응답합니다."
@@ -715,7 +722,7 @@ const CHURCH_DATA = {
                     icon: "drop",
                     name: "성수대",
                     en: "Holy Water",
-                    desc: "예배당 입구에 놓인 성수입니다. 손끝에 성수를 적셔 십자 성호를 긋고 예배의 자리로 들어섭니다. 세례로 하느님의 백성이 되었음을 기억하는 몸짓입니다."
+                    desc: "예배당 입구에 성수를 담아 둔 곳입니다. 손끝에 성수를 묻혀 십자 성호를 긋고 예배의 자리로 들어섭니다. 세례로 하느님의 백성이 되었음을 기억하는 몸짓입니다."
                 },
                 {
                     icon: "book",
@@ -766,7 +773,7 @@ const CHURCH_DATA = {
         prayer: {
             dailyOfficeIntro: [
                 "성무일과(매일기도)는 정해진 시간에 드리는 교회의 공적 기도입니다. \"늘 기도하십시오\"(1데살 5:17)라는 말씀을 따라 초대교회와 수도원 전통에서 이어져 온 기도의 리듬입니다.",
-                "성공회 기도서에는 하루의 흐름을 따르는 네 가지 기도가 있습니다. 시편과 성서 봉독, 송가와 기도로 이루어집니다. 공동체나 개인이 날마다 같은 기도문으로 하느님 앞에서 하루를 열고 닫습니다.",
+                "성공회 기도서에는 하루의 흐름을 따르는 네 가지 기도가 있습니다. 시편과 성서 봉독, 송가와 기도로 이루어집니다.",
                 "날마다 같은 기도문을 되풀이하는 뜻은 같은 말씀을 거듭 새기며 하루의 때를 거룩하게 구별하는 데 있습니다. 아래 기도서를 따라 함께 기도할 수 있습니다."
             ],
             dailyOffice: [
@@ -860,13 +867,13 @@ const CHURCH_DATA = {
                 id: "agape",
                 title: "주일 애찬",
                 desc: "예배 후 함께 음식을 나누는 자리",
-                note: "비건 음식도 함께 준비합니다",
-                footnote: "* 비건: 계란·우유도 포함하지 않는 완전 채식",
+                note: "비건 음식도 준비합니다",
+                footnote: "* 비건: 달걀과 우유도 넣지 않는 완전 채식",
                 icon: "bowl"
             }
         ],
         smallgroups: {
-            intro: "정해진 교재나 형식 없이 솔직한 만남을 중심에 둔 작은 모임입니다.",
+            intro: "정해진 교재나 형식은 없습니다. 솔직한 만남이 중심인 작은 모임입니다.",
             groups: [
                 {
                     id: "parents",
@@ -874,12 +881,12 @@ const CHURCH_DATA = {
                     title: "어린이 예배 양육자모임",
                     en: "Sunday School Parents",
                     schedule: "매월 셋째 주일 애찬 후",
-                    desc: "아이를 신앙 안에서 키우는 일은 부모 혼자 감당하기 어렵습니다. 어린이 예배에 자녀를 보내는 양육자들이 모여 가정의 신앙 교육을 솔직하게 이야기하고 서로를 위해 기도합니다.",
+                    desc: "아이를 신앙 안에서 키우는 일은 부모 혼자 감당하기 어렵습니다. 어린이 예배에 자녀를 보내는 양육자들이 모입니다. 가정의 신앙 교육을 두고 솔직하게 이야기하고 서로를 위해 기도합니다.",
                     details: [
                         "매월 셋째 주일 애찬을 마친 뒤 교회 소모임 공간에서 모입니다.",
                         "그달의 관심사와 고민을 자유롭게 나눕니다.",
                         "모임은 한 시간 안팎이며 기도와 나눔으로 마칩니다.",
-                        "어린이 예배에 아이가 다니고 있다면 누구나 참여할 수 있습니다."
+                        "어린이 예배에 자녀를 보내는 양육자라면 누구나 참여할 수 있습니다."
                     ]
                 }
             ]
@@ -1075,10 +1082,10 @@ const CHURCH_DATA = {
         // 미디어 허브(media.html) 카드 — MediaHubRenderer가 렌더
         hub: {
             cards: [
-                { icon: "book", title: "설교와 강연", desc: "주일 설교와 교회 강연을 글로 읽을 수 있습니다.", href: "sermons.html", action: "설교·강연 읽기" },
-                { icon: "film", title: "영상 갤러리", desc: "성공회의 신앙과 예배, 광명교회 공동체 이야기를 담은 유튜브 영상.", href: "videos.html",  action: "영상 보기" },
-                { icon: "camera", title: "사진 갤러리", desc: "예배와 나눔, 절기의 순간들을 담은 공동체 사진 모음.",            href: "gallery.html", action: "사진 보기" },
-                { icon: "link", title: "언론보도", desc: "언론에 소개된 광명교회 소식을 모았습니다.", href: "press.html", action: "기사 보기" }
+                { icon: "book", title: "설교와 강연", desc: "글로 읽는 주일 설교와 교회 강연", href: "sermons.html", action: "설교·강연 읽기" },
+                { icon: "film", title: "영상 갤러리", desc: "성공회 신앙과 예배, 광명교회 이야기를 담은 영상", href: "videos.html",  action: "영상 보기" },
+                { icon: "camera", title: "사진 갤러리", desc: "예배와 나눔, 절기의 순간을 담은 사진",            href: "gallery.html", action: "사진 보기" },
+                { icon: "link", title: "언론보도", desc: "언론에 소개된 광명교회 소식", href: "press.html", action: "기사 보기" }
             ]
         },
         channelUrl: "https://youtube.com/channel/UCDaJNUSrCsljsECQpKDBv7A",
@@ -1576,7 +1583,7 @@ const CHURCH_DATA = {
 
     bulletins: {
         labels: { thisWeek: "이번 주", latest: "최근 등록" },
-        intro: "예배 순서와 공동체 소식을 담은 주간 주보입니다.",
+        intro: "예배 순서와 공동체 소식을 담은 주일 주보입니다.",
         newsEmpty: "등록된 교회소식이 없습니다.",
         // 모바일 주보(jubo/)는 홈페이지에서 연결하지 않는다(교우에게만 주소 안내, 2026-11-01). 다시 연결하려면 mobile: { href, label, desc }
         items: [
@@ -1716,7 +1723,7 @@ const CHURCH_DATA = {
             {
                 id: "p15",
                 title: "이웃에게 드릴 반찬",
-                desc: "이웃 가정에 드릴 반찬을 정성껏 만듭니다.",
+                desc: "이웃 가정에 드릴 반찬을 정성껏 준비합니다.",
                 category: "공동체",
                 date: "",
                 src: "images/gallery/community/hopecenter-dishes.webp",
@@ -1986,8 +1993,8 @@ const CHURCH_DATA = {
                 { label: "어린이 예배",     href: "children.html" },
                 { label: "감사성찬례 순서",  href: "worship.html#eucharist-order" },
                 { label: "공동기도서와 성가", href: "worship.html#bcp-hymnal" },
-                { label: "성무일과(매일기도)", href: "worship.html#daily-office" },
                 { label: "예배 자료",       href: "worship.html#resources" },
+                { label: "성무일과", href: "worship.html#daily-office" },
                 { label: "교회력",         href: "sundays.html" }
             ]
         },
