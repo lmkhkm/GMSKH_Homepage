@@ -67,7 +67,7 @@
     --hover-shadow:    0 12px 36px rgba(28, 67, 54, 0.14);
     --hover-shadow-sm: 0 8px 26px rgba(28, 67, 54, 0.11);
     /* Type scale — 본문·컴포넌트 공통 (크기 난립 방지) */
-    --fs-label:  0.78rem;   /* 소형 라벨·캡션 */
+    --fs-label:  0.8125rem;   /* 소형 라벨·캡션 */
     --fs-md:     0.85rem;   /* 중간 캡션·부가 본문 */
     --fs-sub:    1.3rem;    /* 작은 구역 제목 */
     --fs-sm:     0.9rem;    /* 보조 본문 */
@@ -591,7 +591,7 @@ main h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
 /* 장식용 아이콘 자리는 테마색 선으로 통일 */
 .story-value-icon, .resource-icon, .card-icon, .anglican-pillar-icon, .korea-hl-icon,
 .space-icon, .placeholder-icon, .emmaus-join-icon, .bio-ministry-icon, .about-brief-award-icon,
-.faq-cat-icon, .val-icon, .iona-link-card__icon {
+.faq-cat-icon, .iona-link-card__icon {
     color: var(--theme);
 }
 .iona-link-card__icon { font-size: 1.3rem; line-height: 1; flex-shrink: 0; }
@@ -1157,40 +1157,6 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     word-break: keep-all;
     overflow-wrap: break-word;
 }
-
-/* Philosophy values */
-.values-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-    gap: 1.25rem;
-}
-.value-card {
-    background: var(--cream);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 1.75rem 1.5rem;
-    transition: transform var(--dur-slow) var(--ease-out),
-                box-shadow var(--dur-slow) var(--ease-out),
-                border-color var(--dur-slow);
-}
-.value-card .val-icon { font-size: 1.8rem; margin-bottom: 0.85rem; }
-.value-card h3 { font-size: var(--fs-body); font-weight: 700; color: var(--heading); margin-bottom: 0.5rem; }
-.value-card p { font-size: var(--fs-sm); color: var(--text-muted); line-height: 1.8; }
-
-.value-card--link {
-    display: block;
-    text-decoration: none;
-    color: inherit;
-}
-.value-card--link:hover { border-color: var(--green-mid); }
-.value-card-cta {
-    display: inline-block;
-    margin-top: 0.85rem;
-    font-size: var(--fs-md);
-    font-weight: 600;
-    color: var(--green-mid);
-}
-.value-card--link:hover .value-card-cta { color: var(--heading); }
 
 .philosophy-intro {
     max-width: 740px;
@@ -2431,6 +2397,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     border: 1px solid var(--green-soft);
     border-radius: var(--radius-pill);
     padding: 0.25rem 0.7rem;
+    min-height: 36px;
     line-height: 1.4;
     transition: background var(--dur), color var(--dur);
     word-break: keep-all;
@@ -2448,12 +2415,14 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 
 .liturgy-season-badge .season-dot      { background: var(--season); }
 .liturgy-season-badge .season-name     { color: var(--season-ink, var(--season)); font-weight: 700; }
-.liturgy-guide .section-eyebrow        { color: var(--season-ink, var(--season)); }
+.liturgy-guide:not(.liturgy-guide--brand) .section-eyebrow { color: var(--season-ink, var(--season)); }
 .liturgy-guide .liturgy-inner-quote    { border-left-color: var(--season); }
+/* 예배 페이지: 구조 요소는 브랜드 녹색, 전례색은 절기 표시와 순서 번호에만 */
+.liturgy-guide--brand .liturgy-inner-quote { border-left-color: var(--md-primary); }
 .liturgy-guide .liturgy-card           { border-left-color: var(--season); }
 .liturgy-guide .step-num               { background: var(--season); color: var(--season-on, #fff); }
-.liturgy-guide .resource-card          { border-top: 3px solid var(--season); }
-.liturgy-guide .resource-link          { color: var(--season-ink, var(--season)); }
+.liturgy-guide:not(.liturgy-guide--brand) .resource-card { border-top: 3px solid var(--season); }
+.liturgy-guide:not(.liturgy-guide--brand) .resource-link { color: var(--season-ink, var(--season)); }
 .liturgy-guide .space-item             { border-top-color: var(--season); }
 .liturgy-guide .check-icon             { color: var(--season-ink, var(--season)); }
 
@@ -2462,7 +2431,8 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     margin: 4rem auto 0;
 }
 /* 공동기도서와 성가: 제목도 다른 예배 단락처럼 본문과 같은 760px 칼럼에 맞춘다 */
-#worship-bcp { max-width: 760px; margin: 0 auto; }
+#worship-services, #worship-bcp { max-width: 760px; margin: 0 auto; }
+#worship-resources .section-title { margin-bottom: var(--space-6); }
 .liturgy-season-badge {
     display: inline-flex;
     flex-wrap: wrap;   /* 좁은 화면: '성령강림 후'가 글자 중간에서 끊기지 않고 항목 단위로 줄바꿈 */
@@ -2493,6 +2463,8 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 }
 /* 처음 오신 분: 카드·정보 줄·타일은 사이트 공통 부품을 쓰고, 여기서는 배치만 정한다 */
 .newcomer-visit .info-card { display: flex; flex-direction: column; }
+/* 카드 제목과 첫 내용 사이를 예배 시간 카드와 같은 간격으로 */
+.newcomer-visit .info-card h3, .newcomer-communion .info-card h3 { margin-bottom: var(--space-3); padding-bottom: 0; }
 .newcomer-visit .info-row strong { min-width: 4.75rem; }
 .newcomer-visit .btn-next { align-self: flex-start; margin-top: auto; }
 .newcomer-visit .info-row:last-of-type { margin-bottom: var(--space-5); }
@@ -2512,10 +2484,12 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     #worship-space .space-item { grid-column: span 2; }
     #worship-space .space-item:nth-child(4) { grid-column: 2 / span 2; }
 }
-/* 휴대폰: 아이콘을 이름 옆에 두고 설명은 카드 폭을 모두 쓴다 */
+/* 휴대폰: 카드 여러 장을 구분선으로 나눈 한 묶음으로 줄인다. 아이콘은 이름 옆에, 설명은 폭을 모두 쓴다 */
 @media (max-width: 480px) {
-    #newcomer-full .space-grid { gap: 0.75rem; }
-    #newcomer-full .space-item { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 0.75rem; row-gap: 0.5rem; padding: 1.15rem 1rem; }
+    #newcomer-full .space-grid { gap: 0; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+    #newcomer-full .space-item { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 0.625rem; row-gap: 0.375rem; padding: 0.875rem 1rem; background: transparent; border: 0; border-radius: 0; box-shadow: none; transform: none; }
+    #newcomer-full .space-item + .space-item { border-top: 1px solid var(--border); }
+    #newcomer-full .space-icon { font-size: 1.2rem; }
     #newcomer-full .space-text { display: contents; }
     #newcomer-full .space-name { margin: 0; }
     #newcomer-full .space-desc { grid-column: 1 / -1; }
@@ -2691,13 +2665,18 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 .worship-season { text-align: center; }
 .worship-season .liturgy-season-badge { margin-bottom: 0; }   /* 단락 끝이라 아래 여백은 섹션 여백에 맡긴다 */
 .worship-time          { color: var(--green-mid); font-weight: 700; }
-.worship-card-desc     { margin-top: 1rem; color: var(--text-muted); font-size: var(--fs-desc); line-height: 1.9; }
+.worship-services-grid .info-card h3 { margin-bottom: var(--space-3); padding-bottom: 0; }
 .worship-card-quote    { margin-top: 1.25rem; font-size: var(--fs-sm); }
 .worship-card-cite     { font-size: var(--fs-label); font-style: normal; color: var(--text-muted); }
 .worship-card-detail   { margin-top: 1rem; font-size: var(--fs-desc); color: var(--text-muted); line-height: 1.9; }
-.worship-card-desc + .btn-next { margin-top: 1.25rem; }
+/* 두 시간 카드의 버튼은 카드 바닥에 나란히 둔다 */
+.worship-services-grid .info-card { display: flex; flex-direction: column; }
+.worship-services-grid .info-row:last-of-type { margin-bottom: var(--space-5); }
+.worship-services-grid .btn-next { margin-top: auto; }
+@media (min-width: 600px) { .worship-services-grid .btn-next { align-self: flex-start; } }
 .liturgy-body--lead    { margin-bottom: 1.5rem; }
-.resource-en           { font-size: var(--fs-label); color: var(--text-muted); margin-bottom: 0.4rem; }
+.office-intro          { margin-bottom: 1.5rem; }
+.resource-desc.resource-en { font-size: var(--fs-label); margin-bottom: 0.4rem; flex-grow: 0; }   /* 영문 이름은 이름 바로 아래에 붙인다 */
 .resource-grid--single { --resource-cols: 1; grid-template-columns: 1fr; }
 /* 카드가 네 장일 때 3+1로 한 장만 남지 않게 2×2로 놓는다 (성무일과) */
 @media (min-width: 600px) {
@@ -2748,6 +2727,62 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     overflow-wrap: break-word;
 }
 .resource-link { color: var(--md-primary); font-size: var(--fs-md); font-weight: 700; letter-spacing: 0.01em; }
+
+/* 휴대폰: 예배 페이지의 링크 카드는 「아이콘 · 이름 · 설명 · 화살표」 한 줄 목록으로 줄인다 */
+@media (max-width: 599px) {
+    .liturgy-guide--brand .resource-grid { gap: 0.625rem; }
+    .liturgy-guide--brand .resource-card {
+        display: grid;
+        grid-template-columns: auto auto minmax(0, 1fr) auto;
+        column-gap: 0.875rem;
+        align-content: center;
+        padding: 0.875rem 1rem;
+        border-radius: var(--radius-md);
+    }
+    .liturgy-guide--brand .resource-card > * { grid-column: 2 / 4; margin: 0; }
+    /* 영문 이름은 우리말 이름 옆에 놓아 한 줄을 아낀다 */
+    .liturgy-guide--brand .resource-card:has(.resource-en) > .resource-title { grid-column: 2; }
+    .liturgy-guide--brand .resource-card > .resource-desc.resource-en { grid-column: 3; align-self: baseline; margin: 0 0 0 -0.375rem; }
+    .liturgy-guide--brand .resource-card > .resource-title { align-self: baseline; }
+    .liturgy-guide--brand .resource-icon { grid-column: 1; grid-row: 1 / span 3; align-self: center; font-size: 1.5rem; }
+    .liturgy-guide--brand .resource-icon svg { width: 1.5rem; height: 1.5rem; }
+    .liturgy-guide--brand .resource-desc { line-height: 1.6; }
+    .liturgy-guide--brand .resource-card::after { content: "›"; grid-column: 4; grid-row: 1 / span 3; align-self: center; color: var(--md-primary); font-size: 1.4rem; }
+    /* 동작 이름은 화살표가 대신한다(낭독기에는 남긴다). PDF 내려받기는 눌러야 아는 정보라 글자를 둔다 */
+    .liturgy-guide--brand .resource-grid:not(.resource-grid--single) .resource-link { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+@media (max-width: 374px) {
+    .liturgy-guide--brand .resource-card { column-gap: 0.625rem; padding-inline: 0.75rem; }
+    .gc-nav-link[data-worship-section] { padding-inline: 0.2rem; font-size: 0.75rem; letter-spacing: -0.04em; }
+}
+
+/* 허브 카드(공동체·미디어): 아이콘 옆에 글을 두고 네 장을 2×2로 놓는다 */
+.resource-grid.resource-grid--hub { grid-template-columns: minmax(0, 1fr); }
+.resource-grid--hub .resource-card { flex-direction: row; align-items: flex-start; gap: 1.25rem; padding: 1.75rem; }
+.resource-grid--hub .resource-icon { flex-shrink: 0; margin: 0; }
+.resource-body { display: flex; flex-direction: column; flex: 1; align-self: stretch; min-width: 0; }
+.resource-grid--hub .resource-title { font-size: var(--md-title-l); margin-top: 0.15rem; }
+.resource-grid--hub .resource-desc { flex-grow: 0; margin-bottom: 0; line-height: 1.65; }
+.resource-footnote { font-size: var(--fs-label); color: var(--text-muted); margin-top: 0.4rem; }
+.resource-grid--hub .resource-link { margin-top: auto; padding-top: 1rem; }
+.resource-grid--hub .resource-link::after { content: " →"; content: " →" / ""; }
+@media (min-width: 700px) {
+    .resource-grid.resource-grid--hub { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* 안내만 하는 상자는 누를 수 없으므로 hover에 반응하지 않는다 */
+.resource-grid--hub div.resource-card:hover { border-color: var(--border); box-shadow: none; }
+/* 휴대폰: 한 줄 목록. 동작 이름은 화살표가 대신한다(낭독기에는 남긴다) */
+@media (max-width: 599px) {
+    .resource-grid.resource-grid--hub { gap: 0.625rem; }
+    .resource-grid--hub .resource-card { gap: 0.875rem; padding: 1rem; border-radius: var(--radius-md); }
+    .resource-grid--hub a.resource-card { padding-right: 2.25rem; }
+    .resource-grid--hub .resource-icon { font-size: 1.4rem; }
+    .resource-grid--hub .resource-icon svg { width: 1.4rem; height: 1.4rem; }
+    .resource-grid--hub .resource-title { margin-bottom: 0.2rem; }
+    .resource-grid--hub .resource-link { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .resource-grid--hub a.resource-card::after { content: "›"; content: "›" / ""; position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--md-primary); font-size: 1.4rem; }
+}
 
 /* Lectionary Calendar */
 .lectionary-cal-wrap {
@@ -2821,6 +2856,8 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 }
 /* 본문 참조 → 공동번역 성서 링크 */
 .lectionary-ref-link {
+    display: inline-block;
+    padding-block: 0.3rem;
     color: var(--theme);
     text-decoration: underline;
     text-underline-offset: 0.2em;
@@ -3221,29 +3258,6 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     .btn-live, .btn-outline { width: 100%; max-width: 280px; text-align: center; }
 }
 
-/* ── Community card note (footnote) ─────────────────────── */
-.community-card-note { font-size: var(--fs-label); color: var(--text-muted); margin-top: 0.5rem; }
-
-/* ── Community detail link ───────────────────────────────── */
-.community-detail-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    margin-top: 1rem;
-    padding: 0.4rem 0;
-    color: var(--theme);
-    font-size: var(--fs-md);
-    font-weight: 700;
-    transition: color var(--dur), gap var(--dur-slow) var(--ease-out);
-}
-.community-detail-link:hover {
-    color: var(--heading);
-    gap: 0.55rem;
-}
-/* 카드 높이가 같은 행에서 '자세히 보기' 링크가 같은 높이에 놓이도록 하단 정렬 */
-#community-full .card { display: flex; flex-direction: column; align-items: center; }
-#community-full .card .community-detail-link { margin-top: auto; padding-top: 1.4rem; align-self: center; }   /* auto margin은 기존 1rem 간격을 대체하므로 padding으로 보존 */
-
 /* ── Emmaus page ─────────────────────────────────────────── */
 .emmaus-intro-grid {
     display: grid;
@@ -3413,7 +3427,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     color: var(--theme);
     font-size: var(--fs-sm);
     font-weight: 600;
-    margin-top: 0.35rem;
+    padding-block: 0.4rem;
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 2px;
@@ -3465,7 +3479,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 }
 .placeholder-contact:hover { background: var(--theme); color: var(--theme-on); }
 
-/* ── 교회 이야기 (clergy.html#identity, greenchurch.html) ─── */
+/* ── 교회 이야기 (clergy.html#philosophy, greenchurch.html) ─── */
 
 .story-lead {
     max-width: 760px;
@@ -4178,9 +4192,9 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
         --md-outline:                #8a948d;  /* 카드 면 5.1:1 */
     }
     /* 절기색을 텍스트로 쓰는 요소 — 어두운 배경에서 가독성 확보 위해 밝게 보정 */
-    .liturgy-guide .section-eyebrow,
+    .liturgy-guide:not(.liturgy-guide--brand) .section-eyebrow,
     .liturgy-season-badge .season-name,
-    .liturgy-guide .resource-link,
+    .liturgy-guide:not(.liturgy-guide--brand) .resource-link,
     .liturgy-guide .check-icon {
         color: color-mix(in srgb, var(--season) 50%, var(--heading));
     }
@@ -4405,6 +4419,13 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     color: var(--text);
     opacity: 0.85;
 }
+.bishop-more .bishop-desc { margin-bottom: 0.75rem; }
+.bishop-sources {
+    margin-top: 1.25rem;
+    font-size: var(--fs-label);
+    color: var(--text-muted);
+}
+.bishop-sources a { display: inline-block; padding-block: 0.3rem; color: var(--theme); text-decoration: underline; text-underline-offset: 2px; }
 .bishop-note {
     font-size: var(--fs-label);
     color: var(--text-muted);
@@ -5252,7 +5273,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 /* ── 아이콘 배지 — 컴포넌트별 font-size 뒤에 두어 크기를 통일 ── */
 /* 카드 속 큰 아이콘은 가는 원 배지 안에 — 선 아이콘이 허공에 뜨지 않게 */
 .story-value-icon, .resource-icon, .card-icon, .anglican-pillar-icon,
-.space-icon, .placeholder-icon, .emmaus-join-icon, .val-icon {
+.space-icon, .placeholder-icon, .emmaus-join-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -5266,19 +5287,18 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     background: color-mix(in srgb, var(--theme) 7%, transparent);
 }
 .story-value-icon .ico, .resource-icon .ico, .card-icon .ico, .anglican-pillar-icon .ico,
-.space-icon .ico, .placeholder-icon .ico, .emmaus-join-icon .ico, .val-icon .ico {
+.space-icon .ico, .placeholder-icon .ico, .emmaus-join-icon .ico {
     width: 0.9em;
     height: 0.9em;
     vertical-align: 0;
 }
 
 /* ── M3 카드 상호작용 (docs/design-material-plan.md 2단계) ──────
-   정보만 담은 카드(.card, .info-card, .value-card, .anglican-pillar, .mission-mark, .liturgy-step)는
+   정보만 담은 카드(.card, .info-card, .anglican-pillar, .mission-mark, .liturgy-step)는
    누를 수 없으므로 hover에 반응하지 않는다.
    누르는 카드·링크 상자는 떠오르지 않고, 면 위에 primary 상태 레이어(inset 그림자)를 덮는다.
    썸네일이 있는 카드는 그림 위가 아니라 글자 영역에만 막이 보인다. */
-.resource-card, .map-btn, .links-card, .video-card, .shorts-card,
-.value-card--link {
+.resource-card, .map-btn, .links-card, .video-card, .shorts-card {
     -webkit-tap-highlight-color: transparent;
     /* opacity·transform은 스크롤 등장(.reveal)용 — 이 선언이 .reveal의 transition을 덮으므로 함께 둔다 */
     transition: box-shadow var(--dur) var(--md-ease-standard), border-color var(--dur) var(--md-ease-standard),
@@ -5286,18 +5306,17 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 }
 @media (hover: hover) {
     .resource-card:hover, .map-btn:hover, .links-card:hover,
-    .video-card:hover, .shorts-card:hover, .value-card--link:hover {
+    .video-card:hover, .shorts-card:hover {
         border-color: var(--md-outline);
         box-shadow: var(--md-elevation-1), var(--md-layer-hover);
     }
 }
 .resource-card:focus-visible, .map-btn:focus-visible,
-.links-card:focus-visible, .video-card:focus-visible, .shorts-card:focus-visible,
-.value-card--link:focus-visible {
+.links-card:focus-visible, .video-card:focus-visible, .shorts-card:focus-visible {
     box-shadow: var(--md-layer-focus);
 }
 .resource-card:active, .map-btn:active, .links-card:active,
-.video-card:active, .shorts-card:active, .value-card--link:active {
+.video-card:active, .shorts-card:active {
     box-shadow: var(--md-layer-pressed);
     transition: none;
 }
@@ -5648,9 +5667,6 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .liturgy-section .info-card h2.section-title--sub { margin: 0; }
 .nowrap { white-space: nowrap; }
 
-/* 4개 카드는 2×2로(community) */
-#community-full .grid { grid-template-columns: repeat(2, 1fr); }
-@media (max-width: 700px) { #community-full .grid { grid-template-columns: 1fr; } }
 
 /* 모바일 본문 폭 확보: keep-all 한글은 어절 단위로만 줄을 바꿔 좁은 칸에서 줄 끝이 들쭉날쭉해지므로 좌우 여백을 줄여 한 줄 글자 수를 늘린다 */
 @media (max-width: 480px) {
@@ -5660,7 +5676,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
        줄은 어절 단위로 바꾼다. 음절 단위(break-all)는 「띕니 / 다.」처럼 낱말 중간을 끊어 읽기 어렵다(2026-11-27 사용자 지적) */
     .story-value-text, .faq-a-text, .faq-a-lead, .info-card p, .liturgy-body, .anglican-para, .space-desc,
     .emmaus-lead, .emmaus-stage-desc, .clergy-desc, .bishop-desc,
-    .worship-card-desc, .worship-card-detail, .logo-desc, .logo-history, .bio-ministry-note {
+    .worship-card-detail, .logo-desc, .logo-history, .bio-ministry-note {
         text-align: left;
         word-break: keep-all;
         overflow-wrap: break-word;
@@ -5684,7 +5700,6 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     .step-list li, .liturgy-body.liturgy-body--lead {
         word-break: keep-all;
         overflow-wrap: break-word;
-        text-wrap: pretty;
     }
 }
 
@@ -5997,13 +6012,15 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .lit-cal-nav, .lect-nav-btn { min-width: 44px; min-height: 44px; }
 
 /* 교회 소개 — 이야기의 아이콘과 본문을 같은 줄에서 읽는다. */
-#identity .story-value {
+#philosophy .philosophy-intro, #philosophy-closing { max-width: 860px; margin-inline: auto; }
+
+#philosophy .story-value {
     flex-direction: row;
     gap: clamp(0.75rem, 2.5vw, 1.25rem);
     border-left-width: 1px;
 }
 
-#identity .story-value-icon {
+#philosophy .story-value-icon {
     font-size: 1.25rem;
 }
 
@@ -6012,3 +6029,13 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     margin: 0 auto 1.25rem;
     color: var(--text-muted);
 }
+
+/* 휴대폰의 교회력 절기 카드는 아이콘을 빼고 낮게 쌓는다 */
+@media (max-width: 599px) {
+    .season-cards .resource-card { padding: 1.1rem 1.25rem; }
+    .season-cards .resource-icon { display: none; }
+    .season-cards .resource-title { margin-top: 0; padding-right: 2.5rem; }
+}
+
+.refs-wrap > .more-toggle:first-child,
+.bishop-more > .more-toggle:first-child { margin-top: var(--space-4); }

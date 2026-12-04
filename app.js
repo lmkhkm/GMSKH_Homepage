@@ -602,7 +602,7 @@ const ChildrenRenderer = {
                     <div>
                         <p class="section-eyebrow">${d.heroEyebrow}</p>
                         <h1>${service.title}</h1>
-                        <p>${service.summary}</p>
+                        <p>${d.heroLead}</p>
                     </div>
                     <img class="hero-illustration" src="images/hero/band/children.webp" srcset="images/hero/band/children-800.webp 800w, images/hero/band/children.webp 1344w" sizes="(max-width: 432px) calc(100vw - 2rem), (max-width: 799px) 400px, 384px" width="1344" height="672" alt="${d.heroAlt}" fetchpriority="high" decoding="async">
                 </div>
@@ -730,7 +730,11 @@ const WorshipRenderer = {
                             <strong>시간</strong>
                             <span class="worship-time">${w.time}</span>
                         </div>
-                        <p class="worship-card-desc">${w.desc}</p>
+                        ${w.place ? `
+                        <div class="info-row">
+                            <strong>장소</strong>
+                            <span>${w.place}</span>
+                        </div>` : ''}
                         ${w.href ? `<a class="btn-next" href="${w.href}">${w.linkLabel}</a>` : ''}
                         ${w.verse ? `
                         <blockquote class="liturgy-inner-quote worship-card-quote">
@@ -754,18 +758,14 @@ const WorshipRenderer = {
 
     _eucharist({ eucharistIntro, eucharistIntroQuote, eucharistOrder, liturgy }) {
         return `
-            <div class="liturgy-guide">
+            <div class="liturgy-guide liturgy-guide--brand">
                 <div class="liturgy-section">
                     <p class="section-eyebrow">Eucharist</p>
                     <h2 class="section-title">감사성찬례란?</h2>
                     <p class="liturgy-body">${eucharistIntro}</p>
                     <blockquote class="liturgy-inner-quote">${eucharistIntroQuote}</blockquote>
                 </div>
-                <div class="liturgy-section" id="liturgy">
-                    <h2 class="section-title">${liturgy.title}</h2>
-                    ${liturgy.paragraphs.map(p => `<p class="liturgy-body">${p}</p>`).join('')}
-                </div>
-                <div class="liturgy-section">
+                <div class="liturgy-section" id="eucharist-order">
                     <p class="section-eyebrow">Order of Service</p>
                     <h2 class="section-title">감사성찬례 순서</h2>
                     <p class="liturgy-body liturgy-body--lead">감사성찬례는 성공회 기도서에 따라 <strong>네&nbsp;부분</strong>으로 이루어집니다.</p>
@@ -783,6 +783,11 @@ const WorshipRenderer = {
                         `).join('')}
                     </div>
                 </div>
+                <div class="liturgy-section" id="liturgy">
+                    <p class="section-eyebrow">Liturgy</p>
+                    <h2 class="section-title">${liturgy.title}</h2>
+                    ${liturgy.paragraphs.map(p => `<p class="liturgy-body">${p}</p>`).join('')}
+                </div>
             </div>
         `;
     },
@@ -790,7 +795,7 @@ const WorshipRenderer = {
     _resources({ resources }) {
         if (!resources || !resources.length) return '';
         return `
-            <div class="liturgy-guide">
+            <div class="liturgy-guide liturgy-guide--brand">
                 <div class="liturgy-section">
                     <p class="section-eyebrow">Worship Resources</p>
                     <h2 class="section-title">예배 자료</h2>
@@ -812,13 +817,13 @@ const WorshipRenderer = {
     _prayer({ prayer }) {
         if (!prayer) return '';
         return `
-            <div class="liturgy-guide">
+            <div class="liturgy-guide liturgy-guide--brand">
                 <div class="liturgy-section">
                     <p class="section-eyebrow">DIVINE OFFICE</p>
                     <h2 class="section-title">성무일과(매일기도)</h2>
-                    ${(prayer.dailyOfficeIntro || []).map((p, i) => `
-                        <p class="liturgy-body${i === prayer.dailyOfficeIntro.length - 1 ? ' liturgy-body--lead' : ''}">${p}</p>
-                    `).join('')}
+                    <div class="office-intro">
+                        ${(prayer.dailyOfficeIntro || []).map(p => `<p class="liturgy-body">${p}</p>`).join('')}
+                    </div>
                     <div class="resource-grid resource-grid--pair">
                         ${prayer.dailyOffice.map(o => `
                             <a class="resource-card" href="${o.url}" target="_blank" rel="noopener noreferrer">
@@ -839,7 +844,6 @@ const WorshipRenderer = {
                         <a class="resource-card" href="${prayer.intercession.url}" target="_blank" rel="noopener noreferrer">
                             <span class="resource-icon" aria-hidden="true">${icon(prayer.intercession.icon)}</span>
                             <h3 class="resource-title">${prayer.intercession.title}</h3>
-                            <p class="resource-desc resource-en">${prayer.intercession.en}</p>
                             <p class="resource-desc">${prayer.intercession.desc}</p>
                             <span class="resource-link">PDF 내려받기</span>
                         </a>
@@ -948,26 +952,34 @@ const NewcomerRenderer = {
     }
 };
 
+/* ── 허브 카드 (공동체·미디어 공용) ──────────────────────── */
+// 두 페이지가 같은 모양을 쓴다. href가 있으면 카드 전체가 링크이고, 없으면 안내만 하는 상자다.
+const hubCards = cards => `
+    <div class="resource-grid resource-grid--hub">
+        ${cards.map(c => {
+            const tag = c.href ? 'a' : 'div';
+            return `
+            <${tag} class="resource-card"${c.id ? ` id="${c.id}"` : ''}${c.href ? ` href="${c.href}"` : ''}>
+                <span class="resource-icon" aria-hidden="true">${icon(c.icon)}</span>
+                <div class="resource-body">
+                    <h3 class="resource-title">${c.title}</h3>
+                    <p class="resource-desc">${c.desc}</p>
+                    ${c.note ? `<p class="resource-desc">${c.note}</p>` : ''}
+                    ${c.footnote ? `<p class="resource-footnote">${c.footnote}</p>` : ''}
+                    ${c.href ? `<span class="resource-link">${c.action}</span>` : ''}
+                </div>
+            </${tag}>`;
+        }).join('')}
+    </div>
+`;
+
 /* ── CommunityRenderer ───────────────────────────────────── */
 const CommunityRenderer = {
     render() {
         const el = document.getElementById('community-full');
         if (!el) return;
-        el.innerHTML = `
-            <h2 class="sr-only">모임 안내</h2>
-            <div class="grid">
-                ${CHURCH_DATA.community.groups.map(g => `
-                    <div class="card" id="${g.id}" style="text-align:center;">
-                        <div class="card-icon">${icon(g.icon)}</div>
-                        <h3>${g.title}</h3>
-                        <p style="color:var(--text-muted); font-size:var(--fs-desc);">${g.desc}</p>
-                        ${g.note ? `<p style="font-size:var(--fs-desc); color:var(--text-muted); margin-top:0.5rem;">${g.note}</p>` : ''}
-                        ${g.footnote ? `<p class="community-card-note">${g.footnote}</p>` : ''}
-                        ${g.detailUrl ? `<a href="${g.detailUrl}" class="community-detail-link">자세히 보기</a>` : ''}
-                    </div>
-                `).join('')}
-            </div>
-        `;
+        const cards = CHURCH_DATA.community.groups.map(g => ({ ...g, href: g.detailUrl, action: '자세히 보기' }));
+        el.innerHTML = `<h2 class="sr-only">모임 안내</h2>${hubCards(cards)}`;
     }
 };
 
@@ -1346,7 +1358,14 @@ const ClergyRenderer = {
                         <p class="bishop-name">${bishop.name} 주교</p>
                         <p class="bishop-title">${bishop.title}</p>
                         ${bishop.ordained ? `<p class="bishop-ordained">${bishop.ordained}</p>` : ''}
+                        ${bishop.quote ? `<div class="quote-block"><p>"${bishop.quote}"</p></div>` : ''}
                         <p class="bishop-desc">${bishop.desc}</p>
+                        ${bishop.bio ? `<div class="bishop-more">
+                            ${(bishop.direction || []).map(p => `<p class="bishop-desc">${p}</p>`).join('')}
+                            ${this._bioSection(bishop.bio)}
+                            ${bishop.sources ? `<p class="bishop-sources">자료: ${bishop.sources.map(r =>
+                                `<a href="${r.url}" target="_blank" rel="noopener">${r.label}</a>`).join(' · ')}</p>` : ''}
+                        </div>` : ''}
                         ${bishop.note ? `<p class="bishop-note">${bishop.note}</p>` : ''}
                     </div>
                 </div>
@@ -1428,10 +1447,10 @@ const ClergyRenderer = {
                 <p class="bio-label" style="margin-top:1.5rem;">교단 내 소임</p>
                 <div class="bio-roles">${roles}</div>
                 ${externalRolesHtml}
-                <div class="bio-ministry-note">
+                ${bio.ministryNote ? `<div class="bio-ministry-note">
                     <span class="bio-ministry-icon">${icon('dove')}</span>
                     <p>${bio.ministryNote}</p>
-                </div>
+                </div>` : ''}
                 ${bio.source ? `
                 <p class="bio-source">출처: ${bio.source.author} 지음, ${bio.source.title}, ${bio.source.publisher} (${bio.source.year})</p>
                 ` : ''}
@@ -1442,31 +1461,13 @@ const ClergyRenderer = {
     _philosophy() {
         const el = document.getElementById('philosophy-full');
         if (!el) return;
-        const { intro, values, closing } = CHURCH_DATA.philosophy;
-        const introHtml = intro ? `
+        const { intro, closing } = CHURCH_DATA.philosophy;
+        el.innerHTML = `
             <div class="philosophy-intro">
                 ${intro.map(p => `<p>${p}</p>`).join('')}
-            </div>` : '';
-        const closingHtml = closing ? `
-            <div class="philosophy-closing">
-                <p>${closing}</p>
-            </div>` : '';
-        el.innerHTML = `
-            ${introHtml}
-            <div class="values-grid">
-                ${values.map(v => {
-                    const inner = `
-                        <div class="val-icon">${icon(v.icon)}</div>
-                        <h3>${v.title}</h3>
-                        <p>${v.desc}</p>
-                        ${v.href && v.cta ? `<span class="value-card-cta">${v.cta}</span>` : ''}`;
-                    return v.href
-                        ? `<a class="value-card value-card--link" href="${v.href}">${inner}</a>`
-                        : `<div class="value-card">${inner}</div>`;
-                }).join('')}
-            </div>
-            ${closingHtml}
-        `;
+            </div>`;
+        const end = document.getElementById('philosophy-closing');
+        if (end && closing) end.innerHTML = `<div class="philosophy-closing"><p>${closing}</p></div>`;
     }
 };
 
@@ -1633,23 +1634,12 @@ const MediaRenderer = {
 };
 
 /* ── MediaHubRenderer ────────────────────────────────────── */
-/* 미디어 허브(media.html)의 섹션 카드 — data.media.hub.cards 기준 */
+/* 미디어 허브(media.html)의 섹션 카드 — data.media.hub.cards 기준, 모양은 hubCards */
 const MediaHubRenderer = {
     render() {
         const el = document.getElementById('media-hub');
         if (!el || !CHURCH_DATA.media || !CHURCH_DATA.media.hub) return;
-        el.innerHTML = `
-            <div class="resource-grid">
-                ${CHURCH_DATA.media.hub.cards.map(c => `
-                    <a class="resource-card" href="${c.href}">
-                        <span class="resource-icon" aria-hidden="true">${icon(c.icon)}</span>
-                        <p class="resource-title">${c.title}</p>
-                        <p class="resource-desc">${c.desc}</p>
-                        <span class="resource-link">${c.action}</span>
-                    </a>
-                `).join('')}
-            </div>
-        `;
+        el.innerHTML = hubCards(CHURCH_DATA.media.hub.cards);
     }
 };
 
@@ -1905,7 +1895,12 @@ const MoreToggle = {
         { sel: '.clergy-card .bio-section', keep: 0, label: '주요 이력 보기' },
         { sel: '#anglican-symbol .logo-anglican', keep: 1, label: '캔터베리 십자가 설명 보기' },
         { sel: '#worship-bcp .anglican-body', keep: 2, label: '공동기도서와 성가 더 보기' },
+        { sel: '#worship-prayer .office-intro', keep: 1, label: '성무일과 더 알아보기' },
         { sel: '#sundays-special .grid', items: 6, label: '특별 주일 더 보기' },
+        // narrow: 휴대폰 폭에서만 접는다(넓은 화면은 한눈에 읽힌다)
+        { sel: '#climate .story-value-body, #vegan .story-value-body, #animals .story-value-body', keep: 3, label: '더 읽기', narrow: true },
+        { sel: '.refs-wrap', keep: 0, label: '참고 자료 보기', narrow: true },
+        { sel: '.bishop-card .bishop-more', keep: 0, label: '주교 약력 더 보기' },
     ],
     // 숨길 부분이 이보다 짧으면 버튼이 오히려 번거로우므로 접지 않음
     _MIN_HIDDEN_PX: 120,
@@ -1927,6 +1922,7 @@ const MoreToggle = {
     },
 
     _setup(el, t) {
+        if (t.narrow && !window.matchMedia?.('(max-width: 599px)').matches) return;
         const rest = Array.from(el.children).slice(t.items || t.keep);
         if (!rest.length) return;
         if (rest.reduce((sum, n) => sum + n.getBoundingClientRect().height, 0) < this._MIN_HIDDEN_PX) return;
@@ -1936,6 +1932,12 @@ const MoreToggle = {
         const label = t.items ? `${t.label} (${rest.length})` : t.label;
         const btn = this._button(body.id, label);
         rest.forEach(n => body.appendChild(n));
+        // 같은 이름의 버튼이 여럿일 때 화면 낭독기가 대상을 알 수 있게 소제목을 설명으로 잇는다
+        const heading = el.querySelector(':scope > h3');
+        if (heading) {
+            if (!heading.id) heading.id = `${body.id}-title`;
+            btn.setAttribute('aria-describedby', heading.id);
+        }
         if (t.items) {
             // 그리드 배치를 그대로 쓰도록 원래 컨테이너의 클래스를 이어받는다
             body.className = `${el.className} more-body`;
@@ -3863,7 +3865,7 @@ const SundaysRenderer = {
                 <h2 class="section-title">교회력 절기</h2>
                 <p class="section-sub section-sub--read">성공회는 교회력에 따라 그리스도의 생애를 한 해 동안 함께 기억합니다. 교회력의 새해는 1월이 아니라 대림절에 시작합니다. 아래 ①~⑧의 순서로 이어집니다. 각 절기의 색은 기도서 전례색입니다.</p>
             </div>
-            <div class="resource-grid">${cards}</div>`;
+            <div class="resource-grid season-cards">${cards}</div>`;
     },
 
     /* 특별 주일 카드 그리드 */
@@ -3901,7 +3903,7 @@ const TapFeedback = {
 const TextFit = {
     SELECTOR: '.story-value-text, .faq-a-text, .faq-a-lead, .info-card p, .liturgy-body, .anglican-para, .space-desc, ' +
         '.emmaus-lead, .emmaus-stage-desc, .clergy-desc, .bishop-desc, ' +
-        '.worship-card-desc, .worship-card-detail, .logo-desc, .logo-history, .bio-ministry-note',
+        '.worship-card-detail, .logo-desc, .logo-history, .bio-ministry-note',
     CANDIDATES: [0, -0.01, -0.02, 0.01, 0.015],
     _isMobile() { return typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 480px)').matches; },
 
@@ -4394,10 +4396,11 @@ const MenuOverlay = {
         (d.clergy || []).forEach(c => add(c.name, 'clergy.html#priest-section', '섬기는 이들',
             join(c.title, c.desc, c.quote, c.bio && c.bio.ministryNote, c.bio && c.bio.roles)));
         if (d.bishop) add(d.bishop.name, 'clergy.html#priest-section', '섬기는 이들',
-            join(d.bishop.title, d.bishop.desc));
+            join(d.bishop.title, d.bishop.desc, d.bishop.quote, d.bishop.direction,
+                 d.bishop.bio ? d.bishop.bio.milestones.map(m => m.text) : []));
         if (d.philosophy) add('교회 철학', 'clergy.html#philosophy', '교회 소개',
             join(d.philosophy.title, d.philosophy.intro,
-                 d.philosophy.values.map(v => join(v.title, v.desc)), d.philosophy.closing));
+                 d.philosophy.closing, d.philosophy.searchWords));
         if (d.history) add(d.history.title, 'clergy.html#history', '교회 소개',
             join(d.history.sub, d.history.items.map(m => join(m.year + '년', m.date, m.text))));
         if (d.logo) {
@@ -4414,11 +4417,11 @@ const MenuOverlay = {
         // 예배와 기도 (worship.html)
         const wor = d.worship || {};
         (wor.main || []).forEach(m => add(m.title, m.href || 'worship.html#' + m.id, '예배와 기도',
-            join(m.time, m.desc, m.detail, m.verse)));
+            join(m.time, m.place, m.detail, m.verse)));
         (wor.resources || []).forEach(r => add(r.title, 'worship.html#resources', '예배 자료', r.desc));
         if (wor.prayer) {
-            (wor.prayer.dailyOffice || []).forEach(o => add(o.title, 'worship.html#daily-office', '성무일과(매일기도)',
-                join(o.en, o.desc)));
+            (wor.prayer.dailyOffice || []).forEach(o => add(o.title, 'worship.html#daily-office', '성무일과',
+                join(o.en, o.desc, '매일기도')));
             const ic = wor.prayer.intercession;
             if (ic) add(ic.title, 'worship.html#intercession', '예배와 기도', join(ic.en, ic.desc));
         }

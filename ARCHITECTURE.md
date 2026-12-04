@@ -145,7 +145,7 @@ const CHURCH_DATA = {
   home: {                           // index.html 전용 문구 (예배 시간·위치는 worship.main/info에서 파생)
     heroActions: [{ label, href, primary? }],
     about:   { eyebrow, title, facts: [{ label, key }], more },  // key = info의 필드명
-    worship: { eyebrow, title, sub, more },     // 카드는 worship.main[].summary(없으면 desc)
+    worship: { eyebrow, title, sub, more },     // 카드는 worship.main[].summary
     thisSunday: { title, labels: { season, first, second, gospel }, more, bulletin },  // 다가오는 주일 카드
     guide:   { eyebrow, title, sub, cards: [{ icon, title, desc, href, action }] },
     visit:   { eyebrow, title, sub, phoneLabel, more }
@@ -230,8 +230,8 @@ const CHURCH_DATA = {
   worship: {
     liturgicalSeason: LiturgicalCalendar.compute(),  // 자동 산출
     main: [
-      { id: "main",     title: "주일 감사성찬례", time, desc },
-      { id: "children", title: "어린이 예배",     time, desc }
+      { id: "main",     title: "주일 감사성찬례", time, summary },
+      { id: "children", title: "어린이 예배",     time, place, summary }
     ],
     guide: String,        // 안내 배너 한 줄 (빈 문자열이면 미표시)
     spaceGuide: {         // 전례 공간 안내 (worship.html#worship-space)
@@ -293,7 +293,7 @@ const CHURCH_DATA = {
   └ 성공회란?          clergy.html#what-is-anglican
   └ 대한성공회         clergy.html#ack
   └ 섬기는 이들        clergy.html#priest-section       (JS)
-  └ 교회 이야기        clergy.html#philosophy   (철학 #philosophy + 이야기 #identity 섹션)
+  └ 교회 이야기        clergy.html#philosophy   (비전 소개와 다섯 가지 이야기를 한 섹션에)
   └ 교회 연혁          clergy.html#history              (JS, data.js history)
   └ 녹색교회           greenchurch.html                 (상세 페이지로 직접 이동)
 
@@ -301,9 +301,9 @@ const CHURCH_DATA = {
   └ 주일 감사성찬례    worship.html#main                (JS)
   └ 어린이 예배        worship.html#children            (JS)
   └ 감사성찬례 순서    worship.html#eucharist-order     (JS)
-  └ 성무일과(매일기도) worship.html#daily-office        (JS)
-  └ 예배 자료          worship.html#resources           (JS)
   └ 공동기도서와 성가  worship.html#bcp-hymnal          (JS)
+  └ 예배 자료          worship.html#resources           (JS)
+  └ 성무일과 worship.html#daily-office        (JS)
 
 주보·소식  bulletin.html
   ├ 주일 주보          bulletin.html                    (상세 페이지로 직접 이동)
@@ -378,7 +378,7 @@ window DOMContentLoaded
       │     예배 카드 그리드(id="main"·"children") + guide-banner
       │     liturgy-guide (liturgy-season-badge)
       │       (감사성찬례란?)        감사성찬례 소개 + 인용
-      │       id="eucharist-order"  감사성찬례 순서 4단계
+      │       id="eucharist-order"  감사성찬례 순서 4단계 (구역 id는 "eucharist")
       │       id="resources"        예배 자료 (기도서·성가·성서 외부 링크 카드)
       │     ※ liturgicalSeason(s).color / s.colorLight 인라인 style 적용
       │
@@ -415,7 +415,7 @@ window DOMContentLoaded
       │     _logo()       → #logo-content  (교회 로고 '열린 빛' + 세계성공회 상징 캔터베리 십자가)
       │     _clergy()     → #clergy-full   (주교 + 카테고리별 성직자 clergy-card / 임원진 officer-card)
       │       _bioSection(bio) → 타임라인 + 소임 태그 + 교회 밖 활동 + 출처
-      │     _philosophy() → #philosophy-full  (.values-grid, 녹색교회 카드는 greenchurch.html 링크)
+      │     _philosophy() → #philosophy-full  (비전 소개 두 문단 + 맺음말)
       │
       ├── AboutNavRenderer.render()   → clergy.html 전용
       │     #about-section-nav → sticky 섹션 내비(gc-page-nav 재사용) + 스크롤 스파이
@@ -430,7 +430,7 @@ window DOMContentLoaded
       │     video-channel-cta: 유튜브 채널 전체 보기 버튼
       │
       ├── MediaHubRenderer.render()   → #media-hub (media.html)
-      │     data.media.hub.cards 기준 resource-grid (영상·사진·관련 기관 카드)
+      │     data.media.hub.cards 기준. 공동체와 같은 hubCards(resource-grid--hub)로 그린다
       │
       ├── PhotoGalleryRenderer.render() → #gallery-full (gallery.html)
       │     CHURCH_DATA.photoGallery 기준 카테고리별 사진 갤러리
@@ -473,7 +473,7 @@ window DOMContentLoaded
       │     이달의 교회력(#monthly) · 전례독서(#lectionary) · 절기 안내(#seasons) · 특별 주일(#special)
       │     ※ worship.html의 #worship-calendar / #worship-special 위젯도 담당
       │
-      ├── MoreToggle.init()           (clergy 사제 이력·캔터베리 십자가 / worship 공동기도서와 성가 / sundays 특별 주일)
+      ├── MoreToggle.init()           (clergy 사제 이력·캔터베리 십자가 / worship 공동기도서와 성가 / sundays 특별 주일 / 휴대폰: 녹색교회 본문·참고 자료, 주교 약력)
       │     _TARGETS 목록의 블록에 토글 버튼(.more-toggle) 하나를 붙여 보조 설명을 접음
       │     버튼은 항상 보이는 부분 바로 아래·숨긴 부분(.more-body) 바로 위 → 눌러도 제자리에서 아래로 펼침
       │     text 모드: 앞 keep개 자식만 보이고 나머지를 블록 안 .more-body[hidden=until-found]로 묶음 (Ctrl+F로 찾으면 자동 펼침)
@@ -541,7 +541,7 @@ window DOMContentLoaded
   #clergy-full   (id="priest" on 첫 카드)  ← ClergyRenderer._clergy()
 <section id="philosophy">
   #philosophy-full                          ← ClergyRenderer._philosophy()
-<section id="identity"> .story-values — 교회 이야기 5대 정체성 서사 블록 (정적 HTML)
+<section id="philosophy"> .story-values — 교회 이야기 5대 정체성 서사 블록 (정적 HTML)
   01 전례 전통  02 평등 공동체  03 부활 신앙  04 밥상 공동체  05 약자·창조 돌봄
 <section id="history">
   #history-full                             ← HistoryRenderer.render()
@@ -658,7 +658,7 @@ window DOMContentLoaded
 --radius-sm 8 · --radius-md 12 · --radius-lg 16 · --radius-xl 28   /* M3 모양 척도 */
 --content-max:  1200px
 --radius-xs/sm/md/lg: 4px / 8px / 14px / 20px
---fs-label/md/sm/body/lead: 12.48 / 13.6 / 14.4 / 16 / 18px   /* 라벨 하한은 12.48px */
+--fs-label/md/sm/body/lead: 13 / 13.6 / 14.4 / 16 / 18px      /* 라벨 하한은 13px */
 --fs-desc:      0.95rem   /* 문장형 카드·목록 설명 15.2px (내비용 --fs-sm과 분리) */
 --lh-tight/snug/body/relaxed: 1.2 / 1.55 / 1.75 / 1.9   /* 큰 제목 / 여러 줄 제목·리드 / 본문 / 장문 */
 --space-4h/6h:  1.25rem / 1.75rem
@@ -712,7 +712,7 @@ window DOMContentLoaded
 | `.resource-grid--pair` | 카드가 네 장일 때 2×2로 배치 (성무일과, 600px 이상) |
 | `.nav-badge` | 내비 하위 메뉴 상태 칩 (골드, 예: "임시") |
 | `.draft-banner` | 임시/초안 페이지 상단 안내 배너 (골드) |
-| `.story-values` / `.story-value` | 교회 이야기 5대 정체성 블록 (clergy.html#identity, greenchurch.html) |
+| `.story-values` / `.story-value` | 교회 이야기 5대 정체성 블록 (clergy.html#philosophy, greenchurch.html) |
 | `.faq-cat` / `.faq-item` / `.faq-q` / `.faq-a` / `.faq-refs` / `.faq-ref` | FAQ 카테고리·문답(`<details>`)·출처 링크 (faq.html) |
 | `.container--narrow` | 읽기 폭 제한 컨테이너 (max 820px, faq.html) |
 | `.anglican-pillars` | 성공회 3기둥 카드 그리드 |
@@ -723,7 +723,6 @@ window DOMContentLoaded
 | `.press-group` / `.press-year` / `.press-list` / `.press-item` | 언론 보도: 연도 묶음과 기사 줄 |
 | `.bus-chip.bus-blue/green` | 버스 번호 칩 |
 | `.bank-card` | 봉헌 계좌 카드 |
-| `.values-grid` / `.value-card` | 교회 철학 카드 |
 | `.video-grid` / `.video-card` | 유튜브 영상 카드 (썸네일 + 정보) |
 | `.video-thumb` | 영상 썸네일 컨테이너 (재생 버튼 오버레이) |
 | `.video-play-btn` | 영상 재생 버튼 아이콘 (> 기호) |
@@ -815,4 +814,4 @@ LiturgicalCalendar.adventStart(2026)  // 대림 1주일
 - `hopecenter.html` → `HopeCenterRenderer` → `CHURCH_DATA.hopeCenter`(교회 제공 소개문 2026-10-21). 구성: 첫 화면 일러스트(`images/hero/hopecenter-basket-paper`) → 설립 요약+주방 원본 사진(`kitchenImage`) → 토요일의 나눔 3단계 → 걸어온 길 → 비전 → 함께하기(총무는 `officers`의 `희망터 총무`에서 파생). 사진 `images/hopecenter/`(배달 사진은 받는 분 얼굴·주소 표지판이 보이지 않게 잘라 씀). 검색 색인은 `_extractContent`에서 data로 추출.
 - `children.html` → `ChildrenRenderer` → `CHURCH_DATA.childrenWorship`. 예배와 기도 하위 메뉴와 기존 어린이 예배 카드에서 연결. 하단에서 `smallgroup.html#parents`(어린이 예배 양육자모임)로 연결.
 - 사용자가 제공한 소개문, 활동 사진 4장, 예수님과 어린이 그림을 사용. 사진 날짜·참여 연령 등 미확인 사실은 추가하지 않음.
-- 시간과 영성체 안내는 `worship.main`의 어린이 예배 항목에서 파생. 장소는 교육관. 이미지 `images/children/`, 반응형 스타일 `.children-*`.
+- 시간과 영성체 안내는 `worship.main`의 어린이 예배 항목에서 파생. 장소는 교육관. 첫 화면 한 줄은 `childrenWorship.heroLead`(홈 카드의 `summary`와 따로). 이미지 `images/children/`, 반응형 스타일 `.children-*`.
