@@ -604,7 +604,7 @@ const ChildrenRenderer = {
                         <h1>${service.title}</h1>
                         <p>${service.summary}</p>
                     </div>
-                    <img class="hero-illustration" src="images/children/welcome-hairstyles.webp" alt="${d.heroAlt}" width="1679" height="937" fetchpriority="high" decoding="async">
+                    <img class="hero-illustration" src="images/hero/band/children.webp" srcset="images/hero/band/children-800.webp 800w, images/hero/band/children.webp 1344w" sizes="(max-width: 432px) calc(100vw - 2rem), (max-width: 799px) 400px, 384px" width="1344" height="672" alt="${d.heroAlt}" fetchpriority="high" decoding="async">
                 </div>
             </div>
             <section class="section children-intro">
@@ -664,10 +664,7 @@ const HopeCenterRenderer = {
                         <h1>${d.title}</h1>
                         <p>${d.summary}</p>
                     </div>
-                    <picture>
-                        <source media="(max-width: 768px)" srcset="images/hero/hopecenter-basket-paper-m.webp 1x, images/hero/hopecenter-basket-paper.webp 2x">
-                        <img class="hero-illustration" src="images/hero/hopecenter-basket-paper.webp" width="1152" height="768" alt="" fetchpriority="high">
-                    </picture>
+                    <img class="hero-illustration" src="images/hero/band/hopecenter.webp" srcset="images/hero/band/hopecenter-800.webp 800w, images/hero/band/hopecenter.webp 1344w" sizes="(max-width: 432px) calc(100vw - 2rem), (max-width: 799px) 400px, 384px" width="1344" height="672" alt="" fetchpriority="high">
                 </div>
             </div>
             ${siblingTabs('community.html', 'hopecenter.html', '공동체 페이지 이동')}
@@ -4080,7 +4077,7 @@ const App = {
         run('ReadingTools', () => ReadingTools.render(signal));
     },
 
-    _scrollToHash(hash, { focus = false } = {}) {
+    _scrollToHash(hash, { focus = false, instant = false } = {}) {
         // 교회소식 공유 주소는 펼친 본문이 아니라 날짜 줄로 가야 머리가 메뉴에 가리지 않는다
         hash = hash?.replace(/^#news-(\d{4}-\d{2}-\d{2})$/, '#news-item-$1');
         // '#'만 있거나 선택자로 쓸 수 없는 해시(텍스트 조각 등)는 무시
@@ -4102,20 +4099,44 @@ const App = {
         const stickyNav = subNav;
         const subH = stickyNav && getComputedStyle(stickyNav).position === 'sticky'
             ? stickyNav.getBoundingClientRect().height : 0;
+        // 구역은 목차 바로 아래에 붙인다. 틈을 두면 앞 구역의 바탕색이 띠로 비치고, 첫 구역에서는 목차가 머리글에 붙지 않는다.
+        const gap = subH && el.matches('.section') ? 0 : 16;
         window.scrollTo({
-            top: el.getBoundingClientRect().top + window.scrollY - navH - subH - 16,
-            behavior: scrollBehavior()
+            // 문서 맨 위와의 거리로 잰다. scrollY를 더하면 브라우저가 스크롤하는 중에 두 값이 어긋나 거리가 겹칠 수 있다.
+            top: el.getBoundingClientRect().top - document.documentElement.getBoundingClientRect().top - navH - subH - gap,
+            behavior: instant ? 'instant' : scrollBehavior()
         });
+    },
+
+    /* 처음 여는 동안에는 부드러운 스크롤을 켜지 않는다(style.css의 scroll-ready). 브라우저의 #구역 이동이 미끄러지는
+       중에 사이트가 다시 옮기면 아이폰에서 엉뚱한 곳에 선다. */
+    _allowSmoothScroll(delay = 0) {
+        const on = () => setTimeout(() => document.documentElement.classList.add('scroll-ready'), delay);
+        if (document.readyState === 'complete') on();
+        else window.addEventListener('load', on, { once: true });
     },
 
     _handleHashScroll() {
         const hash = window.location.hash;
-        if (!hash) return;
+        if (!hash) { this._allowSmoothScroll(); return; }
+        this._allowSmoothScroll(2200);   // 아래 재확인이 끝난 뒤
         // Wait for Pretendard (CDN font) to finish loading so layout is stable
         const ready = (document.fonts && document.fonts.ready)
             ? document.fonts.ready
             : Promise.resolve();
-        ready.then(() => requestAnimationFrame(() => this._scrollToHash(hash)));
+        // 처음 열 때는 바로 옮기고, 잠시 뒤 몇 번 다시 맞춘다. 늦게 끝나는 브라우저 이동이나 레이아웃 변화로
+        // 밀려도 제자리로 돌아온다. 방문자가 화면을 건드리면 곧바로 그만둔다.
+        let touched = false;
+        ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach(type =>
+            window.addEventListener(type, () => { touched = true; }, { once: true, passive: true }));
+        const settle = () => {
+            if (!touched && window.location.hash === hash) this._scrollToHash(hash, { instant: true });
+        };
+        ready.then(() => requestAnimationFrame(() => {
+            settle();
+            [250, 800, 1800].forEach(ms => setTimeout(settle, ms));
+        }));
+        window.addEventListener('load', () => setTimeout(settle, 100), { once: true });
     }
 };
 
