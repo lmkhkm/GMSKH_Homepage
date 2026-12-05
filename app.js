@@ -360,7 +360,7 @@ const FooterRenderer = {
         if (!footer) return;
         const { info, sns, worship } = CHURCH_DATA;
         const resources = worship.resources || [];
-        const newWindow = `<span class="footer-ext-mark">${icon('external')}</span><span class="sr-only">(새 창)</span>`;
+        const newWindow = '<span class="sr-only">(새 창)</span>';
         footer.innerHTML = `
             <div class="container">
                 <div class="footer-inner">
@@ -372,7 +372,7 @@ const FooterRenderer = {
                         <h2>위치와 문의</h2>
                         <div class="footer-info-row">
                             <span class="footer-info-label">${icon('map')} 주소</span>
-                            <span class="footer-info-link footer-addr-link">${info.addressShort}</span>
+                            <a href="${MapHelper.naverUrl}" target="_blank" rel="noopener" class="footer-info-link footer-addr-link">${info.addressShort}${newWindow}</a>
                         </div>
                         <div class="footer-info-row">
                             <span class="footer-info-label">${icon('phone')} 전화</span>
