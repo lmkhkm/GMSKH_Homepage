@@ -1524,6 +1524,21 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     padding-block: clamp(1.5rem, 4vw, 3.5rem);
 }
 .home-hero-copy { grid-area: copy; text-align: center; }
+/* 첫 화면의 예배 시각 한 줄과 두 버튼 */
+.home-hero-when {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 0.9rem;
+    margin: 1rem 0 0.75rem;
+    color: var(--heading);
+    font-size: var(--fs-body);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.home-hero-when span { display: inline-flex; align-items: center; gap: 0.4em; white-space: nowrap; }
+.home-hero-when .ico { width: 1.05em; height: 1.05em; color: var(--md-primary); }
+.home-hero-visit .home-actions { max-width: 22rem; }
 .home .hero h1 {
     max-width: 8em;
     margin: 0 auto 0.55rem;
@@ -1565,6 +1580,8 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
         max-width: 66rem;
     }
     .home-hero-copy { align-self: center; text-align: start; }
+    .home-hero-when { justify-content: flex-start; }
+    .home-hero-visit .home-actions { margin-inline: 0; }
     .home .hero h1 { margin-inline: 0; }
     .home-hero-image { align-self: center; }
     .home .home-hero-image { justify-self: end; max-width: 24rem; margin: 0; }
@@ -1601,10 +1618,12 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
         grid-template-columns: minmax(2.5rem, 1fr) minmax(0, 30.5rem) minmax(0, 30.5rem) minmax(2.5rem, 1fr);
     }
     .home main > * { grid-column: 1 / -1; }
-    .home main > #about-brief { grid-column: 2; grid-row: 2; padding-left: 0; padding-right: 0.5rem; }
-    .home main > #worship { grid-column: 3; grid-row: 2; padding-left: 0.5rem; padding-right: 0; padding-top: clamp(1.25rem, 3.5vw, 2.25rem); }
+    /* 「최근 설교」는 위에 가로로 꽉 차게 서고 그 아래 두 카드가 나란하다(2026-12-05) */
+    .home main > #about-brief { grid-column: 2; grid-row: 3; padding-left: 0; padding-right: 0.5rem; }
+    .home main > #worship { grid-column: 3; grid-row: 3; padding-left: 0.5rem; padding-right: 0; }
     .home main > :is(#about-brief, #worship) { display: flex; }
     .home main > :is(#about-brief, #worship) > .container { flex: 1; max-width: none; }
+    #recent-sermon :is(.home-worship-list, .home-about-more) { max-width: none; }
 }
 /* 넓은 화면의 홈 카드는 히어로·푸터와 같은 976px(61rem) 선에 선다(2026-12-03) */
 @media (min-width: 800px) {
@@ -1638,7 +1657,10 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     text-align: center;
     word-break: keep-all;
 }
-.home-actions .btn-next:not(.btn-next--primary) { background: var(--white); }
+.home-actions .btn-next:not(.btn-next--primary) {
+    background: var(--white);
+    border-color: color-mix(in srgb, var(--md-primary) 55%, var(--white));
+}
 /* 소개 문장과 버튼이 붙어 보이지 않게 띄운다(2026-11-29) */
 .home-about-more { margin-top: 1.5rem; text-align: center; }
 /* 「교회 소개 보기」「예배 안내 보기」: 세이지 면의 둥근 버튼. 히어로·오시는 길 버튼과 같은 알약 모양으로 맞춘다 */
@@ -1664,34 +1686,22 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     .home main > :is(#about-brief, #worship) > .container { display: flex; flex-direction: column; }
     .home :is(#about-brief-content, #worship-grid) { display: flex; flex: 1; flex-direction: column; }
     .home :is(#about-brief-content, #worship-grid) { justify-content: center; }   /* 카드가 더 낮으면 내용을 세로 가운데에 */
-    .home #about-brief .home-detail-link { min-height: 3.05rem; }   /* 옆 카드 버튼과 높이를 맞춘다 */
 }
-/* 두 예배가 같은 시각이면 제목 아래 한 번만 보인다 */
+/* 두 예배가 같은 시각이면 제목 아래 한 번만 보인다.
+   면을 칠한 알약은 버튼처럼 보여, 아이콘과 글만 둔다(2026-12-05) */
 .home-worship-time {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: fit-content;
-    gap: 0.45em;
-    margin: calc(-1 * clamp(0.25rem, 0.8vw, 0.5rem)) auto 0.75rem;
-    padding: 0.35rem 0.95rem;
-    border-radius: var(--radius-pill);
-    background: color-mix(in srgb, var(--md-primary) 8%, var(--white));
-    color: var(--md-primary);
-    font-size: var(--fs-body);
-    font-weight: 700;
+    gap: 0.4em;
+    margin: calc(-1 * clamp(0.25rem, 0.8vw, 0.5rem)) auto 0.35rem;
+    color: var(--text);
+    font-size: var(--fs-sm);
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
 }
-.home-worship-time .ico { width: 1.05em; height: 1.05em; }
-/* 예배 목록 아래는 줄 하나를 두고 버튼을 잇는다 */
-.home-worship-list + .home-actions {
-    width: 100%;
-    max-width: 34rem;
-    margin-top: 0.9rem;
-    padding-top: 1.1rem;
-    border-top: 1px solid color-mix(in srgb, var(--md-primary) 14%, var(--white));
-}
-/* 「광명교회」 카드도 「예배 안내」와 같은 짜임: 알약 · 두 항목 · 줄 · 버튼(2026-12-03) */
+.home-worship-time .ico { width: 1.05em; height: 1.05em; color: var(--md-primary); }
+/* 「광명교회」와 「예배 안내」 카드는 같은 짜임: 정보 한 줄 · 두 항목 · 줄 · 버튼(2026-12-03) */
 .home-worship-list + .home-about-more {
     width: 100%;
     max-width: 34rem;
@@ -1712,13 +1722,26 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 .home-worship-list li + li { border-top: 1px solid color-mix(in srgb, var(--md-primary) 14%, var(--white)); }
 .home-worship-list a {
     display: grid;
-    gap: 0.25rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0.75rem;
+    row-gap: 0.25rem;
     min-height: 3.25rem;
     padding-block: 0.9rem;
     color: var(--heading);
     line-height: 1.6;
     word-break: keep-all;
     overflow-wrap: anywhere;
+}
+/* 터치 화면에는 hover가 없어, 누르면 넘어가는 줄이라는 표시를 늘 둔다(2026-12-05) */
+.home-worship-list a > * { grid-column: 1; }
+.home-worship-list a::after {
+    content: "›" / "";
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    color: var(--md-primary);
+    font-size: 1.35rem;
+    line-height: 1;
 }
 .home-worship-row {
     display: flex;
@@ -1730,12 +1753,14 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 .home-worship-row strong {
     font-size: var(--fs-body);
     font-weight: 700;
+    text-wrap: balance;
 }
 .home-worship-meta,
 .home-worship-summary {
     color: var(--text);
     font-size: var(--fs-sm);
 }
+.home-worship-summary { text-wrap: pretty; }
 .home-worship-meta { color: var(--md-primary); font-weight: 600; white-space: nowrap; }   /* 예배 시각을 눈에 띄게 */
 
 .home-end-links ul {
@@ -1779,8 +1804,16 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     .home-worship-list a:hover strong { color: var(--md-primary); }
     .home-end-links a:hover { background: color-mix(in srgb, var(--md-primary) 12%, var(--white)); }
 }
+@media (max-width: 359px) {
+    .home-end-links ul { gap: 0.5rem; }
+    .home-end-links a { gap: 0.4em; padding-inline: 0.5rem; font-size: var(--fs-sm); }
+}
 @media (min-width: 720px) {
     .home-end-links ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* 태블릿 세로(720~959px)는 카드가 위아래로 쌓인다. 항목 줄도 아래 타일과 같은 왼쪽 선에 세운다(2026-12-05) */
+@media (min-width: 720px) and (max-width: 959px) {
+    .home-worship-list, .home-worship-list + .home-about-more { max-width: none; }
 }
 
 @media (max-width: 768px) {
@@ -3062,6 +3095,8 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     transition: color var(--dur);
 }
 #main-footer .footer-info-link { min-width: 0; flex: 1; font-weight: 600; word-break: keep-all; overflow-wrap: anywhere; text-wrap: wrap; }
+/* 전화번호는 눌러서 걸 수 있다. 주소 글과 같아 보이지 않게 색과 밑줄을 둔다(2026-12-05) */
+#main-footer a.footer-info-link { min-height: 2.75rem; color: var(--md-primary); text-decoration: underline; text-underline-offset: 0.2em; }
 #main-footer .footer-ext-link { word-break: keep-all; overflow-wrap: anywhere; }
 #main-footer a:hover { color: var(--md-primary); text-decoration: underline; text-underline-offset: 3px; }
 

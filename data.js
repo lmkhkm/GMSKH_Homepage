@@ -256,6 +256,7 @@ const CHURCH_DATA = {
             { label: "미디어", href: "media.html", icon: "film" }
         ],
         newcomerLabel: "처음 오신 분",
+        heroWhen: "주일 예배",
         about: {
             title: "광명교회",
             items: [
@@ -267,8 +268,10 @@ const CHURCH_DATA = {
         worship: {
             title: "예배 안내",
             visitLabel: "오시는 길",
+            more: "예배 안내 보기",
             phoneLabel: "전화하기"
-        }
+        },
+        sermon: { title: "최근 설교", more: "설교와 강연 보기" }
     },
 
     anglican: {

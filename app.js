@@ -471,6 +471,7 @@ const IndexRenderer = {
         this._hero();
         this._about();
         this._worship();
+        this._sermon();
         this._header('home-explore-header', CHURCH_DATA.home.explore);
         const links = document.getElementById('home-end-links');
         if (links) links.innerHTML = CHURCH_DATA.home.endLinks.map(link => `
@@ -479,6 +480,32 @@ const IndexRenderer = {
                 <span class="home-end-label">${link.label}</span>
             </a></li>
         `).join('');
+    },
+
+    // 강연(kind)을 뺀 가장 최근 주일 설교. data.js의 순서에 기대지 않는다
+    _latestSermon(items) {
+        return items.filter(item => !item.kind).sort((a, b) => b.date.localeCompare(a.date))[0];
+    },
+
+    _sermon() {
+        const el = document.getElementById('recent-sermon-content');
+        if (!el) return;
+        const text = CHURCH_DATA.home.sermon;
+        const item = this._latestSermon(CHURCH_DATA.sermons.items);
+        el.closest('section').hidden = !item;
+        if (!item) return;
+        this._header('recent-sermon-header', text);
+        el.innerHTML = `
+            <ul class="home-worship-list">
+                <li><a href="sermon-${item.pageId}.html">
+                    <span class="home-worship-row"><strong>${item.title}</strong></span>
+                    <span class="home-worship-summary">${SermonsRenderer._dateLabel(item.date)} · ${item.preacher}</span>
+                </a></li>
+            </ul>
+            <div class="home-about-more">
+                <a href="sermons.html" class="home-detail-link">${text.more}</a>
+            </div>
+        `;
     },
 
     _header(id, { title, sub }) {
@@ -498,6 +525,24 @@ const IndexRenderer = {
 
         if (title) title.textContent = slogan;
         if (sub)   sub.textContent   = vision;
+        this._visit();
+    },
+
+    // 처음 온 사람이 먼저 찾는 예배 시각과 두 갈래 길을 첫 화면에 둔다. 주소는 「오시는 길」과 푸터에 있다(2026-12-05)
+    _visit() {
+        const el = document.getElementById('hero-visit');
+        if (!el) return;
+        const home = CHURCH_DATA.home;
+        const main = CHURCH_DATA.worship.main[0];
+        el.innerHTML = `
+            <p class="home-hero-when">
+                <span>${icon('calendar')}${home.heroWhen} ${main.time.replace(/^일요일\s*/, '')}</span>
+            </p>
+            <div class="home-actions">
+                <a class="btn-next" href="visit.html">${home.worship.visitLabel}</a>
+                <a class="btn-next btn-next--primary" href="newcomer.html">${home.newcomerLabel}</a>
+            </div>
+        `;
     },
 
     _about() {
@@ -544,9 +589,8 @@ const IndexRenderer = {
                         </a></li>
                     `).join('')}
             </ul>
-            <div class="home-actions">
-                <a class="btn-next" href="visit.html">${home.visitLabel}</a>
-                <a class="btn-next btn-next--primary" href="newcomer.html">${CHURCH_DATA.home.newcomerLabel}</a>
+            <div class="home-about-more">
+                <a href="worship.html" class="home-detail-link">${home.more}</a>
             </div>
         `;
         const guide = document.getElementById('worship-guide');
