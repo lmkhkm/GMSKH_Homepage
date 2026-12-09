@@ -10,7 +10,7 @@ const renderer = name => app.slice(app.indexOf(`const ${name} = {`)).split('\n};
 describe('읽기와 누르기', () => {
     it.each(['CommunityRenderer', 'GivingRenderer', 'VisitRenderer', 'MediaRenderer', 'WorshipRenderer'])(
         '%s는 h1과 h3 사이에 화면 낭독기용 h2를 둔다', name => {
-            expect(renderer(name)).toContain('<h2 class="sr-only">');
+            expect(renderer(name)).toMatch(/<h2 class="sr-only"[ >]/);
         });
 
     it.each(['.faq-cat-title', '.links-group-title', '.sermon-archive-header h2', '.privacy-h2', '.section-title--sub'])(
@@ -50,7 +50,7 @@ describe('녹색 버튼은 오른쪽', () => {
     it.each(['HomeRenderer', 'ChildrenRenderer', 'HopeCenterRenderer'])('%s: 버튼 두 개 가운데 뒤의 것이 녹색이다', name => {
         const start = name === 'HomeRenderer' ? app.indexOf('<div class="home-actions">') : app.indexOf('id="join"', app.indexOf(`const ${name} = {`));
         const group = app.slice(app.indexOf('-actions">', start - 20)).split('</div>')[0];
-        expect([...group.matchAll(/<a class="btn-next( btn-next--primary)?"/g)].map(m => Boolean(m[1]))).toEqual([false, true]);
+        expect([...group.matchAll(/<a class="btn-next( btn-next--(?:primary|tonal))?"/g)].map(m => m[1] === ' btn-next--primary')).toEqual([false, true]);
     });
 
     it('「다음 걸음」은 data.js의 첫 버튼을 녹색으로 만들어 오른쪽에 놓는다', () => {
