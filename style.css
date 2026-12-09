@@ -1831,7 +1831,6 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
 }
 .home-worship-summary { text-wrap: pretty; }
 /* 최근 설교의 봉독 구절: 설교 목록 카드와 같은 작은 회색 글씨, 구절마다 묶어 가운데서 끊기지 않게(2026-12-08, 대형교회 조사·Codex 선정) */
-.home-sermon-refs { color: var(--text-muted); font-size: var(--fs-label); line-height: 1.5; }
 .home-worship-meta { color: var(--md-primary); font-weight: 600; white-space: nowrap; }   /* 예배 시각을 눈에 띄게 */
 
 .home-end-links ul {
@@ -2610,6 +2609,8 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
     background: var(--white);
     border-top: 1px solid var(--border);
 }
+/* 빈 채로 보이면 본문보다 먼저 맨 위에 떴다가 밀려난다(휴대폰 흔들림 0.1, 2026-12-09). 채워진 뒤에만 보인다 */
+.next-step-cta:empty { display: none; }
 .next-step-cta .container {
     display: flex;
     flex-direction: column;
