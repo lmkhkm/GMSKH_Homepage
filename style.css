@@ -1625,7 +1625,9 @@ html[data-theme="dark"] .home-hero-bg { filter: brightness(0.9); }   /* 어두�
     font-size: var(--fs-body);
     font-weight: 600;
 }
-.home-hero-when span { display: inline-flex; align-items: center; gap: 0.4em; white-space: nowrap; }
+.home-hero-when span, .home-hero-when-link { display: inline-flex; align-items: center; gap: 0.4em; white-space: nowrap; }
+.home-hero-when-link { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--md-primary) 45%, transparent); text-underline-offset: 0.25em; }
+.home-hero-when-link:hover { text-decoration-color: var(--md-primary); }
 .home-hero-when .ico { width: 1.05em; height: 1.05em; color: var(--md-primary); }
 .home-hero-visit { margin-top: clamp(1.25rem, 4vw, 1.75rem); }
 .home-hero-visit .home-actions { max-width: 22rem; margin-inline: auto; }
@@ -1734,6 +1736,13 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
 .home-actions .btn-next:not(.btn-next--primary) {
     background: var(--white);
     border-color: color-mix(in srgb, var(--md-primary) 55%, var(--white));
+}
+/* 첫 화면 보조 버튼: 흰 바탕 + 초록 테두리·글자. 연한 녹색 면은 배경과 섞여 들어가 보였다(2026-12-09 사용자 지적) */
+.home-actions .btn-next.btn-next--tonal {
+    background: var(--white);
+    border-color: color-mix(in srgb, var(--md-primary) 55%, var(--white));
+    color: var(--md-primary);
+    white-space: nowrap;
 }
 /* 어린이 예배 쪽 「양육자모임 안내 보기」는 보조 버튼이다. 바로 아래 「다음 걸음」의 녹색 주 버튼과 겹쳐 진하게 두 개가 보이지 않게 한다(2026-12-09) */
 .children-parents .btn-next {
@@ -4897,7 +4906,8 @@ mark { background: var(--gold-bg); color: var(--heading); padding: 0 0.1em; bord
     text-align: left;
     transition: background var(--dur-fast);
 }
-.bulletin-row:focus-visible { outline: 2px solid var(--md-primary); outline-offset: -2px; }
+/* 주보 보기로 들어오면 그 줄에 포커스가 간다. 둥근 상자 안 테두리는 모서리가 잘려 보여 바탕색으로만 표시한다(2026-12-09 사용자 지적) */
+.bulletin-row:focus-visible { outline: none; background: var(--md-secondary-container); }
 .bulletin-row:active { background: var(--md-secondary-container); }
 @media (hover: hover) {
     .bulletin-row:hover { background: var(--md-secondary-container); }
@@ -5121,8 +5131,12 @@ mark { background: var(--gold-bg); color: var(--heading); padding: 0 0.1em; bord
     text-decoration: none;
     transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
 }
-.bulletin-drawer .bulletin-jump { margin: 0 0 1rem; cursor: pointer; font-family: inherit; }
-.bulletin-drawer .news-grid { margin-bottom: 1.5rem; }
+/* 주보 이미지 아래 버튼 줄: 교회 소식 펼치기 · PDF 내려받기 */
+.bulletin-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+.bulletin-actions .bulletin-pdf-btn { margin-top: 0; }
+.bulletin-news-toggle { cursor: pointer; font-family: inherit; }
+.bulletin-news-toggle[aria-expanded="true"] { border-color: var(--theme); }
+.bulletin-news { margin-top: 1.25rem; }
 .bulletin-pdf-btn:hover {
     background: var(--theme);
     border-color: var(--theme);
@@ -5677,7 +5691,7 @@ html[data-theme="dark"] .sermon-card--feature .sermon-card-quote { border-left-c
 .sermon-item .news-post { margin-inline: auto; }
 /* 펼친 항목: 왼쪽에 금색 띠를 둬 지금 읽는 설교가 어느 것인지 보이게 한다 */
 .sermon-item .bulletin-row[aria-expanded="true"] { box-shadow: inset 3px 0 0 var(--gold); }
-.sermon-item .bulletin-row:focus-visible { outline: 2px solid var(--green-mid); outline-offset: -2px; }
+.sermon-item .bulletin-row:focus-visible { outline: none; background: var(--md-secondary-container); }
 /* 성경 봉독: 어절 중간에서 끊기지 않게 하고 라벨은 위쪽에 맞춘다 */
 .sermon-meta .news-post-meta div { align-items: baseline; }
 .sermon-meta dd { word-break: keep-all; line-height: 1.6; }
