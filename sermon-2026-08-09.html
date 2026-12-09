@@ -2,12 +2,11 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <script>(()=>{const h=document.documentElement,off=()=>h.classList.remove('render-pending');h.classList.add('render-pending');addEventListener('load',off);setTimeout(off,5000)})();</script>
+    <script>(()=>{const h=document.documentElement,off=()=>h.classList.remove('render-pending');h.classList.add('render-pending');addEventListener('load',off);setTimeout(off,5000);try{if(localStorage.getItem('gm-theme')==='dark')h.dataset.theme='dark'}catch{}})();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>주님이십니까 그러시다면 — 대한성공회 광명교회</title>
     <meta name="description" content="이남호(사도요한) 사제의 설교 · 2026년 8월 9일">
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#1d1f22" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff">
     <meta name="robots" content="noindex">
     <link rel="canonical" href="https://gmskh.or.kr/sermon-2026-08-09.html">
     <meta property="og:type" content="article">
@@ -34,7 +33,7 @@
     <link rel="preload" href="fonts/brand-serif.woff2" as="font" type="font/woff2" crossorigin>
     <!-- JS가 꺼져 있으면 메뉴 막대가 끝내 비어 있으므로 그 자리를 숨기고 여백을 줄인다(설교 읽기 페이지) -->
     <noscript><style>.nav-header:empty:has(+ .sermon-reading) { display: none; } .nav-header:empty + .sermon-reading { padding-block-start: clamp(1rem, 2vw, 2rem); }</style></noscript>
-    <link rel="stylesheet" href="style.css?v=ddfb4a2">
+    <link rel="stylesheet" href="style.css?v=fa4b755">
     <script>
         try {
             if (sessionStorage.getItem('menu-swipe-transition')) {
@@ -122,8 +121,8 @@
 
     <footer id="main-footer"></footer>
 
-    <script src="data.js?v=ddfb4a2" defer></script>
-    <script src="app.js?v=ddfb4a2" defer></script>
+    <script src="data.js?v=fa4b755" defer></script>
+    <script src="app.js?v=fa4b755" defer></script>
     <span id="swipe-ready" hidden></span>
 </body>
 </html>

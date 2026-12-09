@@ -265,6 +265,10 @@ main h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
 }
 
 /* ── Navigation ──────────────────────────────────────────── */
+@keyframes mobile-scrim-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
 @keyframes mobile-menu-open {
     from { opacity: 0; transform: translateY(-6px); }
     to   { opacity: 1; transform: translateY(0); }
@@ -335,6 +339,11 @@ main h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
 .nav-menu-trigger:hover,
 .nav-menu-trigger:focus-visible { color: #fff; background: rgba(255,255,255,0.12); outline-offset: 2px; }
 .nav-menu-trigger svg { display: block; }
+/* 화면 모드 단추: 밝은 화면에서는 달, 어두운 화면에서는 해를 보인다 */
+.nav-theme-toggle .icon-sun,
+html[data-theme="dark"] .nav-theme-toggle .icon-moon { display: none; }
+html[data-theme="dark"] .nav-theme-toggle .icon-sun { display: block; }
+html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
 .nav-item { position: relative; height: 100%; display: flex; align-items: center; }
 
 .nav-link {
@@ -823,10 +832,8 @@ main:has(.page-hero) {
     padding: 1.75rem 2.25rem;
     margin-bottom: 0;
 }
-@media (prefers-color-scheme: dark) {
-    .sundays-season-hero {
-        background: color-mix(in srgb, var(--season) 12%, var(--white));
-    }
+html[data-theme="dark"] .sundays-season-hero {
+    background: color-mix(in srgb, var(--season) 12%, var(--white));
 }
 
 /* ── 전례력 색 리본 (절기 페이지 전용 강조) ───────────────
@@ -1123,11 +1130,9 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 }
 /* 현재 절기 강조 텍스트 — 절기색 사용. 다크모드에선 밝게 보정해 가독 확보 */
 .sundays-season-hero .section-eyebrow { color: var(--season-ink, var(--season)); }
-@media (prefers-color-scheme: dark) {
-    .sundays-season-hero .section-eyebrow,
-    .lit-current-tag {
-        color: color-mix(in srgb, var(--season) 50%, var(--heading));
-    }
+html[data-theme="dark"] .sundays-season-hero .section-eyebrow,
+html[data-theme="dark"] .lit-current-tag {
+    color: color-mix(in srgb, var(--season) 50%, var(--heading));
 }
 
 /* 교회력 페이지 PC 정렬 — 다른 페이지처럼 제목은 왼쪽 정렬을 유지하되,
@@ -1517,19 +1522,93 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     }
 }
 
+/* 첫 화면 그림은 숲속 야외 감사성찬례를 종이 공예풍으로 그린 3:2 그림이다(2026-12-07 사용자 확정, 시안 L5).
+   2026-12-08 사용자 지시: 그림이 좌우 폭 안에 통째로 들어오게(자르지 않음), PC에서 창 끝까지 넘치지 않게,
+   높이는 하위 쪽 히어로와 균형 있게(조금 큰 것은 괜찮음), 종이 바탕은 세이지와 어울리는 밝은 베이지(v9 #f3f4ed).
+   휴대폰: 글 아래에 폭 가득 깔고 윗부분 26%만 글과 겹쳐 종이색으로 녹인다(태블릿은 30rem까지, 양옆도 녹임).
+   PC: 하위 쪽 히어로처럼 아래 카드와 같은 976px(61rem) 선 안 오른쪽에 둥근 그림으로 둔다(최대 480×320, 하위 쪽 384×256보다 조금 크게).
+   그림이 밝은 종이색이라 다크 모드에서도 첫 화면 안의 글자·버튼은 밝은 화면 색을 쓴다(아래 dark 블록).
+   제목 끝에는 녹색 마침표 점 하나를 찍는다. */
 .home .hero {
-    background: var(--white);
-    text-align: left;
+    --hero-paper: #f3f4ed;   /* 그림의 종이 바탕색(v9). 그림이 라이트·다크 같으므로 다크 대응값도 같다 */
+    --hero-art-w: min(100vw, 30rem);
+    --hero-art-h: calc(var(--hero-art-w) * 2 / 3);
+    position: relative;
+    overflow: hidden;
+    background: var(--hero-paper);
+    text-align: center;
 }
 .home .hero-content {
-    display: grid;
-    grid-template-areas: "copy" "image";
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(1rem, 3vw, 1.75rem);
-    max-width: 39rem;
-    padding-block: clamp(1.5rem, 4vw, 3.5rem);
+    position: static;   /* 휴대폰에서 그림이 히어로 전체 폭을 기준으로 깔리게 한다 */
+    max-width: 40rem;
+    padding-block: clamp(1.75rem, 7vw, 2.75rem) calc(var(--hero-art-h) * 0.74);   /* 그림 윗부분 26%만 글자와 겹친다 */
 }
-.home-hero-copy { grid-area: copy; text-align: center; }
+.home-hero-bg {
+    position: absolute;
+    z-index: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: var(--hero-art-w);
+    height: auto;
+    aspect-ratio: 3 / 2;
+    margin-inline: auto;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 24%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 24%);
+}
+@media (min-width: 481px) and (max-width: 799px) {   /* 폭이 그림보다 넓으면 양옆도 종이색으로 녹인다 */
+    .home-hero-bg {
+        -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 24%), linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+        -webkit-mask-composite: source-in;
+        mask-image: linear-gradient(180deg, transparent 0, #000 24%), linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+        mask-composite: intersect;
+    }
+}
+.home-hero-copy { position: relative; z-index: 1; text-align: center; }
+@media (min-width: 800px) {
+    .home .hero-content {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(20rem, 26rem) minmax(0, 30rem);
+        justify-content: space-between;
+        align-items: center;
+        column-gap: clamp(1.5rem, 4vw, 3.5rem);
+        max-width: none;
+        padding: clamp(1.5rem, 4vw, 3rem) max(2.5rem, calc((100% - 61rem) / 2));   /* 아래 홈 카드의 바깥 선과 같다(800~1056px은 2.5rem) */
+    }
+    .home-hero-bg {
+        position: static;
+        grid-column: 2;
+        grid-row: 1;
+        width: 100%;
+        border-radius: var(--radius-xl);
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+    .home-hero-copy { grid-column: 1; grid-row: 1; text-align: start; max-width: 26rem; }
+    .home .hero .home-hero-copy :is(h1, .hero-sub) { margin-inline: 0; }
+    .home .hero .home-hero-when { justify-content: flex-start; }
+    .home .hero .home-hero-visit .home-actions { margin-inline: 0; }   /* 뒤쪽 공용 규칙(auto)보다 우선해야 버튼이 제목 왼쪽 선에 맞는다 */
+}
+html[data-theme="dark"] .home .hero {               /* 밝은 그림 위라 밝은 화면 색으로 고정한다 */
+    --heading: #1b1d21;
+    --text-muted: #4a5159;
+    --white: #ffffff;
+    --md-primary: #285a47;
+    --md-on-primary: #ffffff;
+    border-bottom-color: transparent;
+    background: color-mix(in srgb, var(--hero-paper) 90%, black);   /* 그림 밝기 0.9와 같은 비율 */
+}
+html[data-theme="dark"] .home-hero-bg { filter: brightness(0.9); }   /* 어두운 화면에서 눈부심 줄이기 */
+.home .hero h1::after {            /* 마침표 점 하나 */
+    content: "";
+    display: inline-block;
+    width: 0.17em;
+    height: 0.17em;
+    margin-left: 0.07em;
+    border-radius: 50%;
+    background: var(--md-primary);
+}
 /* 첫 화면의 예배 시각 한 줄과 두 버튼 */
 .home-hero-when {
     display: flex;
@@ -1543,30 +1622,26 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 }
 .home-hero-when span { display: inline-flex; align-items: center; gap: 0.4em; white-space: nowrap; }
 .home-hero-when .ico { width: 1.05em; height: 1.05em; color: var(--md-primary); }
-.home-hero-visit .home-actions { max-width: 22rem; }
+.home-hero-visit { margin-top: clamp(1.25rem, 4vw, 1.75rem); }
+.home-hero-visit .home-actions { max-width: 22rem; margin-inline: auto; }
 .home .hero h1 {
     max-width: 8em;
-    margin: 0 auto 0.55rem;
-    font-size: clamp(2rem, 8.5vw, 3rem);
-    line-height: 1.15;
+    margin: 0 auto clamp(0.9rem, 3vw, 1.25rem);
+    font-size: clamp(2.5rem, 11.5vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1.12;
     text-wrap: balance;
 }
 .home .hero-sub {
     margin: 0;
+    font-size: clamp(1.0625rem, 3.2vw, 1.3125rem);
+    letter-spacing: -0.01em;
     line-height: var(--lh-snug);
     word-break: keep-all;
 }
 /* 첫 화면은 등장 효과 없이 바로 보인다. 투명에서 떠오르게 하면 열 때마다 번쩍이고,
    스와이프 전환과 겹쳐 버벅였다(2026-11-29 전면 개편). 움직임은 스크롤 등장(.reveal)만 쓴다. */
-.home-hero-image {
-    grid-area: image;
-    display: block;
-}
-.home .home-hero-image {
-    width: 100%;
-    max-width: 25rem;
-    margin-inline: auto;
-}
 .hero-illustration {
     width: 100%;
     height: auto;
@@ -1574,24 +1649,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     object-fit: contain;
     border-radius: var(--radius-xl);
 }
-@media (prefers-color-scheme: dark) {
-    .hero-illustration { filter: brightness(0.9); }   /* 어두운 화면에서 눈부심 줄이기 */
-}
-@media (min-width: 800px) {
-    .home .hero-content {
-        grid-template-areas: "copy image";
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-        column-gap: clamp(2rem, 5vw, 4rem);
-        max-width: 66rem;
-    }
-    .home-hero-copy { align-self: center; text-align: start; }
-    .home-hero-when { justify-content: flex-start; }
-    .home-hero-visit .home-actions { margin-inline: 0; }
-    .home .hero h1 { margin-inline: 0; }
-    .home-hero-image { align-self: center; }
-    .home .home-hero-image { justify-self: end; max-width: 24rem; margin: 0; }
-    .home .hero h1 { font-size: clamp(3rem, 4.5vw, 3.6rem); }
-}
+html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어두운 화면에서 눈부심 줄이기 */
 
 
 /* 홈 섹션은 연한 바탕 위의 흰 카드 하나씩으로 묶어 서로 또렷이 나눈다(2026-11-29 사용자 요청).
@@ -1600,9 +1658,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     padding-bottom: clamp(1.5rem, 4vw, 2.75rem);
     background: color-mix(in srgb, var(--md-primary) 8%, var(--white));   /* 옅은 세이지(2026-11-29) */
 }
-@media (prefers-color-scheme: dark) {
-    .home main { background: color-mix(in srgb, var(--md-primary) 6%, var(--cream)); }
-}
+html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-primary) 6%, var(--cream)); }
 .home main > .section {
     padding: clamp(0.5rem, 1.4vw, 0.875rem) clamp(0.75rem, 3vw, 1.5rem);
     background: transparent;
@@ -1629,6 +1685,14 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     .home main > :is(#about-brief, #worship) { display: flex; }
     .home main > :is(#about-brief, #worship) > .container { flex: 1; max-width: none; }
     #recent-sermon :is(.home-worship-list, .home-about-more) { max-width: none; }
+    /* 넓은 화면은 최근 설교 두 편을 나란히, 사이는 세로 줄 하나(2026-12-08 사용자 지시) */
+    #recent-sermon .home-sermon-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+    #recent-sermon .home-sermon-list li + li {   /* 뒤쪽 좁은 화면 규칙(숨김·윗줄)보다 우선한다 */
+        display: block;
+        padding-left: 2rem;
+        border-top: 0;
+        border-left: 1px solid color-mix(in srgb, var(--md-primary) 14%, var(--white));
+    }
 }
 /* 넓은 화면의 홈 카드는 히어로·푸터와 같은 976px(61rem) 선에 선다(2026-12-03) */
 @media (min-width: 800px) {
@@ -1723,6 +1787,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     list-style: none;
     border: 0;
 }
+.home-sermon-list li + li { display: none; }   /* 좁은 화면은 가장 최근 한 편만(넓은 화면은 위 960px 블록) */
 .home-worship-list li + li { border-top: 1px solid color-mix(in srgb, var(--md-primary) 14%, var(--white)); }
 .home-worship-list a {
     display: grid;
@@ -1765,6 +1830,8 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     font-size: var(--fs-sm);
 }
 .home-worship-summary { text-wrap: pretty; }
+/* 최근 설교의 봉독 구절: 설교 목록 카드와 같은 작은 회색 글씨, 구절마다 묶어 가운데서 끊기지 않게(2026-12-08, 대형교회 조사·Codex 선정) */
+.home-sermon-refs { color: var(--text-muted); font-size: var(--fs-label); line-height: 1.5; }
 .home-worship-meta { color: var(--md-primary); font-weight: 600; white-space: nowrap; }   /* 예배 시각을 눈에 띄게 */
 
 .home-end-links ul {
@@ -1812,8 +1879,9 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     .home-end-links ul { gap: 0.5rem; }
     .home-end-links a { gap: 0.4em; padding-inline: 0.5rem; font-size: var(--fs-sm); }
 }
-@media (min-width: 720px) {
-    .home-end-links ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (min-width: 720px) {   /* 넓은 화면은 6칸 이하면 3열(3+3), 7칸 이상이면 4열. 4열에 6칸이면 4+2로 빈칸이 남았다(2026-12-08) */
+    .home-end-links ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .home-end-links ul:has(> li:nth-child(7)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 /* 태블릿 세로(720~959px)는 카드가 위아래로 쌓인다. 항목 줄도 아래 타일과 같은 왼쪽 선에 세운다(2026-12-05) */
 @media (min-width: 720px) and (max-width: 959px) {
@@ -2935,9 +3003,7 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     box-shadow: var(--hover-shadow-sm);
 }
 /* 선택 상태의 트랙 원(흰 글자)은 밝은 틴트 대신 어둡게 — 라이트 전용(다크는 글자가 어두움) */
-@media (prefers-color-scheme: light) {
-    .lect-track-btn.is-active .lect-track-tag { background: rgba(0, 0, 0, 0.18); }
-}
+html:not([data-theme="dark"]) .lect-track-btn.is-active .lect-track-tag { background: rgba(0, 0, 0, 0.18); }
 .lect-track-tag {
     display: inline-flex;
     align-items: center;
@@ -3006,13 +3072,11 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
     margin: 0;
     border-top: 1px solid var(--border);
 }
-@media (prefers-color-scheme: dark) {
-    .lectionary-card-head {
-        background: color-mix(in srgb, var(--season, var(--theme)) 18%, var(--white));
-    }
-    /* 금색 절기 틴트 위에서도 AA 유지 */
-    .lectionary-card-label { color: color-mix(in srgb, var(--green-mid) 60%, var(--heading)); }
+html[data-theme="dark"] .lectionary-card-head {
+    background: color-mix(in srgb, var(--season, var(--theme)) 18%, var(--white));
 }
+/* 금색 절기 틴트 위에서도 AA 유지 */
+html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(--green-mid) 60%, var(--heading)); }
 
 /* Worship Space (전례 공간 안내) */
 .space-grid {
@@ -3163,8 +3227,30 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
         display: flex;
         animation: mobile-menu-open 0.25s var(--md-ease-emphasized-decel) both;
     }
+    /* 메뉴가 열리면 아래 본문을 검색 창과 같은 막으로 어둡게 덮고 스크롤을 멈춘다(2026-12-08).
+       막을 누르면 body가 눌린 것이라 기존 바깥 누름 처리가 메뉴를 닫는다. */
+    body:has(.nav-menu.open)::after {
+        content: "";
+        position: fixed;
+        top: var(--nav-h); left: 0; right: 0;
+        /* 아이폰 사파리는 아래 주소창 뒤에도 본문을 그린다. bottom:0은 주소창 위에서 끝나
+           밝은 띠가 남으므로 큰 화면 높이(lvh)만큼 내려 덮는다(2026-12-08 실기기 확인). */
+        height: 100vh;
+        height: 100lvh;
+        z-index: 999;
+        background: rgba(13, 33, 26, 0.55);
+        /* 검색 창 막과 같은 흐림. 열려 있는 동안 스크롤을 멈추므로 다시 그리는 부담이 없다. */
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
+        animation: mobile-scrim-in 0.25s var(--md-ease-standard) both;
+    }
+    html:has(.nav-menu.open) { overflow: hidden; }
+    /* 막보다 위(z-index 1050)에 뜨는 「맨 위로」 단추와 설교 읽기 도구는 메뉴가 열린 동안 숨긴다 */
+    body:has(.nav-menu.open) #back-to-top,
+    body:has(.nav-menu.open) .reading-tools { visibility: hidden; }
     @media (prefers-reduced-motion: reduce) {
-        .nav-menu.open { animation: none; }
+        .nav-menu.open,
+        body:has(.nav-menu.open)::after { animation: none; }
     }
     .nav-item {
         height: auto;
@@ -4190,59 +4276,60 @@ button.season-ribbon-seg:not(.is-current)::before { content: ''; position: absol
 }
 
 /* ── Dark Mode ────────────────────────────────────────── */
-@media (prefers-color-scheme: dark) {
-    :root {
-        --cream:        #151719;
-        --white:        #1d1f22;
-        --text:         #dfe1e4;
-        --text-muted:   #a9afb7;
-        --heading:      #f0f1f2;
-        /* Borders */
-        --border:       #373b40;
-        /* Green scale — 다크 배경에서 가독성 확보
-           green-mid은 배지 배경(흰 글씨)으로도 쓰여 텍스트·배지 대비를 균형 조정 */
-        --green-deep:   #10241d;   /* 페이지 바탕(#0f1b16)과 구분되는 어두운 숲 녹 띠 */
-        --green-mid:    #66a284;
-        --green-light:  #1b3029;
-        --green-soft:   #3b5a48;
-        /* Theme — green-mid/green-light 값으로 자동 추종 */
-        --theme:        #66a284;
-        --theme-light:  #1b3029;
-        --theme-on:     #0f1b16;   /* 밝은 녹 위 어두운 글자 */
-        /* Gold — 다크 배경 대비 밝게 조정 */
-        --gold:         #b5c9b0;
-        --gold-bg:      #19221c;
-        --sage-ink:     #b5c9b0;
-        /* Nav */
-        --nav-glass:    rgba(9, 26, 20, 0.96);
-        /* Skeleton */
-        --skeleton-base: #1a2a23;
-        --skeleton-mid:  #22352d;
-        /* Shadows */
-        --shadow-sm:    0 1px 3px rgba(0, 0, 0, 0.40);
-        --shadow-md:    0 3px 14px rgba(0, 0, 0, 0.50);
-        --shadow-lg:    0 12px 40px rgba(0, 0, 0, 0.60);
-        /* Material 3 역할 토큰 — 다크 */
-        --md-primary:                #66a284;  /* 카드 면 5.4:1 */
-        --md-on-primary:             #0f1b16;  /* 5.9:1 */
-        --md-outline:                #8a948d;  /* 카드 면 5.1:1 */
-    }
-    /* 절기색을 텍스트로 쓰는 요소 — 어두운 배경에서 가독성 확보 위해 밝게 보정 */
-    .liturgy-guide:not(.liturgy-guide--brand) .section-eyebrow,
-    .liturgy-season-badge .season-name,
-    .liturgy-guide:not(.liturgy-guide--brand) .resource-link,
-    .liturgy-guide .check-icon {
-        color: color-mix(in srgb, var(--season) 50%, var(--heading));
-    }
-    /* 로고 색 칩 — 숲 녹 칩이 어두운 바탕에 묻히지 않게 밝은 테두리 */
-    .logo-swatch-chip { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28); }
-    /* 수상 배지 hover — 라이트 전용 하드코딩 배경 대신 어두운 톤으로 */
-    .about-brief-award:hover {
-        background: var(--green-light);
-    }
-    /* 버스 노선 칩 — 어두운 배경에서 칩 색이 묻히지 않도록 밝게 조정 */
-    .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22); }  /* 어두운 바탕과 칩 경계 */
+/* 기본은 늘 밝은 화면이다. 휴대폰이 다크 모드여도 따라가지 않고,
+   머리글의 화면 모드 단추로 켰을 때만 html[data-theme="dark"]가 붙는다(2026-12-07 사용자 지시 「네이버 앱처럼」). */
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --cream:        #151719;
+    --white:        #1d1f22;
+    --text:         #dfe1e4;
+    --text-muted:   #a9afb7;
+    --heading:      #f0f1f2;
+    /* Borders */
+    --border:       #373b40;
+    /* Green scale — 다크 배경에서 가독성 확보
+       green-mid은 배지 배경(흰 글씨)으로도 쓰여 텍스트·배지 대비를 균형 조정 */
+    --green-deep:   #10241d;   /* 페이지 바탕(#0f1b16)과 구분되는 어두운 숲 녹 띠 */
+    --green-mid:    #66a284;
+    --green-light:  #1b3029;
+    --green-soft:   #3b5a48;
+    /* Theme — green-mid/green-light 값으로 자동 추종 */
+    --theme:        #66a284;
+    --theme-light:  #1b3029;
+    --theme-on:     #0f1b16;   /* 밝은 녹 위 어두운 글자 */
+    /* Gold — 다크 배경 대비 밝게 조정 */
+    --gold:         #b5c9b0;
+    --gold-bg:      #19221c;
+    --sage-ink:     #b5c9b0;
+    /* Nav */
+    --nav-glass:    rgba(9, 26, 20, 0.96);
+    /* Skeleton */
+    --skeleton-base: #1a2a23;
+    --skeleton-mid:  #22352d;
+    /* Shadows */
+    --shadow-sm:    0 1px 3px rgba(0, 0, 0, 0.40);
+    --shadow-md:    0 3px 14px rgba(0, 0, 0, 0.50);
+    --shadow-lg:    0 12px 40px rgba(0, 0, 0, 0.60);
+    /* Material 3 역할 토큰 — 다크 */
+    --md-primary:                #66a284;  /* 카드 면 5.4:1 */
+    --md-on-primary:             #0f1b16;  /* 5.9:1 */
+    --md-outline:                #8a948d;  /* 카드 면 5.1:1 */
 }
+/* 절기색을 텍스트로 쓰는 요소 — 어두운 배경에서 가독성 확보 위해 밝게 보정 */
+html[data-theme="dark"] .liturgy-guide:not(.liturgy-guide--brand) .section-eyebrow,
+html[data-theme="dark"] .liturgy-season-badge .season-name,
+html[data-theme="dark"] .liturgy-guide:not(.liturgy-guide--brand) .resource-link,
+html[data-theme="dark"] .liturgy-guide .check-icon {
+    color: color-mix(in srgb, var(--season) 50%, var(--heading));
+}
+/* 로고 색 칩 — 숲 녹 칩이 어두운 바탕에 묻히지 않게 밝은 테두리 */
+html[data-theme="dark"] .logo-swatch-chip { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28); }
+/* 수상 배지 hover — 라이트 전용 하드코딩 배경 대신 어두운 톤으로 */
+html[data-theme="dark"] .about-brief-award:hover {
+    background: var(--green-light);
+}
+/* 버스 노선 칩 — 어두운 배경에서 칩 색이 묻히지 않도록 밝게 조정 */
+html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22); }  /* 어두운 바탕과 칩 경계 */
 
 /* ── Back To Top 버튼 (반투명 표면, 녹색 아이콘) ─────────────────── */
 #back-to-top {
@@ -4600,8 +4687,13 @@ html:has(.gc-page-nav) .sermon-heading { scroll-margin-top: 0; }
 .menu-overlay-backdrop {
     position: absolute;
     inset: 0;
+    /* 아이폰 사파리 아래 주소창 뒤까지 덮는다(위 모바일 메뉴 막과 같은 이유) */
+    bottom: auto;
+    min-height: 100%;
+    height: 100lvh;
     background: rgba(13, 33, 26, 0.55);
     backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
 }
 
 .menu-overlay-panel {
@@ -5016,6 +5108,8 @@ mark { background: var(--gold-bg); color: var(--heading); padding: 0 0.1em; bord
     text-decoration: none;
     transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
 }
+.bulletin-drawer .bulletin-jump { margin: 0 0 1rem; cursor: pointer; font-family: inherit; }
+.bulletin-drawer .news-grid { margin-bottom: 1.5rem; }
 .bulletin-pdf-btn:hover {
     background: var(--theme);
     border-color: var(--theme);
@@ -5061,14 +5155,12 @@ mark { background: var(--gold-bg); color: var(--heading); padding: 0 0.1em; bord
     padding: 3rem 0;
 }
 
-@media (prefers-color-scheme: dark) {
-    .bulletin-list { background: var(--white); }
-    .bulletin-drawer { background: var(--cream); }
-    .bulletin-page { border-color: var(--border); }
-    .bulletin-row-count { background: var(--green-light); }
-    .bulletin-pdf-btn { background: var(--white); color: var(--text); }
-    .bulletin-pag-btn { background: var(--white); color: var(--text); }
-}
+html[data-theme="dark"] .bulletin-list { background: var(--white); }
+html[data-theme="dark"] .bulletin-drawer { background: var(--cream); }
+html[data-theme="dark"] .bulletin-page { border-color: var(--border); }
+html[data-theme="dark"] .bulletin-row-count { background: var(--green-light); }
+html[data-theme="dark"] .bulletin-pdf-btn { background: var(--white); color: var(--text); }
+html[data-theme="dark"] .bulletin-pag-btn { background: var(--white); color: var(--text); }
 @media (prefers-reduced-motion: reduce) {
     .bulletin-row,
     .bulletin-row-chevron,
@@ -5488,14 +5580,12 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 }
 .sermon-card-ref { white-space: nowrap; }
 /* 어두운 화면에서는 밝은 초록 덩어리가 무겁다. 옅게 물든 바탕에 밝은 글자를 쓴다 */
-@media (prefers-color-scheme: dark) {
-    .sermon-card--feature .sermon-card-link { background: color-mix(in srgb, var(--md-primary) 22%, var(--white)); border-color: color-mix(in srgb, var(--md-primary) 55%, var(--white)); color: var(--text); }
-    .sermon-card--feature :is(.sermon-card-title, .sermon-kind) { color: var(--heading); }
-    .sermon-card--feature :is(.sermon-card-quote, .sermon-card-scripture, .sermon-byline) { color: var(--text); }
-    .sermon-card--feature .sermon-card-quote { border-left-color: var(--md-primary); }
-}
-@media (prefers-color-scheme: dark) and (hover: hover) {
-    .sermon-card--feature .sermon-card-link:hover { background: color-mix(in srgb, var(--md-primary) 30%, var(--white)); }
+html[data-theme="dark"] .sermon-card--feature .sermon-card-link { background: color-mix(in srgb, var(--md-primary) 22%, var(--white)); border-color: color-mix(in srgb, var(--md-primary) 55%, var(--white)); color: var(--text); }
+html[data-theme="dark"] .sermon-card--feature :is(.sermon-card-title, .sermon-kind) { color: var(--heading); }
+html[data-theme="dark"] .sermon-card--feature :is(.sermon-card-quote, .sermon-card-scripture, .sermon-byline) { color: var(--text); }
+html[data-theme="dark"] .sermon-card--feature .sermon-card-quote { border-left-color: var(--md-primary); }
+@media (hover: hover) {
+    html[data-theme="dark"] .sermon-card--feature .sermon-card-link:hover { background: color-mix(in srgb, var(--md-primary) 30%, var(--white)); }
 }
 /* 설교 줄은 펼치지 않고 새 페이지로 가므로 화살표가 오른쪽을 향한다 */
 .sermon-item .bulletin-row-chevron { transform: rotate(-90deg); }
@@ -5988,10 +6078,8 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 
 /* ── 2026-11-27 화면 점검 보완 ─────────────────────────── */
 /* 다크모드 강조 띠는 옅게 깔아 본문 대비 4.5:1을 지킨다 */
-@media (prefers-color-scheme: dark) {
-    .sermon-em { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--gold) 35%, transparent) 58%); }
-    .children-rhythm-grid .section-eyebrow { color: var(--heading); }
-}
+html[data-theme="dark"] .sermon-em { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--gold) 35%, transparent) 58%); }
+html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--heading); }
 .guide-banner + .faq-lead { margin-top: 1.5rem; }
 /* 머리글 버튼 터치 영역 */
 .nav-menu-trigger { width: 44px; height: 44px; }

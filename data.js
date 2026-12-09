@@ -204,7 +204,7 @@ const CHURCH_DATA = {
         imageVersion: "20261128",
         heroEyebrow: "Community Ministry",
         title: "광명 희망터",
-        summary: "지역의 소외된 이웃과 함께하는 나눔 사역",
+        summary: "지역의 소외된 이웃과 함께 나눕니다.",
         intro: "광명교회는 2004년 3월 부설기관 광명 희망터를 세웠습니다. 하느님의 사랑을 실천하고 이웃의 필요에 귀 기울이려는 뜻이었습니다.",
         kitchenImage: { src: "kitchen", alt: "희망터 주방에서 고개 숙여 기도하는 봉사자 세 사람", width: 1440, height: 665 },
         facts: [
@@ -247,14 +247,12 @@ const CHURCH_DATA = {
     home: {
         explore: { title: "광명교회 둘러보기" },
         endLinks: [
-            { label: "주일 주보", href: "bulletin.html", icon: "pen" },
-            { label: "교회 소식", href: "news.html", icon: "mail" },
-            { label: "설교와 강연", href: "sermons.html", icon: "book" },
-            { label: "교회력", href: "sundays.html", icon: "calendar" },
             { label: "공동체", href: "community.html", icon: "people" },
-            { label: "녹색교회", href: "greenchurch.html", icon: "leaf" },
+            { label: "설교와 강연", href: "sermons.html", icon: "book" },
             { label: "사진 갤러리", href: "gallery.html", icon: "camera" },
-            { label: "미디어", href: "media.html", icon: "film" }
+            { label: "녹색교회", href: "greenchurch.html", icon: "leaf" },
+            { label: "광명 희망터", href: "hopecenter.html", icon: "sprout" },
+            { label: "주보·소식", href: "bulletin.html", icon: "pen" }
         ],
         newcomerLabel: "처음 오신 분",
         heroWhen: "주일 예배",
@@ -951,8 +949,7 @@ const CHURCH_DATA = {
     nextStep: {
         eyebrow: "다음 걸음",
         links: {
-            bulletin:    { label: "주일 주보",       icon: "book",        href: "bulletin.html" },
-            news:        { label: "교회 소식",       icon: "book",        href: "news.html" },
+            bulletin:    { label: "주보·소식",       icon: "book",        href: "bulletin.html" },
             worship:     { label: "예배 안내",       icon: "church",      href: "worship.html" },
             eucharist:   { label: "감사성찬례 순서", icon: "book",        href: "worship.html#eucharist-order" },
             newcomer:    { label: "처음 오신 분",        icon: "dove",        href: "newcomer.html" },
@@ -966,28 +963,37 @@ const CHURCH_DATA = {
             media:       { label: "미디어",          icon: "film",        href: "media.html" },
             sermons:     { label: "설교와 강연",     icon: "book",        href: "sermons.html" },
             videos:      { label: "영상 갤러리",     icon: "film",        href: "videos.html" },
-            smallgroup:  { label: "소그룹 모임",     icon: "footsteps",   href: "smallgroup.html" }
+            smallgroup:  { label: "소그룹 모임",     icon: "footsteps",   href: "smallgroup.html" },
+            faq:         { label: "자주 묻는 질문",  icon: "question",    href: "faq.html" },
+            children:    { label: "어린이 예배",     icon: "star",        href: "children.html" },
+            links:       { label: "관련 기관",       icon: "link",        href: "links.html" },
+            hopecenter:  { label: "광명 희망터",     icon: "sprout",      href: "hopecenter.html" },
+            emmaus:      { label: "엠마우스 코스",   icon: "bulb",        href: "emmaus.html" },
+            gallery:     { label: "사진 갤러리",     icon: "camera",      href: "gallery.html" },
+            press:       { label: "언론보도",        icon: "books",       href: "press.html" }
         },
+        // 첫 버튼은 처음 오신 분 → … → 교회력 → 처음 오신 분으로 한 바퀴 돈다(2026-12-08). 새 페이지는 이 줄에 끼워 넣는다
         pages: {
-            bulletin:    { actions: ["news", "eucharist"] },
-            about:       { actions: ["worship", "newcomer"] },
-            community:   { actions: ["smallgroup", "greenchurch"] },
-            emmaus:      { actions: ["smallgroup", "community"] },
-            faq:         { actions: ["contact", "newcomer"] },
-            gallery:     { actions: ["media", "videos"] },
-            giving:      { actions: ["community", "worship"] },
-            greenchurch: { actions: ["community", "worship"] },
-            links:       { actions: ["about", "greenchurch"] },
-            media:       { actions: ["community", "newcomer"] },
-            news:        { actions: ["bulletin", "calendar"] },
-            newcomer:    { actions: ["visit", "worship"] },
-            press:       { actions: ["about", "media"] },
-            sermons:     { actions: ["bulletin", "worship"] },
-            smallgroup:  { actions: ["contact", "community"] },
-            sundays:     { actions: ["bulletin", "worship"] },
-            videos:      { actions: ["sermons", "media"] },
-            visit:       { actions: ["newcomer", "worship"] },
-            worship:     { actions: ["bulletin", "newcomer"] }
+            newcomer:    { actions: ["faq", "worship"] },
+            faq:         { actions: ["visit", "contact"] },
+            visit:       { actions: ["worship", "newcomer"] },
+            worship:     { actions: ["children", "bulletin"] },
+            children:    { actions: ["about", "worship"] },
+            about:       { actions: ["greenchurch", "newcomer"] },
+            greenchurch: { actions: ["links", "worship"] },
+            links:       { actions: ["community", "about"] },
+            community:   { actions: ["hopecenter", "smallgroup"] },
+            hopecenter:  { actions: ["smallgroup", "community"] },
+            smallgroup:  { actions: ["emmaus", "contact"] },
+            emmaus:      { actions: ["media", "community"] },
+            media:       { actions: ["sermons", "newcomer"] },
+            sermons:     { actions: ["videos", "bulletin"] },
+            videos:      { actions: ["gallery", "media"] },
+            gallery:     { actions: ["press", "media"] },
+            press:       { actions: ["bulletin", "about"] },
+            bulletin:    { actions: ["calendar", "eucharist"] },
+            sundays:     { actions: ["newcomer", "worship"] },
+            giving:      { actions: ["community", "worship"] }
         }
     },
     sns: {
@@ -2006,19 +2012,12 @@ const CHURCH_DATA = {
             href: "worship.html",
             items: [
                 { label: "주일 감사성찬례",  href: "worship.html#main" },
+                { label: "주보·소식",       href: "bulletin.html" },
                 { label: "어린이 예배",     href: "children.html" },
                 { label: "감사성찬례 순서",  href: "worship.html#eucharist-order" },
                 { label: "공동기도서와 성가", href: "worship.html#bcp-hymnal" },
                 { label: "예배 자료",       href: "worship.html#resources" },
                 { label: "성무일과", href: "worship.html#daily-office" }
-            ]
-        },
-        {
-            label: "주보·소식",
-            href: "bulletin.html",
-            items: [
-                { label: "주일 주보", href: "bulletin.html" },
-                { label: "교회 소식", href: "news.html" }
             ]
         },
         {
