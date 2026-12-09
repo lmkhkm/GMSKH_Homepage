@@ -401,6 +401,7 @@ const CHURCH_DATA = {
                 milestones: [
                     { year: "1988", text: "성공회대학교 신학과 입학" },
                     { year: "1998", text: "서울교구 신학대학원 성직과정 입학 — 교구 여성 성직 과정생", first: true },
+                    { year: "2002", text: "부제 서품" },
                     { year: "2005", text: "사제 서품" },
                     { year: "2006", text: "동두천교회 보좌사제 — 서울교구 여성 사목자 일반교회 단독 사목", first: true },
                     { year: "—", text: "동두천·성북 나눔의집 원장 역임 — 서울교구 첫 여성 원장", first: true },
@@ -971,6 +972,7 @@ const CHURCH_DATA = {
             press:       { label: "언론보도",        icon: "books",       href: "press.html" }
         },
         // 첫 버튼은 참여 안내 → … → 교회력 → 참여 안내로 한 바퀴 돈다(2026-12-08). 새 페이지는 이 줄에 끼워 넣는다
+        // quiet: true는 바로 위 본문에 이미 녹색 주 버튼이 있는 페이지다. 진한 버튼이 연달아 둘 보이지 않게 두 버튼 모두 보조 모양으로 둔다(2026-12-09)
         pages: {
             newcomer:    { actions: ["faq", "worship"] },
             faq:         { actions: ["visit", "contact"] },
@@ -981,12 +983,12 @@ const CHURCH_DATA = {
             greenchurch: { actions: ["links", "worship"] },
             links:       { actions: ["community", "about"] },
             community:   { actions: ["hopecenter", "smallgroup"] },
-            hopecenter:  { actions: ["smallgroup", "community"] },
+            hopecenter:  { actions: ["smallgroup", "community"], quiet: true },
             smallgroup:  { actions: ["emmaus", "contact"] },
             emmaus:      { actions: ["media", "community"] },
             media:       { actions: ["sermons", "newcomer"] },
             sermons:     { actions: ["videos", "bulletin"] },
-            videos:      { actions: ["gallery", "media"] },
+            videos:      { actions: ["gallery", "media"], quiet: true },
             gallery:     { actions: ["press", "media"] },
             press:       { actions: ["bulletin", "about"] },
             bulletin:    { actions: ["calendar", "eucharist"] },
