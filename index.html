@@ -2,12 +2,11 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <script>(()=>{const h=document.documentElement,off=()=>h.classList.remove('render-pending');h.classList.add('render-pending');addEventListener('load',off);setTimeout(off,5000)})();</script>
+    <script>(()=>{const h=document.documentElement,off=()=>h.classList.remove('render-pending');h.classList.add('render-pending');addEventListener('load',off);setTimeout(off,5000);try{if(localStorage.getItem('gm-theme')==='dark')h.dataset.theme='dark'}catch{}})();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>대한성공회 광명교회</title>
     <meta name="description" content="녹색교회, 모든 생명을 환대하는 교회. 대한성공회 광명교회 성 디모테오 성당.">
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#1d1f22" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff">
     <meta name="google-site-verification" content="lQf88exnyoxIdRSjr9znrkU1toQBuFDp3UwVfxTDxhs">
     <link rel="canonical" href="https://gmskh.or.kr/">
     <meta property="og:type" content="website">
@@ -32,7 +31,7 @@
     <link rel="preload" href="fonts/pretendard/woff2/PretendardVariable.subset.90.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
     <link rel="preload" href="fonts/pretendard/woff2/PretendardVariable.subset.89.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
     <link rel="preload" href="fonts/brand-serif.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=ddfb4a2">
+    <link rel="stylesheet" href="style.css?v=fa4b755">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -95,7 +94,7 @@
                 <p class="hero-sub" id="hero-sub"></p>
                 <div class="home-hero-visit" id="hero-visit"></div>
             </div>
-            <img class="hero-illustration home-hero-image" src="images/hero/wide/home-v4.webp" srcset="images/hero/wide/home-v4-800.webp 800w, images/hero/wide/home-v4.webp 1224w" sizes="(max-width: 432px) calc(100vw - 2rem), (max-width: 799px) 400px, 384px" width="1224" height="816" alt="" fetchpriority="high">
+            <img class="home-hero-bg" src="images/hero/home-forest/eucharist-paper-v9-1536.webp" srcset="images/hero/home-forest/eucharist-paper-v9-960.webp 960w, images/hero/home-forest/eucharist-paper-v9-1536.webp 1536w" sizes="(max-width: 480px) 100vw, 30rem" width="1536" height="1024" alt="" fetchpriority="high">
         </div>
     </header>
 
@@ -135,8 +134,8 @@
 
     <footer id="main-footer"></footer>
 
-    <script src="data.js?v=ddfb4a2" defer></script>
-    <script src="app.js?v=ddfb4a2" defer></script>
+    <script src="data.js?v=fa4b755" defer></script>
+    <script src="app.js?v=fa4b755" defer></script>
     <span id="swipe-ready" hidden></span>
 </body>
 </html>
