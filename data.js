@@ -579,6 +579,30 @@ const CHURCH_DATA = {
         navLabel: "교회 소개 목차"
     },
 
+    // 긴 소개 쪽 맨 위 「한눈에 보기」: 섹션마다 한 줄 요약 + 바로가기(2026-12-10 사용자 요청).
+    // 요약은 각 섹션 본문에 이미 있는 내용만 줄여 쓴다. 섹션을 고치면 여기도 함께 본다.
+    pageGlance: {
+        about: {
+            title: "한눈에 보기",
+            items: [
+                { label: "교회 이야기", href: "#philosophy", summary: "모든 생명을 환대하는 평등한 교회를 지향합니다." },
+                { label: "섬기는 이들", href: "#priest-section", summary: "서울교구 주교와 광명교회 사제·사역자를 소개합니다." },
+                { label: "성공회", href: "#what-is-anglican", summary: "가톨릭의 전례 전통과 개신교의 성서 중심 신앙을 함께 품습니다." },
+                { label: "대한성공회", href: "#ack", summary: "1890년에 시작해 선교 초기부터 병원과 학교를 세웠습니다." },
+                { label: "교회 연혁", href: "#history", summary: "1989년 교회 개척을 다짐한 때부터 오늘까지 걸어온 길입니다." }
+            ]
+        },
+        greenchurch: {
+            title: "한눈에 보기",
+            items: [
+                { label: "기후위기", href: "#climate", summary: "기후정의를 예배와 행동으로 실천합니다." },
+                { label: "비건 식탁", href: "#vegan", summary: "주일 애찬은 비건 지향 공동 식사입니다." },
+                { label: "동물복지", href: "#animals", summary: "모든 피조물을 존중하며 반려동물 축복식을 드립니다." },
+                { label: "언론보도", href: "#press", summary: "2023년 녹색교회 선정 당시의 기사입니다." }
+            ]
+        }
+    },
+
     worship: {
         lectionaryError: {
             description: "전례독서를 불러오지 못했습니다. 연결 상태를 확인한 뒤 다시 시도해 주세요.",
@@ -1293,6 +1317,23 @@ const CHURCH_DATA = {
         note: "아래 답변은 대한성공회의 공식 자료와 세계성공회 문헌을 바탕으로 광명교회가 정리했습니다. 신학의 세부 내용과 공식 입장은 교단 문헌을 따릅니다.",
         categories: [
             {
+                id: "join",
+                title: "첫 방문과 예배",
+                icon: "people",
+                items: [
+                    {
+                        q: "교파를 옮기거나 신앙을 새로 시작해야 하나요?",
+                        a: "꼭 그렇지는 않습니다. 성공회는 다른 교단의 세례를 인정하므로 <strong>교적을 옮기지 않아도 함께 예배하실 수 있습니다</strong>.\n\n천주교나 개신교에서 신앙생활을 해 오셨다면 그 신앙의 길을 그대로 존중합니다. 자세한 내용은 <a href='worship.html#guide'>예배 안내</a>를 참고해 주세요.",
+                        refs: []
+                    },
+                    {
+                        q: "성공회 예배(전례)는 천주교 미사처럼 어렵지 않나요?",
+                        a: "처음에는 낯설 수 있지만 순서가 정해져 있어 <strong>따라가기 쉽습니다</strong>.\n\n주보와 기도서에 모든 순서가 나와 있고 옆자리 교우들도 도와드립니다. <a href='worship.html#worship-space'>전례 공간 안내</a>와 <a href='worship.html#eucharist-order'>감사성찬례 순서</a>에서 미리 볼 수 있습니다.",
+                        refs: []
+                    }
+                ]
+            },
+            {
                 id: "identity",
                 title: "정체성과 뿌리",
                 icon: "cross",
@@ -1411,23 +1452,6 @@ const CHURCH_DATA = {
                             { label: "람베스 회의 1998 결의문 (I.10 포함, 세계성공회)", url: "https://www.anglicancommunion.org/lambeth-conference-1998-resolutions/" },
                             { label: "대한성공회 정의평화사제단·나눔의집협의회 성명 (뉴시스, 2021)", url: "https://mobile.newsis.com/view/NISX20210305_0001361022" }
                         ]
-                    }
-                ]
-            },
-            {
-                id: "join",
-                title: "첫 방문과 예배",
-                icon: "people",
-                items: [
-                    {
-                        q: "교파를 옮기거나 신앙을 새로 시작해야 하나요?",
-                        a: "꼭 그렇지는 않습니다. 성공회는 다른 교단의 세례를 인정하므로 <strong>교적을 옮기지 않아도 함께 예배하실 수 있습니다</strong>.\n\n천주교나 개신교에서 신앙생활을 해 오셨다면 그 신앙의 길을 그대로 존중합니다. 자세한 내용은 <a href='worship.html#guide'>참여 안내</a>를 참고해 주세요.",
-                        refs: []
-                    },
-                    {
-                        q: "성공회 예배(전례)는 천주교 미사처럼 어렵지 않나요?",
-                        a: "처음에는 낯설 수 있지만 순서가 정해져 있어 <strong>따라가기 쉽습니다</strong>.\n\n주보와 기도서에 모든 순서가 나와 있고 옆자리 교우들도 도와드립니다. <a href='worship.html#worship-space'>전례 공간 안내</a>와 <a href='worship.html#eucharist-order'>감사성찬례 순서</a>에서 미리 볼 수 있습니다.",
-                        refs: []
                     }
                 ]
             }
@@ -1950,6 +1974,7 @@ const CHURCH_DATA = {
             href: "worship.html",
             items: [
                 { label: "예배 안내",       href: "worship.html#guide" },
+                { label: "예배 참여 방법",   href: "worship.html#firsttime" },
                 { label: "자주 묻는 질문",   short: "질문", href: "faq.html" },
                 { label: "어린이 예배",     href: "children.html" },
                 { label: "주보·소식",       href: "bulletin.html" },

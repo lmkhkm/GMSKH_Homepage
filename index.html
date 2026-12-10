@@ -31,7 +31,7 @@
     <link rel="preload" href="fonts/pretendard/woff2/PretendardVariable.subset.90.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
     <link rel="preload" href="fonts/pretendard/woff2/PretendardVariable.subset.89.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
     <link rel="preload" href="fonts/brand-serif.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=3f270b8">
+    <link rel="stylesheet" href="style.css?v=dd10f51">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -92,17 +92,26 @@
             <div class="home-hero-copy">
                 <h1 id="hero-title">모든 생명을 환대하는 교회</h1>
                 <p class="hero-sub" id="hero-sub">하느님 나라를 살아가는 사랑의 공동체</p>
-                <div class="home-hero-visit" id="hero-visit"><p class="home-hero-when"><a class="home-hero-when-link" href="worship.html#guide"><svg class="ico" aria-hidden="true" focusable="false"><use href="images/icons.svg?v=3f270b8#calendar"/></svg>주일 예배 오전 11:00</a></p><div class="home-actions"><a class="btn-next btn-next--tonal" id="hero-bulletin" href="bulletin.html#bulletin-2026-12-06">주보 보기</a><a class="btn-next btn-next--primary" href="visit.html">오시는 길</a></div></div><!-- /hero-visit -->
+                <div class="home-hero-visit" id="hero-visit"><p class="home-hero-when"><a class="home-hero-when-link" href="worship.html#guide"><svg class="ico" aria-hidden="true" focusable="false"><use href="images/icons.svg?v=dd10f51#calendar"/></svg>주일 예배 오전 11:00</a></p><div class="home-actions"><a class="btn-next btn-next--tonal" id="hero-bulletin" href="bulletin.html#bulletin-2026-12-06">주보 보기</a><a class="btn-next btn-next--primary" href="visit.html">오시는 길</a></div></div><!-- /hero-visit -->
             </div>
             <img class="home-hero-bg" src="images/hero/home-forest/eucharist-paper-v9-1536.webp" srcset="images/hero/home-forest/eucharist-paper-v9-960.webp 960w, images/hero/home-forest/eucharist-paper-v9-1536.webp 1536w" sizes="(max-width: 480px) 100vw, 30rem" width="1536" height="1024" alt="" fetchpriority="high">
         </div>
     </header>
 
-    <!-- 최근 주일 설교: 첫 화면 바로 아래 맨 먼저(2026-12-05 사용자 지시 「설교가 최우선」) -->
+    <!-- 최근 주일 설교: 첫 화면 바로 아래 맨 먼저. 첫 화면에 예배 시각이 이미 있어 예배 안내 카드를 바로 붙이면 시간이 연달아 두 번 나온다(2026-12-10 사용자 지적) -->
     <section class="section" id="recent-sermon" aria-labelledby="recent-sermon-header-title">
         <div class="container">
             <div class="section-header" id="recent-sermon-header"></div>
             <div id="recent-sermon-content"></div>
+        </div>
+    </section>
+
+    <!-- 예배 안내(시간·장소·함께 예배하기): 최근 설교 다음, 광명교회 카드 앞(2026-12-10) -->
+    <section class="section section--white" id="worship" aria-labelledby="worship-header-title">
+        <div class="container">
+            <div class="section-header" id="worship-header"></div>
+            <div id="worship-grid"></div>
+            <div class="guide-banner" id="worship-guide"></div>
         </div>
     </section>
 
@@ -111,15 +120,6 @@
         <div class="container">
             <div class="section-header" id="about-brief-header"></div>
             <div id="about-brief-content"></div>
-        </div>
-    </section>
-
-    <!-- 예배 안내(시간·장소·함께 예배하기) -->
-    <section class="section section--white" id="worship" aria-labelledby="worship-header-title">
-        <div class="container">
-            <div class="section-header" id="worship-header"></div>
-            <div id="worship-grid"></div>
-            <div class="guide-banner" id="worship-guide"></div>
         </div>
     </section>
 
@@ -134,8 +134,8 @@
 
     <footer id="main-footer"></footer>
 
-    <script src="data.js?v=3f270b8" defer></script>
-    <script src="app.js?v=3f270b8" defer></script>
+    <script src="data.js?v=dd10f51" defer></script>
+    <script src="app.js?v=dd10f51" defer></script>
     <span id="swipe-ready" hidden></span>
 </body>
 </html>

@@ -817,11 +817,9 @@ const WorshipRenderer = {
         if (prayerEl)    prayerEl.innerHTML    = this._prayer(w);
     },
 
-    // 예배 안내: 시간·교통, 처음 참여할 때, 영성체, 전례 공간을 한 흐름으로 둔다(참여 안내를 합침, 2026-12-09)
-    _services({ main, guide, liturgicalSeason: s, firstVisit: f, communion, spaceGuide }) {
-        const { info, visit } = CHURCH_DATA;
-        const L = visit.labels;
-        const row = (label, value) => `<div class="info-row"><strong>${label}</strong><span>${value}</span></div>`;
+    // 예배 안내: 시간, 처음 참여할 때, 전례 공간을 한 흐름으로 둔다(참여 안내를 합침, 2026-12-09).
+    // 영성체 안내는 감사성찬례 순서 바로 뒤(_eucharist)에 둔다. 처음 온 사람이 순서를 읽고 이어서 성찬 받는 법을 보게 한다(2026-12-10)
+    _services({ main, guide, liturgicalSeason: s, firstVisit: f, spaceGuide }) {
         const tile = (iconName, name, desc) => `
             <div class="space-item">
                 <span class="space-icon" aria-hidden="true">${icon(iconName)}</span>
@@ -836,14 +834,6 @@ const WorshipRenderer = {
                     <h2 class="sr-only" id="guide-title">예배 안내</h2>
                     <div class="grid newcomer-visit">
                         ${sundayServiceCard(main)}
-                        <div class="info-card">
-                            <h3>${f.travelHeading}</h3>
-                            ${row(f.addressLabel, info.addressShort)}
-                            ${row(L.bus, `${visit.bus.stop}
-                                <span class="bus-list">${visit.bus.routes.map(r => `<span class="bus-chip bus-${r.type}">${r.no}</span>`).join('')}</span>`)}
-                            ${row(L.parking, visit.parking)}
-                            <a class="btn-next" href="visit.html#location">${f.mapLink}</a>
-                        </div>
                     </div>
                     ${guide ? `<div class="guide-banner"><p>${guide}</p></div>` : ''}
                     <div class="worship-season">
@@ -868,22 +858,7 @@ const WorshipRenderer = {
                 </div>
             </section>
 
-            <section class="section" id="communion">
-                <div class="container">
-                    <div class="section-header"><h2 class="section-title">${communion.title}</h2></div>
-                    <div class="grid newcomer-communion">
-                        ${communion.groups.map(g => `
-                            <div class="info-card">
-                                <h3>${g.title}</h3>
-                                <p class="liturgy-body">${g.lead}</p>
-                                <ul class="liturgy-list">${g.items.map(item => `<li>${item}</li>`).join('')}</ul>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-            </section>
-
-            <section class="section gc-section-alt" id="worship-space">
+            <section class="section" id="worship-space">
                 <div class="container">
                     <div class="section-header">
                         <h2 class="section-title">${spaceGuide.title}</h2>
@@ -896,7 +871,7 @@ const WorshipRenderer = {
         `;
     },
 
-    _eucharist({ eucharistIntro, eucharistIntroQuote, eucharistOrder, liturgy }) {
+    _eucharist({ eucharistIntro, eucharistIntroQuote, eucharistOrder, communion, liturgy }) {
         return `
             <div class="liturgy-guide liturgy-guide--brand">
                 <div class="liturgy-section">
@@ -919,6 +894,18 @@ const WorshipRenderer = {
                                         ${step.items.map(item => `<li>${item}</li>`).join('')}
                                     </ul>
                                 </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                <div class="liturgy-section" id="communion">
+                    <h2 class="section-title">${communion.title}</h2>
+                    <div class="grid newcomer-communion">
+                        ${communion.groups.map(g => `
+                            <div class="info-card">
+                                <h3>${g.title}</h3>
+                                <p class="liturgy-body">${g.lead}</p>
+                                <ul class="liturgy-list">${g.items.map(item => `<li>${item}</li>`).join('')}</ul>
                             </div>
                         `).join('')}
                     </div>
@@ -1525,6 +1512,28 @@ const ClergyRenderer = {
             </div>`;
         const end = document.getElementById('philosophy-closing');
         if (end && closing) end.innerHTML = `<div class="philosophy-closing"><p>${closing}</p></div>`;
+    }
+};
+
+/* ── PageGlanceRenderer — 긴 소개 쪽 맨 위 「한눈에 보기」(요약 + 목차) ── */
+const PageGlanceRenderer = {
+    render() {
+        document.querySelectorAll('[data-page-glance]').forEach(host => {
+            const g = (CHURCH_DATA.pageGlance || {})[host.dataset.pageGlance];
+            if (!g) return;
+            const id = `glance-${host.dataset.pageGlance}`;
+            host.innerHTML = `
+                <nav class="info-card page-glance" aria-labelledby="${id}">
+                    <h2 class="page-glance-title" id="${id}">${g.title}</h2>
+                    <ul class="home-worship-list">
+                        ${g.items.map(it => `
+                            <li><a href="${it.href}">
+                                <span class="home-worship-row"><strong>${it.label}</strong></span>
+                                <span class="home-worship-summary">${it.summary}</span>
+                            </a></li>`).join('')}
+                    </ul>
+                </nav>`;
+        });
     }
 };
 
@@ -4011,6 +4020,7 @@ const App = {
         run('ClergyRenderer', () => ClergyRenderer.render());
         run('HistoryRenderer', () => HistoryRenderer.render(signal));
         run('AboutNavRenderer', () => AboutNavRenderer.render(signal));
+        run('PageGlanceRenderer', () => PageGlanceRenderer.render());
         run('PressRenderer', () => PressRenderer.render());
         run('FaqRenderer', () => FaqRenderer.render());
         run('MediaRenderer', () => MediaRenderer.render());
