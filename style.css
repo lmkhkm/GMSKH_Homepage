@@ -1686,9 +1686,9 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
         grid-template-columns: minmax(2.5rem, 1fr) minmax(0, 30.5rem) minmax(0, 30.5rem) minmax(2.5rem, 1fr);
     }
     .home main > * { grid-column: 1 / -1; }
-    /* 「최근 설교」는 위에 가로로 꽉 차게 서고 그 아래 두 카드가 나란하다(2026-12-05) */
-    .home main > #about-brief { grid-column: 2; grid-row: 3; padding-left: 0; padding-right: 0.5rem; }
-    .home main > #worship { grid-column: 3; grid-row: 3; padding-left: 0.5rem; padding-right: 0; }
+    /* 「최근 설교」는 위에 가로로 꽉 차게 서고 그 아래 두 카드가 나란하다. 예배 안내가 왼쪽, 광명교회가 오른쪽이다(2026-12-10) */
+    .home main > #worship { grid-column: 2; grid-row: 3; padding-left: 0; padding-right: 0.5rem; }
+    .home main > #about-brief { grid-column: 3; grid-row: 3; padding-left: 0.5rem; padding-right: 0; }
     .home main > :is(#about-brief, #worship) { display: flex; }
     .home main > :is(#about-brief, #worship) > .container { flex: 1; max-width: none; }
     #recent-sermon :is(.home-worship-list, .home-about-more) { max-width: none; }
@@ -2595,31 +2595,45 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
 .newcomer-visit .info-row strong { min-width: 4.75rem; }
 .newcomer-visit .btn-next { align-self: flex-start; margin-top: auto; }
 .newcomer-visit .info-row:last-of-type { margin-bottom: var(--space-5); }
+/* 예배와 기도 「예배 안내」: 카드가 하나뿐이라 PC에서는 가로 요약으로 둔다.
+   제목·버튼이 한 줄, 시간·소요 시간·어린이 예배가 세 칸(2026-12-10, 오시는 길 카드를 뺀 뒤 한쪽이 비어 보였다) */
+@media (min-width: 700px) {
+    .newcomer-visit .info-card {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: center;
+        row-gap: var(--space-5);
+        padding: 2rem 2.25rem;
+    }
+    .newcomer-visit .info-card h3 { grid-column: 1 / 3; grid-row: 1; margin: 0; }
+    .newcomer-visit .btn-next { grid-column: 3; grid-row: 1; justify-self: end; margin-top: 0; }
+    .newcomer-visit .info-row {
+        grid-row: 2;
+        flex-direction: column;
+        gap: var(--space-1);
+        align-self: stretch;
+        margin: 0;
+    }
+    .newcomer-visit .info-row:last-of-type { margin-bottom: 0; }
+    .newcomer-visit .info-row + .info-row { border-left: 1px solid var(--border); padding-left: var(--space-5); }
+    .newcomer-visit .info-row strong { min-width: 0; }
+}
 .newcomer-communion .liturgy-gloss { display: block; color: var(--text-muted); font-size: var(--fs-label); }
-/* 타일도 같은 페이지의 카드처럼 얇은 테두리만 둔다(윗선 장식·전례색 없음) */
-#newcomer-full .space-item { border-top: 1px solid var(--border); border-radius: var(--radius-lg); }
-@media (min-width: 600px) and (max-width: 899px) {
+/* 전례 공간 다섯 칸: 600px 이상은 2+2+1, 아랫줄은 가운데로 모은다.
+   3열이면 PC에서 설명이 한 줄에 대여섯 자로 끊겨 읽기 어려워 2열로 둔다(2026-12-10) */
+@media (min-width: 600px) {
     #worship-space .space-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     #worship-space .space-item:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 0.625rem); }
 }
 /* 참여 안내 네 칸은 2×2 (3+1로 한 장만 남지 않게) */
 .newcomer-tips { max-width: 900px; margin-inline: auto; }
 @media (min-width: 720px) { .space-grid.newcomer-tips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-/* 전례 공간 다섯 칸: 넓은 화면에서 3+2, 아랫줄은 가운데로 모은다 */
-@media (min-width: 900px) {
-    #worship-space .space-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-    #worship-space .space-item { grid-column: span 2; }
-    #worship-space .space-item:nth-child(4) { grid-column: 2 / span 2; }
-}
-/* 휴대폰: 카드 여러 장을 구분선으로 나눈 한 묶음으로 줄인다. 아이콘은 이름 옆에, 설명은 폭을 모두 쓴다 */
+/* 휴대폰: 아이콘은 이름 옆에 두고 설명은 카드 폭을 모두 쓴다. 아이콘 칸만큼 설명이 좁아져 줄이 자주 끊기던 것을 막는다(2026-12-10) */
 @media (max-width: 480px) {
-    #newcomer-full .space-grid { gap: 0; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); }
-    #newcomer-full .space-item { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 0.625rem; row-gap: 0.375rem; padding: 0.875rem 1rem; background: transparent; border: 0; border-radius: 0; box-shadow: none; transform: none; }
-    #newcomer-full .space-item + .space-item { border-top: 1px solid var(--border); }
-    #newcomer-full .space-icon { font-size: 1.2rem; }
-    #newcomer-full .space-text { display: contents; }
-    #newcomer-full .space-name { margin: 0; }
-    #newcomer-full .space-desc { grid-column: 1 / -1; }
+    :is(#firsttime, #worship-space) .space-item { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 0.875rem; row-gap: 0.625rem; }
+    :is(#firsttime, #worship-space) .space-text { display: contents; }
+    :is(#firsttime, #worship-space) .space-name { margin: 0; }
+    :is(#firsttime, #worship-space) .space-desc { grid-column: 1 / -1; margin: 0; }
 }
 .newcomer-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; }
 .section-header + .newcomer-actions { margin-top: 0; }
@@ -2791,7 +2805,7 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
 
 /* Worship page components */
 .worship-services-grid { margin-bottom: 2rem; }
-.worship-season { text-align: center; }
+.worship-season { text-align: center; margin-top: var(--space-4); }   /* 카드 테두리에 붙지 않게 */
 .worship-season .liturgy-season-badge { margin-bottom: 0; }   /* 단락 끝이라 아래 여백은 섹션 여백에 맡긴다 */
 .worship-time          { color: var(--green-mid); font-weight: 700; }
 .worship-services-grid .info-card h3 { margin-bottom: var(--space-3); padding-bottom: 0; }
@@ -5727,6 +5741,24 @@ html[data-theme="dark"] .sermon-card--feature .sermon-card-quote { border-left-c
 
 /* ── 공용 보조 클래스 (인라인 style 대체) ───────────────────── */
 .section--tight-bottom { padding-bottom: var(--space-8); }
+/* 긴 소개 쪽 맨 위 「한눈에 보기」: 홈 카드의 항목 줄을 그대로 쓰고, 읽는 폭(760px) 안에 둔다(2026-12-10) */
+.page-glance { max-width: 760px; margin-inline: auto; padding: 1.75rem 2.25rem 1rem; }
+.story-lead + [data-page-glance] { margin-top: var(--space-6); }
+.page-glance-title {
+    text-align: center;
+    font-size: var(--md-title-l);
+    font-weight: 700;
+    color: var(--heading);
+    margin-bottom: var(--space-2);
+}
+.page-glance .home-worship-list { max-width: none; }
+.page-glance .home-worship-list a:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 2px; }
+@media (hover: hover) {
+    .page-glance .home-worship-list a:hover strong { color: var(--md-primary); }
+}
+@media (max-width: 768px) {
+    .page-glance { padding: 1.5rem 1.25rem 0.5rem; }
+}
 .text-note { font-size: var(--fs-md); color: var(--text-muted); }
 .prose-list { margin: 0.75rem 0 0.75rem 1.2rem; font-size: var(--fs-desc); line-height: var(--lh-relaxed); color: var(--text); }
 
