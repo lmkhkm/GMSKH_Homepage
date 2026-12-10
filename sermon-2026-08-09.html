@@ -33,7 +33,7 @@
     <link rel="preload" href="fonts/brand-serif.woff2" as="font" type="font/woff2" crossorigin>
     <!-- JS가 꺼져 있으면 메뉴 막대가 끝내 비어 있으므로 그 자리를 숨기고 여백을 줄인다(설교 읽기 페이지) -->
     <noscript><style>.nav-header:empty:has(+ .sermon-reading) { display: none; } .nav-header:empty + .sermon-reading { padding-block-start: clamp(1rem, 2vw, 2rem); }</style></noscript>
-    <link rel="stylesheet" href="style.css?v=540cdac">
+    <link rel="stylesheet" href="style.css?v=5e09559">
     <script>
         try {
             if (sessionStorage.getItem('menu-swipe-transition')) {
@@ -53,7 +53,7 @@
     <main id="main-content" class="sermon-reading">
         <article aria-labelledby="sermon-title">
             <header class="sermon-reading-header">
-                <a class="sermon-archive-link" href="sermons.html">설교와 강연 목록</a>
+                <a class="sermon-archive-link" href="sermons.html#sermons-full">설교와 강연 목록</a>
                 <h1 id="sermon-title">주님이십니까 그러시다면</h1>
                 <div class="sermon-reading-byline">
                     <span>이남호(사도요한) 사제</span>
@@ -112,7 +112,7 @@
                             <span class="sermon-pager-meta">2026년 9월 20일 · 이남호(사도요한) 사제</span>
                         </a>
                         </nav>
-                        <a class="sermon-archive-link" href="sermons.html">설교와 강연 목록</a>
+                        <a class="sermon-archive-link" href="sermons.html#sermons-full">설교와 강연 목록</a>
                     </div>
                 </div>
             </div>
@@ -121,8 +121,8 @@
 
     <footer id="main-footer"></footer>
 
-    <script src="data.js?v=540cdac" defer></script>
-    <script src="app.js?v=540cdac" defer></script>
+    <script src="data.js?v=5e09559" defer></script>
+    <script src="app.js?v=5e09559" defer></script>
     <span id="swipe-ready" hidden></span>
 </body>
 </html>
