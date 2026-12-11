@@ -81,7 +81,7 @@
     --lh-relaxed: 1.9;      /* 장문 본문 */
     --lh-snug:    1.55;     /* 여러 줄 제목·리드 */
     /* Letter-spacing — uppercase 라벨 */
-    --ls-eyebrow: 0.2em;
+    --ls-eyebrow: var(--ls-label);
     --ls-label:   0.08em;
     /* Spacing scale — 4px 기반 */
     --space-1: 0.25rem;
@@ -782,6 +782,10 @@ main:has(.page-hero) {
     transition: transform var(--dur-slow) var(--ease-out);
 }
 
+/* 한글에는 기울임꼴이 없어 브라우저가 글자를 비틀어 만든다. 강조는 굵기로 하고, 영어 제목만 기울인다 */
+em { font-style: normal; font-weight: 600; }
+em:lang(en), .reference-list em, .logo-ref-text em { font-style: italic; font-weight: inherit; }
+
 /* Info Card */
 .info-card {
     background: var(--white);
@@ -1162,7 +1166,6 @@ html[data-theme="dark"] .lit-current-tag {
 }
 .quote-block p {
     font-size: var(--fs-body);
-    font-style: italic;
     color: var(--heading);
     line-height: 1.9;
     word-break: keep-all;
@@ -1216,8 +1219,6 @@ html[data-theme="dark"] .lit-current-tag {
     text-transform: uppercase;
     letter-spacing: 0.06em;
     margin: 0 0 1.25rem;
-    padding-bottom: 0.6rem;
-    border-bottom: 2px solid var(--green-soft);
 }
 .minister-category:first-child .minister-cat-title { margin-top: 0; }
 .minister-cat-note {
@@ -1236,7 +1237,6 @@ html[data-theme="dark"] .lit-current-tag {
 .officer-card {
     background: var(--white);
     border: 1px solid var(--border);
-    border-top: 3px solid var(--theme);
     border-radius: var(--radius-lg);
     padding: 1.5rem 1.9rem;
     box-shadow: var(--shadow-md);
@@ -1280,7 +1280,6 @@ html[data-theme="dark"] .lit-current-tag {
     background: var(--white);
     border-radius: var(--radius-lg);
     border: 1px solid var(--border);
-    border-top: 3px solid var(--theme);
     padding: 2.5rem 2rem;
     display: grid;
     grid-template-columns: auto 1fr;
@@ -1315,7 +1314,7 @@ html[data-theme="dark"] .lit-current-tag {
 }
 .clergy-name { font-size: 1.2rem; font-weight: 700; color: var(--heading); letter-spacing: -0.01em; }
 .clergy-title { font-size: var(--fs-md); color: var(--theme); font-weight: 600; margin-top: 0.25rem; letter-spacing: 0.02em; word-break: keep-all; overflow-wrap: break-word; }
-.clergy-desc { font-size: var(--fs-body); color: var(--text); line-height: 1.9; margin-top: 1rem; opacity: 0.85; }
+.clergy-desc { font-size: var(--fs-body); color: var(--text); line-height: var(--lh-body); margin-top: 1rem; opacity: 0.85; }
 /* 사제 카드의 연락처·저서·블로그 링크: 레이아웃은 그대로, 누름 영역만 24px 이상으로 */
 .clergy-link { display: inline-block; padding-block: 0.2rem; margin-block: -0.2rem; }   /* 아래 링크와의 간격(0.4rem)을 넘지 않게 */
 
@@ -1324,7 +1323,7 @@ html[data-theme="dark"] .lit-current-tag {
 .bio-label {
     font-size: var(--fs-label);
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: var(--ls-label);
     text-transform: uppercase;
     color: var(--theme);
     margin: 0 0 0.75rem;
@@ -2017,7 +2016,7 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
     margin-top: 0.75rem;
     font-size: var(--fs-label);
     font-weight: 700;
-    letter-spacing: 0.12em;
+    letter-spacing: var(--ls-label);
     text-transform: uppercase;
     color: var(--theme);
 }
@@ -2139,6 +2138,12 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
 }
 .anglican-para:last-child { margin-bottom: 0; }
 .anglican-body { margin: 0 auto 2.5rem; max-width: 760px; }
+/* 「성공회란?」 구역: 세 기둥·안내·선교 표지도 제목·본문과 같은 칼럼(760px)에 둔다.
+   본문은 760px인데 카드는 950px로 넓어 한 구역 안에서 칼럼이 두 개로 보였다(2026-12-11 PC 점검) */
+#anglican-what :is(.anglican-pillars, .anglican-pillar-note, .mission-marks, .logo-anglican) { max-width: var(--content-read); margin-inline: auto; }
+/* 「대한성공회」는 글·배지 두 칸 배치라 칸 머리를 왼쪽에 (dev-guide 정렬 규칙 5) */
+.anglican-korea-text .section-header { text-align: start; }
+.anglican-korea-text .section-header .section-sub { margin-inline: 0; }
 .bcp-section-title {
     font-size: var(--fs-body);
     font-weight: 700;
@@ -2178,7 +2183,7 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
     line-height: 1.7;
     padding: 0.9rem 1.1rem;
     background: var(--md-secondary-container);
-    border-radius: var(--radius-sm);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
     border-left: 4px solid var(--theme);
 }
 
@@ -2208,7 +2213,7 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
 .founded-label {
     display: block;
     font-size: var(--fs-label);
-    letter-spacing: 0.1em;
+    letter-spacing: var(--ls-label);
     opacity: 0.7;
     margin-top: 0.4rem;
 }
@@ -2256,7 +2261,6 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
     padding: 1rem 1.25rem;
     background: var(--md-secondary-container);
     border-radius: var(--radius-sm);
-    border-left: 3px solid var(--theme);
     transition: box-shadow var(--dur-slow) ease, transform var(--dur-slow) var(--ease-out), opacity 0.6s ease;
 }
 .mission-mark__num { flex-shrink: 0; width: 1.75rem; height: 1.75rem; background: var(--theme); color: var(--theme-on); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: var(--fs-label); font-weight: 700; }
@@ -2485,7 +2489,7 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
     word-break: keep-all;
 }
 .faq-a-lead a, .faq-a-lead strong { color: inherit; }
-.faq-a-lead em { font-style: normal; background: var(--gold-bg); padding: 0 0.2em; border-radius: 3px; }
+.faq-a-lead em { font-style: normal; font-weight: inherit; background: var(--gold-bg); padding: 0 0.2em; border-radius: 3px; }
 .faq-a-text {
     margin: 0.55rem 0 0;
     font-size: var(--fs-body);
@@ -2500,7 +2504,7 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
     text-underline-offset: 2px;
 }
 .faq-a-text strong { color: var(--heading); }
-.faq-a-text em { font-style: normal; background: var(--gold-bg); padding: 0 0.2em; border-radius: 3px; }
+.faq-a-text em { font-style: normal; font-weight: inherit; background: var(--gold-bg); padding: 0 0.2em; border-radius: 3px; }
 
 .faq-refs {
     display: flex;
@@ -2553,7 +2557,6 @@ html[data-theme="dark"] .home main { background: color-mix(in srgb, var(--md-pri
 .liturgy-guide--brand .liturgy-inner-quote { border-left-color: var(--md-primary); }
 .liturgy-guide .liturgy-card           { border-left-color: var(--season); }
 .liturgy-guide .step-num               { background: var(--season); color: var(--season-on, #fff); }
-.liturgy-guide:not(.liturgy-guide--brand) .resource-card { border-top: 3px solid var(--season); }
 .liturgy-guide:not(.liturgy-guide--brand) .resource-link { color: var(--season-ink, var(--season)); }
 .liturgy-guide .space-item             { border-top-color: var(--season); }
 .liturgy-guide .check-icon             { color: var(--season-ink, var(--season)); }
@@ -3450,14 +3453,14 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 
 .emmaus-scripture-block {
     background: var(--md-secondary-container);
-    border-radius: var(--radius-md);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
     padding: 2rem;
     border-left: 4px solid var(--theme);
 }
 .emmaus-scripture-ref {
     font-size: var(--fs-label);
     font-weight: 700;
-    letter-spacing: 0.15em;
+    letter-spacing: var(--ls-label);
     text-transform: uppercase;
     color: var(--theme);
     margin-bottom: 0.75rem;
@@ -3466,7 +3469,6 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     font-size: var(--fs-body);
     line-height: 1.9;
     color: var(--heading);
-    font-style: italic;
     margin-bottom: 1.25rem;
     border: none;
     padding: 0;
@@ -3508,7 +3510,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 .emmaus-stage-en {
     font-size: var(--fs-label);
     font-weight: 700;
-    letter-spacing: 0.2em;
+    letter-spacing: var(--ls-label);
     text-transform: uppercase;
     color: var(--text-muted);
     margin-bottom: 0.25rem;
@@ -3563,7 +3565,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 .nurture-part-label {
     font-size: var(--fs-label);
     font-weight: 700;
-    letter-spacing: 0.15em;
+    letter-spacing: var(--ls-label);
     text-transform: uppercase;
     color: var(--theme);
     margin-bottom: 0.4rem;
@@ -3595,6 +3597,9 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 @media (max-width: 768px) { .emmaus-join-grid { grid-template-columns: 1fr; } }
 
 .emmaus-join-icon { font-size: 2rem; margin-bottom: 1rem; }
+/* 카드 제목과 설명 사이를 예배 시간 카드와 같은 간격으로 */
+.emmaus-join-card h3 { margin-bottom: var(--space-3); padding-bottom: 0; }
+
 .emmaus-contact-link {
     display: block;
     color: var(--theme);
@@ -3680,7 +3685,6 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     align-items: flex-start;
     background: var(--white);
     border: 1px solid var(--border);
-    border-left: 4px solid var(--theme);
     border-radius: var(--radius-md);
     padding: 1.6rem 1.8rem;
     will-change: transform, opacity;
@@ -4535,13 +4539,12 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
     background: var(--white);
     border-radius: var(--radius-lg);
     border: 1px solid var(--border);
-    border-top: 3px solid var(--gold);   /* 세이지 상단 라인으로 주교 강조 */
     box-shadow: var(--shadow-md);
 }
 .bishop-eyebrow {
     font-size: var(--fs-label);
     font-weight: 700;
-    letter-spacing: 0.12em;
+    letter-spacing: var(--ls-label);
     text-transform: uppercase;
     color: var(--sage-ink);
     margin-bottom: 1rem;
@@ -4591,7 +4594,7 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
 }
 .bishop-desc {
     font-size: var(--fs-desc);
-    line-height: 1.9;
+    line-height: var(--lh-body);
     color: var(--text);
     opacity: 0.85;
 }
@@ -4606,7 +4609,6 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
     font-size: var(--fs-label);
     color: var(--text-muted);
     margin-top: 0.75rem;
-    font-style: italic;
 }
 @media (max-width: 540px) {
     .bishop-card-inner { grid-template-columns: 1fr; gap: 1.25rem; }
@@ -5551,9 +5553,9 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     margin-bottom: 0.75rem;
 }
 .sermon-feature h2 {
-    margin: 0 0 0.6rem;
-    color: var(--text-muted);
-    font-size: var(--fs-label);
+    margin: 0 0 var(--space-3);
+    color: var(--heading);
+    font-size: var(--fs-sub);
 }
 .sermon-toc {
     margin: 0.75rem 0 1.5rem;
@@ -5655,7 +5657,7 @@ html[data-theme="dark"] .sermon-card--feature .sermon-card-quote { border-left-c
     align-items: center;
     justify-content: space-between;
     gap: 0 var(--space-4);
-    margin: clamp(1.25rem, 4vw, 2rem) 0 var(--space-1);
+    margin: clamp(1.25rem, 4vw, 2rem) 0 var(--space-3);
 }
 .sermon-archive-header h2 {
     margin: 0;
@@ -5889,7 +5891,7 @@ html[data-theme="dark"] .sermon-card--feature .sermon-card-quote { border-left-c
 .hope-step h3 { margin: 0 0 .5rem; font-size: 1.15rem; line-height: 1.35; color: var(--heading); }
 .hope-step p { margin: 0; color: color-mix(in srgb, var(--text) 72%, var(--white)); line-height: var(--lh-relaxed); word-break: keep-all; }
 .hope-history { padding-block: clamp(3rem, 6vw, 5rem); }
-.hope-history-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 3rem; max-width: 1080px; }
+.hope-history-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 3rem; }
 .hope-history-photo { margin: 0; min-width: 0; }
 .hope-history-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
 .hope-history-photo figcaption { padding-top: .8rem; color: color-mix(in srgb, var(--text) 72%, var(--white)); font-size: var(--fs-sm); text-align: center; }
@@ -6166,7 +6168,6 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
 #philosophy .story-value {
     flex-direction: row;
     gap: clamp(0.75rem, 2.5vw, 1.25rem);
-    border-left-width: 1px;
 }
 
 #philosophy .story-value-icon {
@@ -6185,6 +6186,10 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
     .season-cards .resource-icon { display: none; }
     .season-cards .resource-title { margin-top: 0; padding-right: 2.5rem; }
 }
+
+/* 녹색교회: 구역 끝 참고 자료를 위 카드(.story-values, 860px)와 같은 폭에.
+   900px이라 카드보다 양옆이 20px씩 튀어나와 보였다(2026-12-11 PC 점검) */
+.story-values ~ .refs-wrap > .logo-refs { max-width: 860px; }
 
 .refs-wrap > .more-toggle:first-child,
 .bishop-more > .more-toggle:first-child { margin-top: var(--space-4); }
