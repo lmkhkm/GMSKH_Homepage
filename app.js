@@ -1197,11 +1197,11 @@ const AnglicanRenderer = {
             <p class="anglican-pillar-note">${what.pillarNote}</p>
 
             ${m ? `
-            <div style="margin-top:3rem; padding-top:2.5rem; border-top:1px solid var(--border);">
+            <div style="max-width:var(--content-read); margin:3rem auto 0; padding-top:2.5rem; border-top:1px solid var(--border);">
                 <div class="section-header" style="margin-bottom:1.5rem;">
                     ${m.eyebrow ? `<p class="section-eyebrow">${m.eyebrow}</p>` : ''}
                     <h2 class="section-title section-title--sub">${m.title}</h2>
-                    <p class="section-sub section-sub--read" style="font-style:italic; color:var(--text-muted);">${m.intro}</p>
+                    <p class="section-sub section-sub--read" style="color:var(--text-muted);">${m.intro}</p>
                 </div>
                 <div class="mission-marks">
                     ${m.marks.map(mk => `
@@ -3798,7 +3798,7 @@ const SundaysRenderer = {
             const isCurrent = cs && cs.key === s.key;
             const range = dates[s.key];
             return `
-                <div class="resource-card" style="border-top-color:${s.color};${isCurrent ? ' box-shadow:0 0 0 2px ' + s.color + ';' : ''}">
+                <div class="resource-card" style="${isCurrent ? ' box-shadow:0 0 0 2px ' + s.color + ';' : ''}">
                     <span class="lit-seq" style="border-color:${s.color};" aria-hidden="true">${i + 1}</span>
                     <span class="resource-icon" aria-hidden="true">${icon(s.symbol)}</span>
                     <p class="resource-title">${s.name}</p>
