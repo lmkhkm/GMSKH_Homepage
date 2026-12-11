@@ -618,7 +618,7 @@ const IndexRenderer = {
         el.innerHTML = `
             ${sharedTime ? `<p class="home-worship-time">${icon('calendar')}<span>${sharedTime}</span></p>` : ''}
             <ul class="home-worship-list">
-                ${[...main.map(w => ({ ...w, href: 'worship.html#main' })), ...(home.firstTime ? [home.firstTime] : [])].map(w => `
+                ${[...main.map(w => ({ ...w, href: /^[\w-]+\.html/.test(w.href || '') ? w.href : 'worship.html#main' })), ...(home.firstTime ? [home.firstTime] : [])].map(w => `
                         <li><a href="${w.href}">
                             <span class="home-worship-row">
                                 <strong>${w.title}</strong>
@@ -709,9 +709,10 @@ const ChildrenRenderer = {
                 <div class="children-story-heading children-card-heading"><h2 class="section-title">${d.cardTitle}</h2><p class="children-lead">${d.cardIntro}</p></div>
                 <div class="children-photo-grid children-photo-grid--portrait">${d.cardPhotos.map(p => `<figure>${picture(p.src, p.alt, true)}</figure>`).join('')}</div>
             </div></section>
+            <!-- 시간·장소는 첫 화면 바로 아래 요약에 있으니 참여 안내에서는 되풀이하지 않는다 -->
             <section class="section" id="join"><div class="container children-join">
                 <div>${d.eyebrow ? `<p class="section-eyebrow">${d.eyebrow}</p>` : ''}<h2 class="section-title">${d.joinTitle}</h2><p class="children-lead">${d.joinIntro}</p></div>
-                <div class="children-service"><dl><div><dt>${d.timeLabel}</dt><dd>${service.time}</dd></div><div><dt>${d.placeLabel}</dt><dd>${d.place}</dd></div></dl>${service.detail ? `<p>${service.detail}</p>` : ''}</div>
+                ${service.detail ? `<div class="children-service"><p>${service.detail}</p></div>` : ''}
                 <div class="next-step-cta-actions">
                     <a class="btn-next" href="visit.html">${d.visitLabel}</a>
                     <a class="btn-next btn-next--primary" href="tel:${CHURCH_DATA.info.phone}">${icon('phone')} ${d.contactLabel}</a>
@@ -1956,9 +1957,7 @@ const MoreToggle = {
         { sel: '#anglican-symbol .logo-anglican', keep: 1, label: '캔터베리 십자가 설명 보기' },
         { sel: '#worship-bcp .anglican-body', keep: 2, label: '공동기도서와 성가 더 보기' },
         { sel: '#worship-prayer .office-intro', keep: 1, label: '성무일과 더 알아보기' },
-        // 휴대폰 폭의 예배와 기도 쪽이 8,600px로 길어, 보조 안내만 앞의 둘을 남기고 접는다(2026-12-09)
-        { sel: '#worship-space .space-grid', items: 2, label: '전례 공간 더 보기', narrow: true },
-        { sel: '#worship-eucharist .liturgy-steps', items: 2, label: '순서 더 보기', narrow: true },
+        // 전례 공간과 감사성찬례 순서는 흐름이 끊기지 않게 접지 않고 쭉 보여 준다(상열님 요청, 2026-12-11)
         { sel: '#worship-prayer .liturgy-section:first-child .resource-grid', items: 2, label: '성무일과 더 보기', narrow: true },
         { sel: '#sundays-special .grid', items: 6, label: '특별 주일 더 보기' },
         // narrow: 휴대폰 폭에서만 접는다(넓은 화면은 한눈에 읽힌다)
@@ -3587,7 +3586,10 @@ const SundaysRenderer = {
 
         set(new Date(year, 0, 6),   '공현일');                             // 1/6
         set(nthWd(year, 2, 5, 1),   '세계기도일');                         // 3월 첫째 금요일
+        set(add(easter, -46),        '재의 수요일');                        // 사순절 시작
         set(add(easter, -7),         '고난주일(성지주일)');                 // 성주간 시작
+        set(add(easter, -3),         '성목요일');
+        set(add(easter, -2),         '성금요일');
         set(easter,                  '부활주일');
         set(add(easter, 42),         '승천일(옮겨 지킴)');                  // easter+39=목요일, 기도서: 부활 7주일로 옮길 수 있음
         set(add(pentecost, 7),       '삼위일체 주일');                      // 성령강림 다음 주일
@@ -3598,6 +3600,7 @@ const SundaysRenderer = {
         set(sunOnAfter(new Date(year, 9, 30)), '모든 성인의 날');          // 10/30~11/5 사이 주일
         set(add(advent, -7),         '왕이신 그리스도 주일');               // 대림절 직전 주일
         set(nearSun(new Date(year, 11, 1)), '에이즈 추모 주일');            // 12/1 인근 주일
+        set(new Date(year, 11, 25), '성탄일');                             // 12/25, 주일이면 주일명이 먼저 보임
 
         return map;
     },
