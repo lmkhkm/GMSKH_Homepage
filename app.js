@@ -540,7 +540,6 @@ const IndexRenderer = {
         this._hero();
         this._about();
         this._worship();
-        this._firstVisit();
         this._sermon();
         this._header('home-explore-header', CHURCH_DATA.home.explore);
         const links = document.getElementById('home-end-links');
@@ -648,20 +647,6 @@ const IndexRenderer = {
             <div class="home-about-more">
                 <a href="about.html" class="home-detail-link">${about.more}</a>
             </div>
-        `;
-    },
-
-    _firstVisit() {
-        const el = document.getElementById('first-visit-content');
-        const d = CHURCH_DATA.home.firstVisit;
-        if (!el || !d) return;
-        this._header('first-visit-header', d);
-        el.innerHTML = `
-            <ul class="home-first-tips">
-                ${d.tips.map(t => `<li><strong>${icon(t.icon)}${t.title}</strong><p>${t.text}</p></li>`).join('')}
-            </ul>
-            ${d.note ? `<p class="home-first-note">${icon(d.note.icon)}<span>${d.note.text}</span></p>` : ''}
-            <div class="home-about-more"><a href="${d.href}" class="home-detail-link">${d.more}</a></div>
         `;
     },
 
@@ -1934,7 +1919,7 @@ const PressRenderer = {
             years.get(year).push(article);
         });
 
-        const itemHtml = ({ category, media, title, date, url }) => {
+        const itemHtml = ({ category, media, title, summary, date, url }) => {
             const month = date.slice(5, 7);
             return `
                 <li class="press-item">
@@ -1944,6 +1929,7 @@ const PressRenderer = {
                         <time datetime="${date.slice(0, 4)}-${month}">${Number(month)}월</time>
                     </p>
                     <a href="${url}" target="_blank" rel="noopener" class="press-link">${title}<span class="sr-only">(새 창)</span></a>
+                    ${summary ? `<p class="press-summary">${summary}</p>` : ''}
                     <span class="press-mark">${icon('external')}</span>
                 </li>`;
         };
