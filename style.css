@@ -398,6 +398,60 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
 .dropdown li a:active { background-color: color-mix(in srgb, var(--md-primary) 10%, transparent); }
 .dropdown li a:focus-visible { outline-color: var(--theme); outline-offset: -3px; }
 
+/* PC 전체 메뉴(2026-12-12): 상위 메뉴에 머물면 여섯 묶음이 한 판에 펼쳐진다. 휴대폰은 .dropdown 펼침 목록 */
+.nav-mega { display: none; }
+@media (min-width: 769px) {
+    .nav-header .dropdown { display: none; }
+    .nav-mega {
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: var(--md-surface-container);
+        box-shadow: var(--md-elevation-2);
+        border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    }
+    .nav-header.mega-open .nav-mega { display: block; }
+    .nav-mega-inner {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 1rem;
+        max-width: 66rem;
+        padding-block: 1.25rem 1.5rem;
+    }
+    .nav-mega ul { margin: 0.25rem 0 0; padding: 0; list-style: none; }
+    .nav-mega a {
+        display: flex;
+        align-items: center;
+        min-height: 2.5rem;
+        padding: 0 0.5rem;
+        border-radius: var(--radius-sm);
+        color: var(--text-muted);
+        font-size: var(--fs-sm);
+        word-break: keep-all;
+    }
+    #main-nav .nav-mega a.nav-mega-head { color: var(--md-primary); font-weight: 700; }
+    #main-nav .nav-mega a:hover { color: var(--text); background: color-mix(in srgb, var(--md-primary) 8%, transparent); }
+    .nav-mega a:focus-visible { outline-color: var(--theme); outline-offset: -3px; }
+}
+
+/* 머리글 단일 행동 버튼: 넓은 PC에서만(좁으면 메뉴가 밀린다) */
+.nav-cta { display: none; }
+@media (min-width: 1100px) {
+    .nav-cta {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        margin-right: 0.35rem;
+        padding: 0 1rem;
+        border-radius: var(--radius-pill);
+        background: var(--md-primary);
+        color: var(--md-on-primary);
+        font-size: var(--fs-sm);
+        font-weight: 600;
+        white-space: nowrap;
+    }
+    .nav-cta:hover { background: color-mix(in srgb, var(--md-primary) 88%, var(--text)); color: var(--md-on-primary); }
+}
+
 /* 메뉴 배지 (임시/준비중 등 상태 표시) */
 .nav-badge {
     display: inline-block;
@@ -1526,6 +1580,7 @@ html[data-theme="dark"] .lit-current-tag {
 #main-nav :is(a, button):focus-visible,
 #main-footer a:focus-visible { outline-color: var(--md-primary); }
 
+
 @media (max-width: 768px) {
     #main-nav .nav-menu {
         background: var(--white);
@@ -1634,12 +1689,14 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     scroll-margin-top: var(--nav-h);
 }
 .home main > .hero + .section { padding-top: clamp(1.25rem, 3.5vw, 2.25rem); }
+/* 홈 모서리 체계(2026-12-12): 카드·첫 그림 28px, 카드 안 상자 14px(동심), 버튼 알약. 떠 있는 둥근 머리글은 사용자가 거절(#1335~#1338 되돌림) */
+.home .hero-illustration { border-radius: 28px; }
 .home main > .section > .container {
     max-width: 52rem;
     padding: clamp(1.35rem, 4vw, 2rem) clamp(1.15rem, 4.5vw, 2.25rem);
     background: var(--white);
     border: 1px solid color-mix(in srgb, var(--md-primary) 10%, var(--border));
-    border-radius: 24px;
+    border-radius: 28px;
 }
 /* PC에서는 「예배 안내」와 「광명교회」 카드를 나란히 둔다. 두 카드의 바깥 끝은 아래 카드와 맞춘다(2026-11-29) */
 @media (min-width: 960px) {
@@ -1651,6 +1708,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     /* 「최근 설교」는 위에 가로로 꽉 차게 서고 그 아래 두 카드가 나란하다. 예배 안내가 왼쪽, 광명교회가 오른쪽이다(2026-12-10) */
     .home main > #worship { grid-column: 2; grid-row: 3; padding-left: 0; padding-right: 0.5rem; }
     .home main > #about-brief { grid-column: 3; grid-row: 3; padding-left: 0.5rem; padding-right: 0; }
+    .home main > #first-visit { grid-row: 4; }
     .home main > :is(#about-brief, #worship) { display: flex; }
     .home main > :is(#about-brief, #worship) > .container { flex: 1; max-width: none; }
     #recent-sermon :is(.home-worship-list, .home-about-more) { max-width: none; }
@@ -1738,8 +1796,79 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     /* 내용은 위에서부터 놓아 두 카드의 제목·정보 줄 간격을 맞추고, 남는 높이는 항목과 버튼 사이로 보낸다.
        가운데에 두면 짧은 쪽 카드의 제목과 정보 줄이 벌어졌다(2026-12-09) */
     .home :is(#about-brief-content, #worship-grid) { justify-content: flex-start; }
-    .home #about-brief-content > .home-about-more { margin-top: auto; }
+    .home :is(#about-brief-content, #worship-grid) > .home-about-more { margin-top: auto; }   /* 두 카드의 버튼 줄을 맞춘다 */
 }
+/* 「광명교회」 카드의 연도 세 개: 설립·희망터·녹색교회(2026-12-12) */
+.home-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    max-width: 30rem;
+    margin: 0 auto 0.5rem;
+    text-align: center;
+}
+.home-facts div { display: flex; flex-direction: column-reverse; }
+.home-facts dd {
+    margin: 0;
+    color: var(--md-primary);
+    font-size: clamp(1.75rem, 5vw, 2.125rem);
+    font-weight: 700;
+    line-height: 1.15;
+}
+.home-facts dt { color: var(--text-muted); font-size: var(--fs-sm); }
+/* 「처음이어도 괜찮습니다」: 짙은 녹색 카드에 방문 전 확인 네 가지(2026-12-12) */
+.home main > .home-first > .container {
+    background: var(--md-primary);
+    border-color: transparent;
+    color: var(--md-on-primary);
+}
+.home-first .section-title, .home-first .section-sub { color: inherit; }
+.home-first .section-sub { opacity: 0.88; text-wrap: balance; word-break: keep-all; }
+.home-first-tips {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);   /* 1 → 2 → 4칸. 자동 맞춤은 1024px에서 3+1로 갈렸다 */
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+@media (min-width: 600px) { .home-first-tips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .home-first-tips { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* 아이콘은 제목 옆에 두고 설명은 칸 너비를 다 쓴다(아이콘 칸만큼 글이 좁아져 줄이 늘었다, 2026-12-12) */
+.home-first-tips li {
+    padding: 0.95rem 1.05rem 1rem;
+    border-radius: 14px;   /* 바깥 카드 28px 안쪽, 여백만큼 줄인 동심 모서리 */
+    background: color-mix(in srgb, var(--md-on-primary) 9%, transparent);
+}
+.home-first-tips .ico { flex: none; width: 1.25rem; height: 1.25rem; }
+.home-first-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    margin: 1rem 0 0;
+    font-size: var(--fs-sm);
+    opacity: 0.9;
+    text-align: start;
+}
+.home-first-note .ico { flex: none; width: 1.15rem; height: 1.15rem; }
+.home-first-note span { text-wrap: balance; word-break: keep-all; }
+.home-first-tips strong { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.3rem; }
+.home-first-tips p { margin: 0; font-size: var(--fs-sm); line-height: 1.6; opacity: 0.92; }
+.home-first .home-detail-link { background: var(--md-on-primary); color: var(--md-primary); }
+@media (hover: hover) {
+    .home-first .home-detail-link:hover { background: color-mix(in srgb, var(--md-on-primary) 88%, var(--md-primary)); }
+}
+.home-first .home-detail-link:focus-visible { outline-color: var(--md-on-primary); }
+.home-first .section-sub { margin-top: 0.35rem; }
+/* 다크: 밝은 녹색 면은 너무 튀어, 어두운 녹색 면에 밝은 글자로 둔다 */
+html[data-theme="dark"] .home main > .home-first > .container {
+    background: color-mix(in srgb, var(--md-primary) 20%, var(--white));
+    color: var(--text);
+}
+html[data-theme="dark"] .home-first-tips li { background: color-mix(in srgb, var(--text) 7%, transparent); }
+html[data-theme="dark"] .home-first .home-detail-link { background: var(--md-primary); color: var(--md-on-primary); }
+html[data-theme="dark"] .home-first .home-detail-link:focus-visible { outline-color: var(--md-primary); }
 /* 두 예배가 같은 시각이면 제목 아래 한 번만 보인다.
    면을 칠한 알약은 버튼처럼 보여, 아이콘과 글만 둔다(2026-12-05) */
 .home-worship-time {
@@ -6163,3 +6292,27 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
 
 .refs-wrap > .more-toggle:first-child,
 .bishop-more > .more-toggle:first-child { margin-top: var(--space-4); }
+
+/* 휴대폰 메뉴도 한 번에 펼친다(2026-12-12 사용자 확정 시안): ☰을 누르면 여섯 묶음이 두 칸으로 모두 보인다.
+   묶음마다 화살표를 눌러 여는 방식(.mobile-open)은 쓰지 않는다. */
+@media (max-width: 768px) {
+    #main-nav .nav-menu.open {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-content: start;
+        gap: 1rem 0.75rem;
+        padding: 1rem 1rem calc(1.25rem + env(safe-area-inset-bottom));
+    }
+    #main-nav .nav-item { display: block; height: auto; }
+    #main-nav .nav-chevron { display: none; }
+    #main-nav .nav-link {
+        flex: none;
+        min-height: 44px;
+        padding: 0 0.6rem;
+        color: var(--md-primary);
+        font-weight: 700;
+    }
+    #main-nav .nav-link.active { background: var(--cream); }
+    #main-nav .dropdown { display: block; margin: 0; }
+    #main-nav .dropdown li a { min-height: 44px; padding: 0 0.6rem; font-size: var(--fs-sm); }
+}
