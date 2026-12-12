@@ -253,9 +253,16 @@ const CHURCH_DATA = {
         heroWhen: "주일 예배",
         about: {
             title: "광명교회",
+            // 확인된 연도만 크게(교회 설립 info.established, 희망터 hopecenter.intro, 녹색교회 award.year). 2026-12-12 발도르프 시안
+            facts: [
+                { value: "1990", label: "교회 설립" },
+                { value: "2004", label: "광명 희망터 설립" },
+                { value: "2023", label: "녹색교회 선정" }
+            ],
             items: [
                 { title: "녹색교회", summary: "생태 보전을 신앙의 과제로 삼습니다.", href: "greenchurch.html" },
-                { title: "함께하는 식사", summary: "주일 예배 후에는 채식 위주의 식사를 나눕니다.", href: "community.html#agape" }
+                { title: "함께하는 식사", summary: "주일 예배 후에는 채식 위주의 식사를 나눕니다.", href: "community.html#agape" },
+                { title: "광명 희망터", summary: "매주 토요일 이웃 열 가정에 반찬을 전합니다.", href: "hopecenter.html" }
             ],
             more: "교회 소개 보기"
         },
@@ -263,11 +270,24 @@ const CHURCH_DATA = {
             title: "예배 안내",
             visitLabel: "오시는 길",
             more: "예배와 기도 보기",
-            // 예배 목록 아래 셋째 줄: 처음 오는 사람을 예배 안내의 참여 방법으로 보낸다(2026-12-09)
-            firstTime: { title: "처음 예배에 참여할 때", summary: "예배 순서와 영성체를 미리 알아보세요.", href: "worship.html#firsttime" },
             phoneLabel: "전화하기"
         },
-        sermon: { title: "최근 설교", more: "설교와 강연 보기" }
+        sermon: { title: "최근 설교", more: "설교와 강연 보기" },
+        // 처음 오는 분 안내: 광명교회 카드 다음(2026-12-12)
+        // 안내 문장은 예배 페이지(worship.firstVisit.tips, worship.communion)를 홈 카드에 맞게 줄인 것(2026-12-12)
+        firstVisit: {
+            title: "처음이어도 괜찮습니다",
+            sub: "순서를 몰라도 주보와 기도서를 보며 함께할 수 있습니다.",
+            tips: [
+                { icon: "people", title: "앉고 서기", text: "일어설 때와 앉을 때가 있습니다. 몸이 불편하시면 앉아 계셔도 됩니다." },
+                { icon: "books", title: "주보와 기도서", text: "순서는 주보에, 응답은 자리에 놓인 기도서에 나와 있습니다." },
+                { icon: "music", title: "성가", text: "듣기만 하셔도 됩니다. 도움이 필요하면 안내위원에게 말씀해 주세요." },
+                { icon: "chalice", title: "영성체", text: "세례받은 그리스도인은 누구나 모실 수 있습니다. 아직이라면 제대 앞에서 강복을 받으실 수 있습니다." }
+            ],
+            note: { icon: "paw", text: "반려동물과 함께 오셨다면 예배 후 사제님께 강복을 청하셔도 됩니다." },
+            more: "예배 참여 방법 보기",
+            href: "worship.html#firsttime"
+        }
     },
 
     anglican: {
@@ -1056,6 +1076,14 @@ const CHURCH_DATA = {
             title: "NCCK, 올해 '녹색교회' 11곳 선정 — 광명교회(대한성공회) 등",
             date: "2023.05",
             url: "https://mobile.newsis.com/view_amp.html?ar_id=NISX20230515_0002303502"
+        },
+        {
+            year: "2026",
+            category: "여성 성직",
+            media: "CBS 크리스천노컷뉴스",
+            title: "\"녹색교회·안전한 교회로\"…성공회 첫 여성 성직자원 의장 민숙희 사제",
+            date: "2026.12",
+            url: "https://www.youtube.com/watch?v=s4iwGUB4-ic"
         },
         {
             year: "2026",
