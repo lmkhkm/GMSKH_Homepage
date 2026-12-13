@@ -6190,31 +6190,36 @@ html[data-theme="dark"] .sermon-card--feature .sermon-card-quote { border-left-c
 }
 .sermon-reading .sermon-notes { margin-block-start: var(--space-7); }
 .sermon-reading .sermon-notes h2 { color: var(--heading); font-size: var(--fs-body); margin: 0 0 var(--space-3); }
-/* 편집자 보충(2026-12-13): 말씀 배경 상자는 본문 앞에 접어 두고, 묵상 질문·함께 읽을 책은 본문 뒤에 둔다.
+/* 편집자 보충(2026-12-13): 말씀 배경 상자는 본문 앞에 접어 두고, 함께 읽을 책은 본문 뒤에 둔다.
    설교 원문과 구별되도록 옅은 바탕과 「편집자 보충」 표시를 쓴다. */
-.sermon-extra-tag {
-    display: inline-block;
-    margin: 0 0.6rem 0 0;
-    color: var(--md-primary);
-    font-size: var(--fs-label);
-    font-weight: 650;
-    letter-spacing: 0.02em;
-}
 .sermon-reading .sermon-context {
     margin: 0 0 var(--space-6);
     border: 1px solid var(--border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-sm);
     background: var(--cream);
 }
+/* 2026-12-13 사용자 지시: 목차 상자와 같은 줄(▶ 위치·글자 크기·색), 「편집자 보충」은 제목 뒤 작은 꼬리표 */
 .sermon-reading .sermon-context summary {
     min-block-size: 44px;
-    padding: 0.7rem 0.95rem;
-    color: var(--heading);
+    padding: 0.6rem 0.8rem;
+    color: var(--md-primary);
     font-weight: 650;
     cursor: pointer;
 }
-.sermon-reading .sermon-context summary .sermon-extra-tag { font-weight: 600; }
-.sermon-context-list { margin: 0; padding: 0 0.95rem 0.95rem; }
+.sermon-extra-badge {
+    display: inline-block;
+    margin-inline-start: 0.5rem;
+    padding: 0.05rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text-muted);
+    font-size: var(--fs-label);
+    font-weight: 600;
+    line-height: 1.5;
+    vertical-align: 0.1em;
+    white-space: nowrap;
+}
+.sermon-context-list { margin: 0; padding: 0 0.8rem 0.95rem; }
 .sermon-context-list div + div { margin-block-start: var(--space-3); }
 .sermon-context-list dt { color: var(--heading); font-weight: 650; }
 .sermon-context-list dd { margin: 0.2rem 0 0; color: var(--text); line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere; }
@@ -6225,7 +6230,6 @@ html[data-theme="dark"] .sermon-card--feature .sermon-card-quote { border-left-c
     border-radius: var(--radius-md);
     background: var(--cream);
 }
-.sermon-reflect .sermon-extra-tag { display: block; margin: 0 0 0.25rem; }
 .sermon-reflect h2 { margin: 0 0 var(--space-4); color: var(--heading); font-size: var(--fs-lead); }
 .sermon-reflect h3 { margin: var(--space-5) 0 var(--space-2); color: var(--heading); font-size: var(--fs-body); }
 .sermon-reflect h2 + h3 { margin-block-start: 0; }
