@@ -30,7 +30,7 @@
     --sage-ink:     #3f6046;  /* 밝은 배경 위 세이지 계열 글자 (AA 7.06:1, white) */
     --font-brand:   "BrandSerif", "Pretendard", -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif;
     /* Neutrals */
-    --cream:        #f3f4f6;
+    --cream:        #f4f4f2;  /* 중립에 가까운 밝은 바탕 (2026-12-14, 전 #f3f4f6 푸른 회색 → #f7f5f0은 누렇다는 지적) */
     --white:        #ffffff;
     --text:         #30343a;
     --text-muted:   #555d66;  /* WCAG AA(4.5:1) 충족 — cream/white 배경 위 본문용 */
@@ -763,8 +763,17 @@ main:has(.page-hero) {
     color: var(--md-primary);
     margin-bottom: var(--space-4);
     font-weight: 600;
-    display: block;
+    /* 포인트(2026-12-14 사용자 요청): 새 색을 들이지 않고 연한 초록 면 위 초록 글자로 머리말을 살짝 띄운다.
+       테라코타·고금색은 초록과 어울리지 않는다는 말씀으로 뺐다. 글자 대비 6.7:1. */
+    display: inline-block;
+    background: var(--green-light);
+    padding: 0.3em 0.85em;
+    border-radius: var(--radius-pill);
 }
+/* 첫 화면·절기 색 머리말·숫자 배지는 면 없이 둔다 */
+.page-hero .section-eyebrow,
+.sundays-season-hero .section-eyebrow,
+.liturgy-guide:not(.liturgy-guide--brand) .section-eyebrow { background: none; padding: 0; }
 .section-title {
     font-size: clamp(1.8rem, 3.5vw, 2.5rem);
     font-weight: 720;
@@ -792,6 +801,7 @@ main:has(.page-hero) {
     .section-header .section-sub { width: fit-content; text-align: start; }
 }
 .liturgy-section > :is(.section-eyebrow, .section-title) { text-align: center; }
+.liturgy-section > .section-eyebrow { display: table; margin-inline: auto; }
 /* 예배 페이지 전례 단락 제목과 본문 사이: 다른 구역 머리(.section-header, 제목 아래 2rem)와 같은 간격.
    1rem이면 「영성체 안내」 카드·「감사성찬례란?」 글이 큰 제목에 붙어 보였다(2026-12-11 PC 점검) */
 .liturgy-section > .section-title { margin-bottom: var(--space-6); }
@@ -5952,7 +5962,7 @@ html[data-theme="dark"] .sermon-card--feature .sermon-card-quote { border-left-c
 .children-rhythm-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2rem; margin-top: 2rem; }
 .children-rhythm-grid article { border-top: 1px solid var(--border); padding-top: 1.5rem; }
 .children-rhythm-grid article > div { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; margin-bottom: .85rem; }
-.children-rhythm-grid .section-eyebrow { margin: 0; letter-spacing: var(--ls-label); flex-shrink: 0; display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: color-mix(in srgb, var(--heading) 9%, var(--white)); font-size: .85rem; }
+.children-rhythm-grid .section-eyebrow { margin: 0; padding: 0; letter-spacing: var(--ls-label); flex-shrink: 0; display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: color-mix(in srgb, var(--heading) 9%, var(--white)); font-size: .85rem; }
 .children-rhythm-grid h3 { font-size: 1.2rem; color: var(--heading); margin: 0; line-height: 1.35; }
 .children-rhythm-grid article > p:last-child { max-width: 34rem; color: color-mix(in srgb, var(--text) 72%, var(--white)); line-height: var(--lh-relaxed); word-break: keep-all; }
 .children-story { padding-block: clamp(3rem, 6vw, 5rem); }
