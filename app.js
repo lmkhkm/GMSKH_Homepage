@@ -614,10 +614,12 @@ const IndexRenderer = {
         const el = document.getElementById('hero-notice');
         if (!el) return;
         const { noticeTitle, notices } = CHURCH_DATA.home.worship;
-        const active = this._activeNotices(notices);
+        const all = this._activeNotices(notices);
+        // 성격이 다른 안내(성탄 예배, 새 성당 이전)는 한 줄에 섞지 않고 앞선 것부터 보인다
+        const active = all.filter(n => n.hero === all[0].hero);
         el.innerHTML = active.length ? `
             <a class="home-hero-notice" href="${active[0].href}">
-                <strong>${noticeTitle}</strong>
+                <strong>${active[0].hero || noticeTitle}</strong>
                 <span>${active.map(n => `<span class="nowrap">${n.when}</span>`).join(' · ')}</span>
             </a>` : '';
     },
@@ -1167,8 +1169,21 @@ const VisitRenderer = {
                 </div>`;
         }
 
+        const move = v.move;
         el.innerHTML = `
             <h2 class="sr-only">주소와 교통</h2>
+            ${move ? `
+            <div class="info-card info-card--wide" id="new-church">
+                <h3>${move.title}</h3>
+                <p><strong>${move.now}</strong></p>
+                <p>${move.lead}</p>
+                <div class="visit-contact">
+                    <div class="info-row"><strong>${move.addressLabel}</strong><span>${move.info.address}</span></div>
+                    <div class="info-row"><strong>${move.jibunLabel}</strong><span>${move.info.addressJibun}</span></div>
+                    <div class="info-row"><strong>${L.postal}</strong><span>${move.info.postalCode}</span></div>
+                </div>
+                <div class="newcomer-actions"><a class="btn-next" href="https://map.naver.com/p/search/${encodeURIComponent(move.info.address)}" target="_blank" rel="noopener noreferrer">${move.mapLabel}</a></div>
+            </div>` : ''}
             <div class="info-card info-card--wide" id="location">
                 <h3>${v.locationTitle}</h3>
                 ${MapHelper.html()}
@@ -5014,7 +5029,8 @@ const MenuOverlay = {
         // 트랜지션 시작 후 포커스 (모바일 키보드 자동 노출 방지 위해 약간 지연)
         // 휴대폰에서는 입력창에 바로 포커스를 주지 않는다. 자판이 올라와 메뉴를 가렸다(☰ 통합, 2026-12-12)
         if (!matchMedia('(max-width: 768px)').matches) setTimeout(() => this._input.focus(), 60);
-        else this._overlay.querySelector('.menu-overlay-panel')?.focus({ preventScroll: true });
+        // 열리는 순간에는 메뉴가 아직 visibility:hidden이라 초점을 받지 못한다. 휴대폰에서도 잠깐 뒤에 옮긴다(2026-12-22)
+        else setTimeout(() => this._overlay.querySelector('.menu-overlay-panel')?.focus({ preventScroll: true }), 60);
         BackClose.opened(() => this.close());
     },
 
