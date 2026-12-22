@@ -134,7 +134,7 @@ rsync -a --delete \
 if [ -f "$HYMNAL_EXCLUDE" ] && [ -n "$WEB_ROOT" ]; then
   while IFS= read -r p; do
     case "$p" in
-      /data/hymnal-2015/*) rm -rf -- "${WEB_ROOT}${p%/}" ;;
+      /bible/|/data/hymnal-2015/*) rm -rf -- "${WEB_ROOT}${p%/}" ;;
     esac
   done < "$HYMNAL_EXCLUDE"
 fi
