@@ -98,7 +98,6 @@ const CHURCH_DATA = {
     info: {
         name: "대한성공회 광명교회",
         subName: "성 디모테오 성당",
-        tagline: "녹색교회",          // 로고 워드마크 부제 (서체 서브셋 fonts/brand-serif.woff2에 포함된 글자만 사용)
         slogan: "모든 생명을 환대하는 교회",
         vision: "하느님 나라를 살아가는 사랑의 공동체",   // 교구 표어(2027년 서울교구 포스터 표기, 부제·말씀은 dioceseMotto)
         motto: "함께 배우고, 함께 돌보는 교회",         // 교회 표어(소개 화면·순서지 공통)
@@ -344,24 +343,25 @@ const CHURCH_DATA = {
 
     logo: {
         title: "교회 로고",
-        // 광명교회 로고 '열린 빛' — 마크는 app.js ARCH_MARK_PATH
+        // 이 섹션은 BI 문서(ziniz design)를 사실대로 보인다. 색은 원안, 풀이와 순서는 4쪽, 조합은 6쪽. 문서에 색의 뜻은 없어 어디에 쓴 색인지만 적는다
         church: {
-            name: "열린 빛",
-            subtitle: "Open Light",
+            lead: "은혜와 사랑으로 모든 생명을 환대하는 교회",
             desc: [
-                "광명교회의 로고 ‘열린 빛’은 예배당의 아치창 사이로 들어온 빛이 십자가를 이루는 모습을 담았습니다. 닫힌 벽이 아닌 열린 창처럼, 세상의 빛이신 그리스도(요한 8:12)를 바라보며 누구에게나 문을 여는 교회를 나타냅니다.",
-                "교회 이름과 함께 ‘녹색교회’를 새겼습니다. 모든 생명을 환대하고 하느님의 창조세계를 돌보는 광명교회의 부르심을 담은 이름입니다."
+                "네 가지 상징을 하나의 방패 안에 통합하여, 신앙의 전통 위에서 사랑과 환대의 가치를 실천하는 광명교회의 정체성을 표현하였습니다."
             ],
             elements: [
-                { label: "아치창", desc: "예배당의 창이자 문입니다. 하느님께 나아가는 자리이며, 세상을 향해 열린 교회를 뜻합니다." },
-                { label: "십자가 모양의 빛", desc: "그려 넣은 십자가가 아니라 열린 틈으로 드러나는 십자가입니다. 어둠 속에 비치는 그리스도의 빛을 나타냅니다." },
-                { label: "아래로 넓어지는 빛줄기", desc: "위에서 내려온 빛이 아래로 갈수록 넓게 퍼집니다. 받은 은총이 세상으로 흘러가는 모습을 뜻합니다." },
-                { label: "녹색교회", desc: "광명교회는 2023년 녹색교회로 선정되어 창조세계를 돌보는 사명을 이어 갑니다." }
+                { mark: "cup", label: "성찬의 잔", desc: "그리스도의 희생과 생명의 나눔을 상징합니다." },
+                { mark: "cross", label: "십자가", desc: "구원과 믿음의 중심을 상징합니다." },
+                { mark: "heart", label: "하트", desc: "모든 생명을 품는 그리스도의 사랑을 담고 있습니다." },
+                { mark: "g", label: "G", desc: "광명교회의 이름과 은혜(Grace), 영광(Glory), 복음(Gospel), 선함(Goodness)을 담고 있습니다." }
             ],
             colors: [
-                { name: "숲 녹색", hex: "#1c4336", desc: "생명과 창조세계" },
-                { name: "세이지", hex: "#b1b883", desc: "새싹과 자람" },
-                { name: "크림", hex: "#f0ece4", desc: "빛과 환대" }
+                { name: "주홍", hex: "#F14624", desc: "성찬의 잔과 하트" },
+                { name: "연두", hex: "#59C134", desc: "G와 십자가" }
+            ],
+            variants: [
+                { type: "horizontal", label: "가로형" },
+                { type: "vertical", label: "세로형" }
             ]
         },
         // 세계성공회 상징
@@ -2162,6 +2162,7 @@ const CHURCH_DATA = {
                 { label: "성공회란?",   short: "성공회", href: "about.html#what-is-anglican" },
                 { label: "대한성공회",  href: "about.html#ack" },
                 { label: "교회 연혁",   short: "연혁", href: "about.html#history" },
+                { label: "교회 로고",   short: "로고", href: "about.html#logo-intro" },
                 { label: "녹색교회",   href: "greenchurch.html" },
                 { label: "관련 기관",   href: "links.html" }
             ]
