@@ -814,7 +814,7 @@ const ChildrenRenderer = {
                     <div><dt>${d.parentsAudienceLabel}</dt><dd>${d.parentsAudience}</dd></div>
                 </dl></div>
                 <div class="next-step-cta-actions">
-                    <a class="btn-next" href="smallgroup.html#${parents.id}">${d.parentsLinkLabel}</a>
+                    <a class="btn-next btn-next--go" href="smallgroup.html#${parents.id}">${d.parentsLinkLabel}</a>
                 </div>
             </div></section>` : ''}`;
     }
@@ -889,7 +889,7 @@ function sundayServiceCard(main) {
             ${row(f.timeLabel, `<span class="worship-time">${sunday.time}</span>`)}
             ${row(f.durationLabel, f.duration)}
             ${children ? row(f.childLabel, `${children.time === sunday.time ? f.sameTimeLabel : children.time} · ${children.place}`) : ''}
-            ${children ? `<a class="btn-next" href="${children.href}">${children.linkLabel}</a>` : ''}
+            ${children ? `<a class="btn-next btn-next--go" href="${children.href}">${children.linkLabel}</a>` : ''}
         </div>`;
 }
 
@@ -953,7 +953,7 @@ const WorshipRenderer = {
                     <div class="space-grid newcomer-tips">
                         ${f.tips.map(t => tile(t.icon, t.title, t.text)).join('')}
                     </div>
-                    <div class="newcomer-actions"><a class="btn-next" href="#eucharist-order">${f.orderLink}</a></div>
+                    <div class="newcomer-actions"><a class="btn-next btn-next--go" href="#eucharist-order">${f.orderLink}</a></div>
                 </div>
             </section>
 
@@ -1244,7 +1244,7 @@ const VisitRenderer = {
                     <div class="info-row"><strong>${L.postal}</strong><span>${move.info.postalCode}</span></div>
                     <div class="info-row"><strong>${move.floorsLabel}</strong><span>${move.floors.map(f => `<span class="nowrap">${f}</span>`).join(' · ')}</span></div>
                 </div>
-                <div class="newcomer-actions"><a class="btn-next" href="${MapHelper.naverSearch(move.info.address)}" target="_blank" rel="noopener noreferrer">${move.mapLabel}</a></div>
+                <div class="newcomer-actions"><a class="btn-next btn-next--go" href="${MapHelper.naverSearch(move.info.address)}" target="_blank" rel="noopener noreferrer">${move.mapLabel}</a></div>
             </div>
             <div class="info-card info-card--wide" id="new-church-transport">
                 <h3>${move.newTransportTitle}</h3>
@@ -4898,7 +4898,7 @@ const MenuOverlay = {
             } catch (_) { /* 네트워크 실패 시 정적 페이지만 건너뜀 */ }
         }));
         // 로드 완료 시점에 검색 중이면 결과 갱신
-        if (this._overlay.classList.contains('is-open') && this._input.value.trim()) {
+        if (this._overlay?.classList.contains('is-open') && this._input.value.trim()) {
             this._search(this._input.value);
         }
     },
@@ -4977,6 +4977,7 @@ const MenuOverlay = {
         });
 
         this._input.addEventListener('input', () => this._search(this._input.value));
+        window.addEventListener('pagehide', () => this.close());
 
         // Enter → 첫 결과로 이동
         this._input.addEventListener('keydown', (e) => {
@@ -5016,13 +5017,17 @@ const MenuOverlay = {
     _handleLinkClick(e, a) {
         if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;   // 새 탭으로 열 때는 메뉴를 그대로 둔다
         const held = BackClose.release();
-        this.close();
         const href = a.getAttribute('href') || '';
-        const leave = () => { if (held) { e.preventDefault(); location.replace(href); } };
-        if (!href.includes('#')) { leave(); return; }
         const [page, hash] = href.split('#');
         const current = window.location.pathname.split('/').pop() || 'index.html';
-        if ((page === '' || page === current) && hash) {
+        const samePage = Boolean(hash) && (page === '' || page === current);
+        // 다른 쪽으로 갈 때는 메뉴를 닫지 않는다. 먼저 닫으면 지금 쪽이 잠깐 다시 보인 뒤에 새 쪽이 떴다.
+        // 메뉴에서 새 쪽으로 바로 넘어가고, 뒤로 돌아왔을 때 열려 있지 않도록 떠난 뒤에 닫는다(pagehide)
+        const leaving = !samePage && (!a.target || a.target === '_self') && !/^[a-z]+:/i.test(href);
+        if (leaving) a.classList.add('is-going');
+        else this.close();
+        const leave = () => { if (held) { e.preventDefault(); location.replace(href); } };
+        if (samePage) {
             e.preventDefault();
             if (held) history.replaceState(null, '', '#' + hash);
             else if (window.location.hash !== '#' + hash) history.pushState(null, '', '#' + hash);
@@ -5064,7 +5069,9 @@ const MenuOverlay = {
             this._results.innerHTML = '';
             return;
         }
+        this._loadStaticPages();   // 여는 순간이 아니라 첫 검색 때 받는다. 여는 동작과 겹치면 버벅인다
         this._loadSermonBodies();
+        this._overlay?.classList.remove('is-entering');   // 검색어를 지워 목록으로 돌아올 때는 다시 재생하지 않는다
         const ql = q.toLowerCase();
         const squash = t => t.toLowerCase().replace(/\s+/g, '');   // 「예배시간」처럼 붙여 써도 찾는다
         const qs = squash(q);
@@ -5110,11 +5117,11 @@ const MenuOverlay = {
     },
 
     open() {
-        this._loadStaticPages();
         this._search('');
         this._toggleGroup(null);
+        this._overlay.querySelector('.is-going')?.classList.remove('is-going');
         this._input.value = '';
-        this._overlay.classList.add('is-open');
+        this._overlay.classList.add('is-open', 'is-entering');   // is-entering: 여섯 줄이 차례로 나타난다
         this._overlay.setAttribute('aria-hidden', 'false');
         this._overlay.querySelector('.menu-overlay-scroll').scrollTop = 0;   // 다시 열면 이전에 내린 자리부터 보였다
         this._trigger.setAttribute('aria-expanded', 'true');
@@ -5129,7 +5136,7 @@ const MenuOverlay = {
 
     close() {
         if (!this._overlay.classList.contains('is-open')) return;
-        this._overlay.classList.remove('is-open');
+        this._overlay.classList.remove('is-open', 'is-entering');
         this._overlay.setAttribute('aria-hidden', 'true');
         this._trigger.setAttribute('aria-expanded', 'false');
         document.body.style.overflow = '';
