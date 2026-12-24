@@ -4,17 +4,8 @@
    ========================================================== */
 
 /* ── Variables ───────────────────────────────────────────── */
-/* 로고 워드마크 전용 세리프 — 로고 글자 11자만 담은 3KB 서브셋(고운바탕 Bold, OFL).
-   본문 서체(Pretendard)는 그대로이며, 서브셋에 없는 글자는 자동으로 다음 서체로 표시된다. */
-@font-face {
-    font-family: "BrandSerif";
-    src: url("fonts/brand-serif.woff2") format("woff2");
-    font-weight: 700;
-    font-display: swap;
-}
-
 :root {
-    /* Primary palette — refined forest green */
+    /* Primary palette — BI 문서의 짙은 초록에 맞춘 초록(2026-12-24) */
     --green-deep:   #173a2e;
     --green-mid:    #285a47;
     --green-light:  #e7eee8;
@@ -24,17 +15,19 @@
     --theme-light:  #e7eee8;
     --theme-on:     #fff;     /* --theme 배경 위 텍스트 색 (금색 절기엔 어두운 값) */
     /* Accent — luminous amber gold */
-    --brand-sub:    #c4d4c0;  /* 로고 부제 — 항상 어두운 숲 녹 바탕 위(헤더·푸터·로고 소개) */
+    --brand-sub:    #c4d4c0;  /* 항상 어두운 숲 녹 바탕 위 보조 글자 */
     --gold:         #a8bd9f;  /* 세이지 — 장식선·어두운 배경 위 강조 전용(밝은 배경 글자 금지) */
     --gold-bg:      #edf2ea;
     --sage-ink:     #3f6046;  /* 밝은 배경 위 세이지 계열 글자 (AA 7.06:1, white) */
-    --font-brand:   "BrandSerif", "Pretendard", -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif;
     /* Neutrals */
     --cream:        #f4f4f2;  /* 중립에 가까운 밝은 바탕 (2026-12-14, 전 #f3f4f6 푸른 회색 → #f7f5f0은 누렇다는 지적) */
     --white:        #ffffff;
     --text:         #30343a;
     --text-muted:   #555d66;  /* WCAG AA(4.5:1) 충족 — cream/white 배경 위 본문용 */
     --border:       #dce0e4;
+    /* 로고의 주홍 — 선택 표시처럼 작은 선에만 쓴다. 버튼·글자·넓은 면에는 쓰지 않는다 */
+    --logo-green:   #1c6637;  /* 로고 방패의 초록. 어두운 바탕에서는 #2e8b3d */
+    --accent:       #f14624;
     /* 표면 위 제목 텍스트 — 모드별로 분기 (green-deep은 배경 전용으로 유지) */
     --heading:      #1b1d21;
     /* Skeleton 로더 — 모드 대응 */
@@ -119,7 +112,7 @@
     --external-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 17 17 7M8.5 7H17v8.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 
     /* ── Material 3 역할 토큰 (docs/design-material-plan.md 1단계) ──
-       색 이름이 아니라 "쓰임"으로 부른다. 절기색(--theme)과 달리 늘 숲녹이다.
+       색 이름이 아니라 "쓰임"으로 부른다. 절기색(--theme)과 달리 늘 BI의 짙은 초록이다.
        다크 값은 아래 다크 :root에 함께 둔다. */
     --md-primary:                #285a47;  /* 흰 면 7.9:1 */
     --md-on-primary:             #ffffff;
@@ -309,26 +302,11 @@ main h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
     flex-shrink: 0;
     color: var(--heading);
 }
-.nav-logo-mark {
-    width: 26px; height: 35px;
-    flex-shrink: 0; display: block;
-    color: var(--md-primary);
-}
-.nav-logo-mark svg {
-    width: 100%; height: 100%; display: block;
-}
-.nav-logo-text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
-.nav-logo-name {
-    font-family: var(--font-brand);
-    font-size: var(--fs-body); font-weight: 700; letter-spacing: 0.01em;
-    color: var(--heading);
-}
-.nav-logo-sub {
-    font-family: var(--font-brand);
-    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.34em;
-    color: var(--md-primary);
-    margin-top: 0.1rem;
-}
+.nav-logo-mark { width: 34px; flex-shrink: 0; }
+.brand-shield, .brand-name, .brand-denomination { display: block; width: 100%; height: auto; }
+.nav-logo-text { display: flex; flex-direction: column; gap: 4px; }
+.nav-logo .brand-denomination { width: 45px; }
+.nav-logo .brand-name { width: 74px; }
 
 .nav-menu { display: flex; list-style: none; height: 100%; align-items: center; margin-left: auto; }
 
@@ -367,7 +345,7 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
 .nav-item:hover > .nav-link { color: #fff; }
 .nav-link.active {
     color: #fff;
-    box-shadow: inset 0 -2px 0 var(--gold);
+    box-shadow: inset 0 -2px 0 var(--accent);
 }
 
 /* Dropdown — M3 메뉴: 떠 있는 표면(높이 2단계), 네 모서리 둥금, 구분선 없이 상태 레이어로 구분 */
@@ -770,7 +748,7 @@ main:has(.page-hero) {
     margin-bottom: var(--space-4);
     font-weight: 600;
     /* 포인트(2026-12-14 사용자 요청): 새 색을 들이지 않고 연한 초록 면 위 초록 글자로 머리말을 살짝 띄운다.
-       테라코타·고금색은 초록과 어울리지 않는다는 말씀으로 뺐다. 글자 대비 6.7:1. */
+       테라코타·고금색은 초록과 어울리지 않는다는 말씀으로 뺐다. 글자 대비 6.2:1. */
     display: inline-block;
     background: var(--green-light);
     padding: 0.3em 0.85em;
@@ -2032,14 +2010,12 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 @media (max-width: 768px) {
     .nav-inner { gap: 0.55rem; }
     .nav-logo { flex-shrink: 1; min-width: 0; }
-    .nav-logo-name { word-break: keep-all; overflow-wrap: anywhere; }
 }
 /* 아주 좁은 폰(320~359px): 교회 이름이 두 줄로 깨지지 않게 머리글의 여백과 이름만 조금 줄인다(누르는 영역 44px 유지) */
 @media (max-width: 359px) {
     #main-nav .nav-inner { gap: 0.25rem; padding-inline: 0.75rem; }
     #main-nav .nav-actions { gap: 0; }
     #main-nav .nav-logo { gap: 0.5rem; }
-    #main-nav .nav-logo-name { font-size: var(--fs-sm); }
 }
 
 
@@ -2071,29 +2047,58 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     height: 100%;
 }
 
-/* 교회 로고 가로형 조합 — 시안처럼 숲 녹 바탕에 크림 마크 + 세리프 워드마크
-   (다크모드에서도 같은 브랜드 색 유지) */
-.logo-lockup {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.84rem;
-    padding: 1.4rem 1.6rem;
-    border-radius: var(--radius-md);
-    background: var(--green-deep);
-    box-shadow: var(--shadow-md);
+/* 교회 로고 — 원안 색을 그대로 쓰고 둘레를 넉넉히 비운다. 다크 모드에서도 같은 흰 면 위에 둔다 */
+.logo-stage {
+    display: grid;
+    place-items: center;
+    width: 17rem;
+    max-width: 100%;
+    aspect-ratio: 1;
+    margin-inline: auto;
+    border-radius: var(--radius-card);
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--border);
 }
-.logo-lockup-mark { width: 31px; height: 42px; color: #f0ece4; flex-shrink: 0; }
-.logo-lockup-mark svg { width: 100%; height: 100%; display: block; }
-.logo-lockup-text { display: flex; flex-direction: column; text-align: left; line-height: 1.25; }
-.logo-lockup-name {
-    font-family: var(--font-brand);
-    font-size: 1.25rem; font-weight: 700; letter-spacing: 0.01em;
-    color: #fff; white-space: nowrap;
+.logo-stage .brand-shield { width: 52%; }
+.logo-lead { margin-bottom: 0.75rem; font-size: var(--fs-sub); font-weight: 700; line-height: var(--lh-heading); color: var(--heading); }
+.logo-symbol { display: block; width: 3rem; height: 3rem; border-radius: var(--radius-sm); background: var(--chip); }
+.logo-elements:has(.logo-element-item--symbol) { grid-template-columns: 1fr; }   /* 상징은 한 줄에 하나씩. 두 칸이면 G 풀이만 길어진다 */
+.logo-element-item--symbol { display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; align-content: center; }
+.logo-element-item--symbol .logo-symbol { grid-row: 1 / span 2; }
+.logo-element-item--symbol .logo-element-label { align-self: end; margin-bottom: 0.1rem; font-size: var(--fs-body); color: var(--heading); }
+.logo-variants {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 900px;
+    margin: 2.5rem auto 0;
+    list-style: none;
 }
-.logo-lockup-tag {
-    font-family: var(--font-brand);
-    font-size: var(--fs-md); font-weight: 700; letter-spacing: 0.34em;
-    color: var(--brand-sub); margin-top: 0.12rem;
+.logo-variant-stage {
+    display: grid;
+    place-items: center;
+    height: 11rem;
+    border-radius: var(--radius-card);
+    background: #fff;
+    color: #231f20;
+    box-shadow: inset 0 0 0 1px var(--border);
+}
+#logo-intro { --logo-green: #59c134; }   /* 로고 소개만 BI 원안 연두. 화면 모드와 관계없이 같다 */
+.logo-variant-name { margin-top: 0.6rem; font-size: var(--fs-md); text-align: center; color: var(--text-muted); }
+.logo-variant-name strong { color: var(--heading); font-weight: 700; margin-right: 0.15rem; }
+.logo-lockup { display: flex; align-items: center; }
+/* 비율과 자리는 BI 문서 6쪽: 소속 이름은 방패 왼쪽 위, 교회 이름은 오른쪽 */
+.logo-lockup--horizontal { gap: 0.45rem; }
+.logo-lockup--horizontal .brand-shield { width: 38px; margin-right: 0.2rem; }
+.logo-lockup--horizontal .brand-denomination { width: 49px; align-self: flex-start; margin-top: 5px; }
+.logo-lockup--horizontal .brand-name { width: 132px; }
+.logo-lockup--vertical { flex-direction: column; gap: 0.5rem; }
+.logo-lockup--vertical .brand-shield { width: 60px; }
+.logo-lockup--vertical .brand-denomination { width: 58px; }
+.logo-lockup--vertical .brand-name { width: 66px; }
+.nowrap-pair { white-space: nowrap; }
+@media (max-width: 600px) {
+    .logo-variants { grid-template-columns: 1fr; gap: 1.25rem; }
 }
 .logo-swatches {
     list-style: none;
@@ -2133,15 +2138,6 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     margin: 0.25rem 0 0;
 }
 
-
-.logo-subtitle {
-    margin-top: 0.75rem;
-    font-size: var(--fs-label);
-    font-weight: 700;
-    letter-spacing: var(--ls-label);
-    text-transform: uppercase;
-    color: var(--theme);
-}
 .logo-desc {
     font-size: var(--fs-body);
     line-height: 1.9;
@@ -3084,6 +3080,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 
 @media (max-width: 374px) {
     .liturgy-guide--brand .resource-card { column-gap: 0.625rem; padding-inline: 0.75rem; }
+    .gc-nav-link[data-about-section] { padding-inline: 0.2rem; }
     .gc-nav-link[data-worship-section] { padding-inline: 0.2rem; font-size: 0.75rem; letter-spacing: -0.04em; }
 }
 
@@ -3403,7 +3400,6 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 }
 
 /* Brand */
-#main-footer .footer-brand { margin-bottom: 0.8rem; }
 #main-footer .footer-brand-slogan { font-size: var(--fs-sm); color: var(--text); line-height: 1.55; margin: 0 0 0.4rem; }
 
 #main-footer .footer-info-row { display: flex; align-items: center; gap: 0.55rem; min-width: 0; }
@@ -3596,8 +3592,9 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     /* Logo intro */
     .logo-intro-grid { grid-template-columns: 1fr; gap: 2rem; }
     .logo-display { display: flex; flex-direction: column; align-items: center; }
-    .logo-subtitle { text-align: center; }
     .logo-elements { grid-template-columns: 1fr; }
+    .logo-variant-stage { height: 9.5rem; }
+    .logo-lockup--vertical .brand-shield { width: 50px; }
 
     /* Anglican intro */
     .anglican-pillars { grid-template-columns: 1fr; }
@@ -4561,6 +4558,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 /* 기본은 늘 밝은 화면이다. 휴대폰이 다크 모드여도 따라가지 않고,
    머리글의 화면 모드 단추로 켰을 때만 html[data-theme="dark"]가 붙는다(2026-12-07 사용자 지시 「네이버 앱처럼」). */
 html[data-theme="dark"] {
+    --logo-green:   #2e8b3d;   /* 진초록은 어두운 머리글에 묻힌다 */
     color-scheme: dark;
     --cream:        #151719;
     --white:        #1d1f22;
@@ -4571,7 +4569,7 @@ html[data-theme="dark"] {
     --border:       #373b40;
     /* Green scale — 다크 배경에서 가독성 확보
        green-mid은 배지 배경(흰 글씨)으로도 쓰여 텍스트·배지 대비를 균형 조정 */
-    --green-deep:   #10241d;   /* 페이지 바탕(#0f1b16)과 구분되는 어두운 숲 녹 띠 */
+    --green-deep:   #10241d;   /* 페이지 바탕(#151719)과 구분되는 어두운 숲 녹 띠 */
     --green-mid:    #66a284;
     --green-light:  #1b3029;
     --green-soft:   #3b5a48;
@@ -5560,7 +5558,7 @@ html[data-theme="dark"] .bulletin-pag-btn { background: var(--white); color: var
     .nav-item:last-child .dropdown { left: auto; right: 0; }
 }
 @media (min-width: 769px) and (max-width: 959px) {
-    #main-nav .nav-logo-text { display: none; }   /* 푸터 로고의 교회 이름은 남긴다 */
+    #main-nav .nav-logo-text { display: none; }
 }
 
 /* ── 모바일 세로 리듬 ─────────────────────────────────────────
@@ -5593,8 +5591,6 @@ html[data-theme="dark"] .bulletin-pag-btn { background: var(--white); color: var
     .anglican-body, .minister-category, .philosophy-intro { margin-bottom: 1.75rem; }
     .philosophy-closing, .logo-refs, .emmaus-stages { margin-top: 1.75rem; }
     .logo-anglican { margin-top: 2.25rem; padding-top: 1.75rem; }
-    .logo-lockup { padding: 1.1rem 1.25rem; }
-    .logo-lockup-name { font-size: var(--fs-lead); }
     .faq-lead, .faq-cat, .links-group { margin-bottom: 2rem; }
     .video-grid { margin-bottom: 1.75rem; }
     .placeholder-wrap { margin: 2.5rem auto; }
