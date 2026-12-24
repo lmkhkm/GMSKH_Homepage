@@ -209,7 +209,6 @@ const NavRenderer = {
                 </a>
                 <ul class="nav-menu" id="nav-menu">${items}</ul>
                 <div class="nav-actions">
-                    <a class="nav-cta" href="worship.html#firsttime">처음 오셨나요?</a>
                     <button class="nav-menu-trigger" id="nav-menu-trigger" aria-label="전체 메뉴 보기 및 검색" aria-haspopup="dialog">
                         <svg class="icon-search" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm0-2a9 9 0 0 1 6.32 15.4l4.14 4.13-1.42 1.42-4.13-4.14A9 9 0 1 1 11 2z" fill="currentColor"/></svg>
                         <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -619,6 +618,7 @@ const IndexRenderer = {
         if (sub)   sub.textContent   = vision;
         this._visit();
         this._heroNotice();
+        this._imageNote();
     },
 
     // 성탄처럼 주일이 아닌 날의 예배는 첫 화면 버튼 바로 아래 한 줄로도 알린다. 날짜에 따라 바뀌므로 정적 HTML에는 넣지 않는다(2026-12-22)
@@ -634,6 +634,17 @@ const IndexRenderer = {
                 <strong>${active[0].hero || noticeTitle}</strong>
                 <span>${active.map(n => `<span class="nowrap">${n.when}</span>`).join(' · ')}</span>
             </a>` : '';
+    },
+
+    // 그림은 새 성당인데 옮기기 전까지는 지금 성당에서 예배하므로, 그림 바로 아래에 언제부터인지 밝힌다(2026-12-24).
+    // 버튼 아래 한 줄이 이미 이전 날짜를 알리는 동안에는 날짜를 되풀이하지 않는다.
+    _imageNote() {
+        const el = document.getElementById('hero-image-note');
+        if (!el) return;
+        const { move } = CHURCH_DATA.visit;
+        const href = 'visit.html#new-church';
+        const told = this._activeNotices(CHURCH_DATA.home.worship.notices)[0]?.href === href;
+        el.innerHTML = move ? `<a class="home-hero-image-note" href="${href}">${move.imageNote}${told ? '' : ` · <span class="nowrap">${move.linkWhen}</span>`}</a>` : '';
     },
 
     // 처음 온 사람이 먼저 찾는 예배 시각과 두 갈래 길을 첫 화면에 둔다. 주소는 「오시는 길」과 푸터에 있다(2026-12-05)
