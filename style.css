@@ -6,7 +6,8 @@
 /* ── Variables ───────────────────────────────────────────── */
 :root {
     /* 색 — 화이트·회색·검정만 쓴다(2026-12-24). 로고와 그림만 색을 갖는다. 갈색·푸른 기 없는 회색이라 어떤 로고와도 부딪히지 않는다.
-       강조는 색이 아니라 명도와 굵기로 한다: 글자는 --md-primary, 버튼 면은 밝은 회색 --md-fill. 변수 이름 --green-*는 옛 이름 그대로다. */
+       강조는 색이 아니라 명도와 굵기로 한다: 글자는 --md-primary, 선택·보조 버튼 면은 밝은 회색 --md-fill, 핵심 버튼 하나만 검정 --md-cta.
+       화이트를 겹쳐 쓴다: 첫 화면은 흰 바탕, 본문 구역은 옅은 회백, 그 위 카드는 선 없는 흰 면. 변수 이름 --green-*는 옛 이름 그대로다. */
     --green-deep:   #494848;  /* 사진 없는 자리 등 짙은 회색 면 */
     --green-mid:    #383737;
     --green-light:  #ececec;  /* 밝은 회백 면 */
@@ -16,15 +17,15 @@
     --theme-light:  #ececec;
     /* Accent — luminous amber gold */
     --brand-sub:    #cfcece;  /* 항상 먹색 바탕 위 보조 글자 */
-    --gold:         #bbbab9;  /* 회백 — 장식선·어두운 배경 위 강조 전용(밝은 배경 글자 금지) */
+    --gold:         #a9a8a7;  /* 회백 — 장식선·어두운 배경 위 강조 전용(밝은 배경 글자 금지) */
     --gold-bg:      #f0f0f0;
     --sage-ink:     #535251;  /* 밝은 배경 위 보조 강조 글자. 이름은 옛 세이지 시절 그대로다 */
     /* Neutrals */
-    --cream:        #f4f4f4;  /* 구역 배경. 로고 색과 다투지 않게 초록 기를 두지 않는다 */
+    --cream:        #f5f5f5;  /* 구역 배경. 로고 색과 다투지 않게 초록 기를 두지 않는다 */
     --white:        #ffffff;
     --text:         #2f2e2e;
     --text-muted:   #5d5c5b;  /* WCAG AA(4.5:1) 충족 — cream/white 배경 위 본문용 */
-    --border:       #dcdbdb;
+    --border:       #dfdfde;
     --logo-green:   #59c134;  /* 로고 방패의 초록. BI 원안 연두 그대로, 화면 모드와 관계없이 같다 */
     /* 표면 위 제목 텍스트 — 모드별로 분기 (green-deep은 배경 전용으로 유지) */
     --heading:      #1b1a1a;
@@ -35,6 +36,7 @@
     /* Nav glass */
     --nav-glass:    rgba(27, 27, 26, 0.94);
     /* 서브 내비와 떠 있는 버튼의 반투명 표면 */
+    --bar-glass:    color-mix(in srgb, var(--white) 80%, transparent);   /* 흐림과 함께 쓰는 상단바·구역 탭 */
     --surface-nav:  color-mix(in srgb, var(--white) 96%, transparent);
     /* Layout */
     --nav-h:        68px;
@@ -102,8 +104,8 @@
     --radius-xs: 4px;
     --lift-1: -2px;   /* 작은 컨트롤 hover 이동 */
     --lift-2: -4px;   /* 카드 hover 이동 */
-    /* 하위 쪽 카드는 모서리를 하나로 쓴다. 카드 안 상자는 --radius-md, 홈 카드는 28px 체계 그대로(2026-12-22) */
-    --radius-card: var(--radius-lg);
+    /* 하위 쪽 카드는 모서리를 하나(20px)로 쓴다. 카드 안 상자는 --radius-md, 홈 카드는 28px 체계 그대로(2026-12-22) */
+    --radius-card: 20px;
     --accent-line: 3px;   /* 인용·안내 상자 왼쪽 선 */
     /* 누르면 넘어가는 줄의 오른쪽 꺾쇠. 글자 「›」는 기기 글꼴마다 굵기와 높이가 달라 그림으로 통일한다 */
     --chevron-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 10'%3E%3Cpath d='M1 1l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -113,8 +115,11 @@
        색 이름이 아니라 "쓰임"으로 부른다. 절기색(--season)과 달리 늘 무채색이다.
        다크 값은 아래 다크 :root에 함께 둔다. */
     --md-primary:                #383737;  /* 강조 글자·아이콘·화살표의 짙은 회색 */
-    --md-fill:                   #d9d9d8;  /* 주 버튼 면. 검은 버튼을 쓰지 않는다 */
+    --md-fill:                   #d9d9d8;  /* 머리글 버튼·선택 표시의 면 */
     --md-on-fill:                #1b1b1a;
+    --md-cta:                    #2b2a2a;  /* 한 화면에 하나뿐인 핵심 버튼(.btn-next--primary·.btn-hero-primary). 넓은 면에는 쓰지 않는다 */
+    --md-on-cta:                 #ffffff;
+    --card:                      var(--white); /* 카드 면. 흰 구역(.section--white 등)에서는 회백으로 바뀐다. 카드는 선 없이 면으로만 나눈다 */
     --md-secondary-container:    var(--green-light);
     --md-on-secondary-container: var(--heading);
     --md-outline:                #737271;  /* 버튼 테두리 — 흰 면 4.5:1 이상 */
@@ -276,8 +281,6 @@ main h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
     position: fixed;
     top: 0; left: 0; right: 0;
     height: var(--nav-h);
-    /* backdrop-filter는 스크롤 중 매 프레임 다시 흐리게 그려 진행 막대와 함께 버벅인다(PR #614·#615).
-       배경은 이미 94% 불투명이라 흐림 효과 없이도 같은 모습이다. */
     background: var(--nav-glass);
     border-bottom: 1px solid rgba(255,255,255,0.08);
     z-index: 1000;
@@ -304,8 +307,8 @@ main h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
 .nav-logo-mark { width: 34px; flex-shrink: 0; }
 .brand-shield, .brand-name, .brand-denomination { display: block; width: 100%; height: auto; }
 .nav-logo-text { display: flex; flex-direction: column; gap: 4px; }
-.nav-logo .brand-denomination { width: 45px; }
-.nav-logo .brand-name { width: 74px; }
+:is(.nav-logo, .menu-overlay-logo) .brand-denomination { width: 45px; }
+:is(.nav-logo, .menu-overlay-logo) .brand-name { width: 74px; }
 
 .nav-menu { display: flex; list-style: none; height: 100%; align-items: center; margin-left: auto; }
 
@@ -344,7 +347,6 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
 .nav-item:hover > .nav-link { color: #fff; }
 .nav-link.active {
     color: #fff;
-    box-shadow: inset 0 -2px 0 var(--heading);
 }
 
 /* Dropdown — M3 메뉴: 떠 있는 표면(높이 2단계), 네 모서리 둥금, 구분선 없이 상태 레이어로 구분 */
@@ -352,7 +354,7 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
     position: absolute;
     top: calc(100% - 6px); left: 0.35rem;
     background: var(--md-surface-container);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-lg);
     min-width: 200px;
     padding: 0.5rem 0;
     list-style: none;
@@ -361,7 +363,7 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
     transform: translateY(-4px);
     transform-origin: top left;
     transition: opacity var(--dur) var(--md-ease-standard), transform var(--dur) var(--md-ease-emphasized-decel), visibility var(--dur);
-    box-shadow: var(--md-elevation-2);
+    box-shadow: var(--shadow-lg);
 }
 /* 키보드 사용자도 상위 링크 포커스 시 하위 메뉴 접근 가능 (focus-within) */
 .nav-item:hover .dropdown,
@@ -389,8 +391,8 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
         position: absolute;
         top: 100%; left: 0; right: 0;
         background: var(--md-surface-container);
-        box-shadow: var(--md-elevation-2);
-        border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+        box-shadow: var(--shadow-lg);
+        border-radius: 0 0 var(--radius-card) var(--radius-card);
     }
     .nav-header.mega-open .nav-mega { display: block; }
     .nav-mega-inner {
@@ -406,7 +408,7 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
         align-items: center;
         min-height: 2.5rem;
         padding: 0 0.5rem;
-        border-radius: var(--radius-sm);
+        border-radius: var(--radius-md);
         color: var(--text-muted);
         font-size: var(--fs-sm);
         word-break: keep-all;
@@ -496,8 +498,7 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
 /* ── Hero ────────────────────────────────────────────────── */
 .hero {
     padding-top: var(--nav-h);
-    background: var(--cream);
-    border-bottom: 1px solid var(--border);
+    background: var(--white);
     text-align: center;
 }
 .hero-content {
@@ -607,8 +608,8 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: var(--md-fill);
-    color: var(--md-on-fill);
+    background: var(--md-cta);
+    color: var(--md-on-cta);
     padding: 0 1.75rem;
     font-size: var(--fs-sm);
     font-weight: 600;
@@ -641,14 +642,15 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
 }
 .iona-link-card__icon { font-size: 1.3rem; line-height: 1; flex-shrink: 0; }
 /* 글줄 속 작은 아이콘은 글자보다 한 단계 가볍게 — 글자가 주인공 (대비는 3:1 이상 유지) */
-.btn-next .ico, .resource-desc .ico, .emmaus-contact-link .ico,
+.resource-desc .ico, .emmaus-contact-link .ico,
 .season-pop-period .ico, .clergy-card p > .ico, .lit-cal-hd-season .ico, .liturgy-season-badge .ico {
     opacity: 0.8;
 }
 .season-ribbon-mark { color: #fff; }
 .bishop-portrait-fallback { color: #fff; }
 .emmaus-contact-link .ico { margin-right: 0.3rem; }
-.btn-next .ico { width: 1.2em; height: 1.2em; }
+/* 버튼 속 아이콘은 글자와 같은 진하기로 20px 안팎. 흐리게 깔면 가는 선이 묻힌다(2026-12-24) */
+.btn-next .ico { width: 1.4em; height: 1.4em; }
 
 /* ── Page Hero (sub-pages) ───────────────────────────────── */
 main:has(.page-hero) {
@@ -658,8 +660,7 @@ main:has(.page-hero) {
 .page-hero {
     padding: calc(var(--nav-h) + clamp(1.5rem, 4vw, 3rem)) 1rem clamp(1.5rem, 4vw, 3rem);
     text-align: center;
-    background: var(--cream);
-    border-bottom: 1px solid var(--border);
+    background: var(--white);
 }
 .page-hero h1 {
     font-size: clamp(2rem, 4.5vw, 3.25rem);
@@ -737,6 +738,8 @@ main:has(.page-hero) {
 /* ── Sections ────────────────────────────────────────────── */
 .section { padding: var(--section-pad) 0; }
 .section.gc-section-alt { background: var(--white); }
+.section.gc-section-alt, .section--white, .sermon-reading { --card: var(--cream); }
+html[data-theme="dark"] :is(.section.gc-section-alt, .section--white, .sermon-reading) { --card: var(--green-light); }
 
 .section-eyebrow {
     font-size: var(--fs-label);
@@ -801,9 +804,8 @@ main:has(.page-hero) {
 /* ── Cards ───────────────────────────────────────────────── */
 .card {
     padding: 2.5rem 2.25rem;
-    background: var(--white);
+    background: var(--card);
     border-radius: var(--radius-xl);
-    border: 1px solid var(--border);
     transition: border-color var(--dur-slow) ease, box-shadow var(--dur-slow) ease, transform var(--dur-slow) var(--ease-out), opacity 0.6s ease;
     will-change: transform, opacity;
 }
@@ -839,9 +841,8 @@ em:lang(en), .reference-list em, .logo-ref-text em { font-style: italic; font-we
 
 /* Info Card */
 .info-card {
-    background: var(--white);
+    background: var(--card);
     border-radius: var(--radius-card);
-    border: 1px solid var(--border);
     padding: 2.5rem 2.25rem;
     transition: border-color var(--dur-slow) ease, box-shadow var(--dur-slow) ease, transform var(--dur-slow) var(--ease-out), opacity 0.6s ease;
 }
@@ -850,7 +851,6 @@ em:lang(en), .reference-list em, .logo-ref-text em { font-style: italic; font-we
     font-weight: 700;
     color: var(--heading);
     margin-bottom: var(--space-5);
-    padding-bottom: var(--space-3);
     letter-spacing: -0.01em;
 }
 .info-row {
@@ -873,10 +873,8 @@ em:lang(en), .reference-list em, .logo-ref-text em { font-style: italic; font-we
 
 /* Guide Banner */
 .guide-banner {
-    background: var(--md-secondary-container);
     border-left: var(--accent-line) solid var(--gold);
-    border-radius: 0 var(--radius-md) var(--radius-md) 0;
-    padding: 1.6rem 2rem;
+    padding: 0.25rem 0 0.25rem 1.1rem;
     margin-top: 2.5rem;
 }
 .guide-banner p {
@@ -1214,10 +1212,8 @@ html[data-theme="dark"] .lit-current-tag {
 
 /* Quote Block */
 .quote-block {
-    background: var(--md-secondary-container);
     border-left: var(--accent-line) solid var(--gold);
-    border-radius: 0 var(--radius-md) var(--radius-md) 0;
-    padding: 1.4rem 1.75rem;
+    padding: 0.25rem 0 0.25rem 1.1rem;
     margin: 1.5rem 0;
 }
 .quote-block p {
@@ -1229,7 +1225,7 @@ html[data-theme="dark"] .lit-current-tag {
 }
 
 .church-mottoes { display: grid; gap: 0.75rem; max-width: 860px; margin: 0 auto 2.5rem; text-align: center; }
-.church-mottoes > div { padding: 1.25rem 1rem; background: var(--md-secondary-container); border-radius: var(--radius-card); }
+.church-mottoes > div { padding: 1.25rem 1rem; background: var(--card); border-radius: var(--radius-card); }
 .church-mottoes dt { margin-bottom: 0.4rem; color: var(--md-primary); font-size: var(--fs-label); font-weight: 700; letter-spacing: 0.04em; }
 .church-mottoes dd { margin: 0; color: var(--heading); font-size: clamp(1.05rem, 2.2vw, 1.25rem); font-weight: 650; line-height: 1.6; word-break: keep-all; text-wrap: balance; }
 .church-mottoes > div { display: flex; flex-direction: column; justify-content: center; }
@@ -1258,7 +1254,7 @@ html[data-theme="dark"] .lit-current-tag {
 .philosophy-closing {
     margin-top: 2.5rem;
     padding: 1.5rem 2rem;
-    background: var(--md-secondary-container);
+    background: var(--card);
     border-radius: var(--radius-card);
     text-align: left;
 }
@@ -1295,8 +1291,7 @@ html[data-theme="dark"] .lit-current-tag {
 
 /* 평신도 임원진 명단 — 성직자 카드보다 가벼운 직분·이름 표시 */
 .officer-card {
-    background: var(--white);
-    border: 1px solid var(--border);
+    background: var(--card);
     border-radius: var(--radius-card);
     padding: 1.5rem 1.9rem;
 }
@@ -1306,10 +1301,9 @@ html[data-theme="dark"] .lit-current-tag {
     gap: 1.5rem;
     align-items: baseline;
     padding: 0.85rem 0;
-    border-bottom: 1px solid var(--border);
 }
 .officer-row:first-child { padding-top: 0; }
-.officer-row:last-child { padding-bottom: 0; border-bottom: none; }
+.officer-row:last-child { padding-bottom: 0; }
 .officer-role {
     flex-shrink: 0;
     width: 96px;
@@ -1336,9 +1330,8 @@ html[data-theme="dark"] .lit-current-tag {
 
 /* Clergy Card */
 .clergy-card {
-    background: var(--white);
+    background: var(--card);
     border-radius: var(--radius-card);
-    border: 1px solid var(--border);
     padding: 2.5rem 2rem;
     display: grid;
     grid-template-columns: auto 1fr;
@@ -1379,7 +1372,7 @@ html[data-theme="dark"] .lit-current-tag {
 .clergy-link { display: inline-block; padding-block: 0.2rem; margin-block: -0.2rem; }   /* 아래 링크와의 간격(0.4rem)을 넘지 않게 */
 
 /* ── Clergy Bio Section ──────────────────────────────────── */
-.bio-section { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--border); text-align: left; }
+.bio-section { margin-top: 1.75rem; text-align: left; }
 .bio-label {
     font-size: var(--fs-label);
     font-weight: 700;
@@ -1453,19 +1446,16 @@ html[data-theme="dark"] .lit-current-tag {
     font-size: var(--fs-label);
     color: var(--theme);
     background: var(--green-light);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-pill);
+    padding: 0.25rem 0.7rem;
     white-space: nowrap;
 }
 .bio-ministry-note {
     display: flex;
     gap: 0.9rem;
     align-items: flex-start;
-    background: var(--cream);
     border-left: var(--accent-line) solid var(--gold);
-    border-radius: 0 var(--radius-md) var(--radius-md) 0;
-    padding: 1rem 1.1rem;
+    padding: 0.25rem 0 0.25rem 1.1rem;
     margin-top: 1.25rem;
 }
 .bio-ministry-icon { font-size: var(--fs-lead); flex-shrink: 0; margin-top: 0.1rem; }
@@ -1474,8 +1464,6 @@ html[data-theme="dark"] .lit-current-tag {
     font-size: var(--fs-md);
     color: var(--text-muted);
     margin-top: 1.25rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border);
     line-height: 1.6;
 }
 
@@ -1496,9 +1484,8 @@ html[data-theme="dark"] .lit-current-tag {
 .about-brief-facts {
     list-style: none;
     padding: 1.5rem 1.75rem;
-    background: var(--white);
+    background: var(--card);
     border-radius: var(--radius-md);
-    border: 1px solid var(--border);
     margin: 0 0 2rem;
     text-align: left;
     display: grid;
@@ -1558,16 +1545,36 @@ html[data-theme="dark"] .lit-current-tag {
 
 #main-nav {
     background: var(--white);
-    border-color: var(--border);
+    border: 0;   /* 투명한 테두리를 남기면 유리판이 그 1px을 덮지 못해 뒤가 선처럼 비친다 */
 }
-#main-nav.scrolled {
-    background: var(--white);   /* 반투명이면 뒤 글줄이 로고와 겹쳐 보인다 */
-    box-shadow: none;
+#main-nav.scrolled { box-shadow: none; }
+/* 반투명 상단바(2026-12-24 사용자 지시 「토스처럼 반투명」). 흐림이 되는 브라우저에서만 켠다. 흐림 없이 비치면 뒤 글줄이 로고와 겹쳐 보인다.
+   흐림은 가상 요소에 둔다. #main-nav에 직접 걸면 그 안의 fixed 메뉴가 머리글 높이에 갇힌다. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    #main-nav:not(.mega-open) { background: transparent; }
+    #main-nav:not(.mega-open)::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: var(--bar-glass);
+        -webkit-backdrop-filter: saturate(180%) blur(18px);
+        backdrop-filter: saturate(180%) blur(18px);
+    }
+    .gc-page-nav {
+        background: var(--bar-glass);
+        -webkit-backdrop-filter: saturate(180%) blur(18px);
+        backdrop-filter: saturate(180%) blur(18px);
+    }
 }
 #main-nav :is(.nav-link, .nav-menu-trigger, .nav-toggle) { color: var(--text); }
 #main-nav .nav-toggle span { background: currentColor; }
 #main-nav :is(.nav-link:hover, .nav-item:hover > .nav-link, .nav-link.active) {
     color: var(--md-primary);
+}
+/* PC 머리글의 지금 쪽: 밑줄 대신 옅은 알약 */
+@media (min-width: 769px) {
+    #main-nav .nav-link.active { height: 2.5rem; border-radius: var(--radius-pill); background: var(--cream); }
 }
 #main-nav .nav-menu-trigger:is(:hover, :focus-visible) {
     color: var(--heading);
@@ -1595,8 +1602,7 @@ html[data-theme="dark"] .lit-current-tag {
 
 /* 첫 화면은 종이 공예 십자가와 풀잎 그림이다(2026-12-12 사용자 확정). */
 .home .hero {
-    background: var(--cream);
-    border-bottom: 1px solid var(--border);
+    background: var(--white);
     text-align: left;
 }
 /* 첫 화면 다듬기(2026-12-12 사용자 확정): 제목 강약, 예배 시각·두 버튼, 넉넉한 여백, 그림 카드의 옅은 그림자 */
@@ -1685,7 +1691,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     .home .hero h1 { margin-inline: 0; }
     .home .home-hero-when { justify-content: flex-start; }
     .home .home-hero-visit .home-actions, .home-hero-notice { margin-inline: 0; }
-    .home-hero-image { align-self: center; justify-self: end; max-width: 27rem; }
+    .home-hero-image { align-self: center; justify-self: end; max-width: 33rem; }   /* 오른쪽 칸을 채운다. 작게 그리면 1배 PC 화면에서 창살과 벽돌이 뭉개진다(2026-12-24 사용자 지적) */
     .home .hero h1 { font-size: clamp(3rem, 4.5vw, 3.6rem); }
 }
 /* 휴대폰 홈은 제목·소개·그림을 하위 쪽 첫 화면과 같은 높이에 둔다. 스와이프로 넘겨도 그림이 오르내리지 않는다.
@@ -1718,8 +1724,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 .home main > .section > .container {
     max-width: 52rem;
     padding: clamp(1.35rem, 4vw, 2rem) clamp(1.15rem, 4.5vw, 2.25rem);
-    background: var(--white);
-    border: 1px solid var(--border);
+    background: var(--white);   /* 홈은 구역마다 흰 카드 하나. 흰 구역 규칙(--card)을 따르지 않는다 */
     border-radius: 28px;
 }
 /* PC에서는 「예배 안내」와 「광명교회」 카드를 나란히 둔다. 두 카드의 바깥 끝은 아래 카드와 맞춘다(2026-11-29) */
@@ -1786,11 +1791,6 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     border-color: color-mix(in srgb, var(--md-primary) 26%, var(--white));
     color: var(--md-primary);
     white-space: nowrap;
-}
-/* 어린이 예배 쪽 「양육자모임 안내 보기」는 보조 버튼이다. 바로 아래 「다음 걸음」의 녹색 주 버튼과 겹쳐 진하게 두 개가 보이지 않게 한다(2026-12-09) */
-.children-parents .btn-next {
-    background: var(--white);
-    border-color: color-mix(in srgb, var(--md-primary) 26%, var(--white));
 }
 /* 소개 문장과 버튼이 붙어 보이지 않게 띄운다(2026-11-29) */
 .home-about-more { margin-top: 1.5rem; text-align: center; }
@@ -1859,8 +1859,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     max-width: 34rem;
     margin-inline: auto;
     margin-top: 0;   /* 마지막 줄 아래도 다른 줄과 같은 간격(항목 안쪽 여백 0.9rem만) */
-    padding-top: 1.1rem;
-    border-top: 1px solid color-mix(in srgb, var(--md-primary) 14%, var(--white));
+    padding-top: 0.6rem;
 }
 /* 섹션 카드 안에 다시 상자를 두지 않고 항목 사이 줄로만 나눈다 */
 .home-worship-list {
@@ -1872,7 +1871,6 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     border: 0;
 }
 .home-sermon-list li + li { display: none; }   /* 좁은 화면은 가장 최근 한 편만(넓은 화면은 위 960px 블록) */
-.home-worship-list li + li { border-top: 1px solid color-mix(in srgb, var(--md-primary) 14%, var(--white)); }
 .home-worship-list a {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -1929,7 +1927,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 /* 예배와 기도: 주일 예배 카드 바로 아래에 특별한 날의 예배를 둔다. 없으면 자리를 차지하지 않는다 */
 .worship-notices { margin-top: 1rem; }
 .worship-notices:empty { display: none; }
-.worship-notices .home-worship-notices { max-width: none; margin: 0; padding-inline: 1.25rem; }
+.worship-notices .home-worship-notices { max-width: none; margin: 0; padding-inline: 1.25rem; border-radius: var(--radius-card); }
 .home-worship-row {
     display: flex;
     flex-wrap: wrap;
@@ -2148,8 +2146,6 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 }
 .logo-refs {
     margin-top: 2.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--border);
     list-style: none;
     max-width: 900px;
     margin-left: auto;
@@ -2248,8 +2244,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     margin-bottom: 1.25rem;
 }
 .anglican-pillar {
-    background: var(--white);
-    border: 1px solid var(--border);
+    background: var(--card);
     border-radius: var(--radius-card);
     padding: 1.5rem 1.25rem;
     transition: border-color var(--dur-slow) ease, box-shadow var(--dur-slow) ease, transform var(--dur-slow) var(--ease-out), opacity 0.6s ease;
@@ -2269,9 +2264,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     font-size: var(--fs-desc);
     color: var(--text-muted);
     line-height: 1.7;
-    padding: 1rem 1.25rem;
-    background: var(--md-secondary-container);
-    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    padding: 0.25rem 0 0.25rem 1.1rem;
     border-left: var(--accent-line) solid var(--gold);
 }
 
@@ -2283,9 +2276,9 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     align-items: start;
 }
 .founded-badge {
-    background: var(--green-deep);
-    color: #fff;
-    border-radius: var(--radius-md);
+    background: var(--card);
+    color: var(--heading);
+    border-radius: var(--radius-card);
     padding: 1.5rem 2rem;
     text-align: center;
     margin-bottom: 1.5rem;
@@ -2314,9 +2307,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     font-size: var(--fs-sm);
     line-height: 1.6;
     color: var(--text);
-    border-bottom: 1px solid var(--border);
 }
-.korea-highlight-item:last-child { border-bottom: none; }
 .korea-hl-icon { flex-shrink: 0; font-size: var(--fs-body); margin-top: 0.05rem; }
 
 /* Iona pilgrim trail link card */
@@ -2326,9 +2317,8 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     gap: 0.75rem;
     margin-top: 1.5rem;
     padding: 1rem 1.25rem;
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
+    background: var(--card);
+    border-radius: var(--radius-card);
     color: var(--theme);
     text-decoration: none;
     transition: background var(--dur-slow) var(--ease-out), color var(--dur-slow);
@@ -2348,8 +2338,8 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     align-items: flex-start;
     gap: 1rem;
     padding: 1rem 1.25rem;
-    background: var(--md-secondary-container);
-    border-radius: var(--radius-md);
+    background: var(--card);
+    border-radius: var(--radius-card);
     transition: box-shadow var(--dur-slow) ease, transform var(--dur-slow) var(--ease-out), opacity 0.6s ease;
 }
 .mission-mark__num { flex-shrink: 0; width: 1.75rem; height: 1.75rem; background: var(--white); color: var(--heading); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: var(--fs-label); font-weight: 700; }
@@ -2402,16 +2392,13 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 @media (max-width: 380px) { .bus-trips { column-gap: 0.5rem; } }
 
 /* ── Press List ─────────────────────────────────────────── */
-/* 연도 흐름 + 기사별 분류. 상자 없이 가는 줄로 나눈다 */
+/* 연도 흐름 + 기사별 분류. 상자도 줄도 없이 여백으로 나눈다 */
 .press-group {
     display: grid;
     grid-template-columns: 7rem minmax(0, 1fr);
     column-gap: var(--space-5);
-    border-top: 1px solid var(--border);
     padding-block: var(--space-4);
 }
-.press-group:first-child { border-top: 2px solid var(--heading); }
-.press-group:last-child { border-bottom: 1px solid var(--border); }
 .press-year {
     padding-top: var(--space-3);
     font-size: var(--fs-sub);
@@ -2431,12 +2418,6 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     border-radius: var(--radius-sm);
     transition: background var(--dur);
 }
-.press-item + .press-item::before {
-    content: '';
-    position: absolute;
-    inset: 0 var(--space-3) auto;
-    border-top: 1px solid var(--border);
-}
 .press-item:hover { background: var(--green-light); }
 .press-meta {
     grid-column: 1;
@@ -2450,7 +2431,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 }
 .press-category {
     padding: 0.1rem 0.6rem;
-    border: 1px solid var(--border);
+    background: var(--green-light);
     border-radius: var(--radius-pill);
     font-weight: 700;
     color: var(--md-primary);
@@ -2486,13 +2467,11 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 #press-table .press-list { display: grid; gap: var(--space-3); }
 #press-table .press-item {
     padding: var(--space-5);
-    background: var(--white);
-    border: 1px solid var(--border);
+    background: var(--card);
     border-radius: var(--radius-card);
     transition: background var(--dur), border-color var(--dur), box-shadow var(--dur);
 }
-#press-table .press-item::before { content: none; }
-#press-table .press-item:hover { background: var(--white); border-color: var(--md-primary); box-shadow: var(--shadow-md); }
+#press-table .press-item:hover { background: var(--white); box-shadow: var(--shadow-md); }
 #press-table .press-link::after { border-radius: var(--radius-md); }
 #press-table .press-mark { grid-row: 1; }
 /* 매체와 달은 한 덩어리로 줄을 바꾼다(320px에서 「12월」만 다음 줄로 떨어지던 것) */
@@ -2514,7 +2493,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 
 /* 기사 공유 버튼: 카드 전체를 덮는 링크(::after) 위에 올라와야 눌린다 */
 #press-table .press-item { scroll-margin-top: calc(var(--nav-h) + 4.5rem); }
-#press-table .press-item:target { border-color: var(--md-primary); box-shadow: var(--shadow-md); }
+#press-table .press-item:target { box-shadow: 0 0 0 1px var(--md-primary), var(--shadow-md); }
 /* 공유는 오른쪽 위 둥근 단추 하나다. 위아래 음수 여백으로 카드 높이를 늘리지 않는다(2026-12-12) */
 #press-table .press-link { grid-column: 1 / -1; }
 .press-share { position: relative; grid-column: 2; grid-row: 1; align-self: start; margin: -10px -10px -10px 0; }
@@ -2536,26 +2515,21 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     font-size: var(--fs-sub);
     font-weight: 700;
     color: var(--heading);
-    padding-bottom: 0.75rem;
     margin-bottom: 1rem;
-    border-bottom: 2px solid var(--green-soft);
 }
 .faq-cat-icon { font-size: 1.2rem; line-height: 1; }
 
 .faq-list { display: flex; flex-direction: column; gap: 0.75rem; }
 
 .faq-item {
-    background: var(--white);
-    border: 1px solid var(--border);
+    background: var(--card);
     border-radius: var(--radius-card);
     overflow: hidden;
     transition: border-color var(--dur), box-shadow var(--dur);
 }
 .faq-item[open] {
-    border-color: var(--theme);
     box-shadow: var(--shadow-md);
 }
-.faq-item:hover { border-color: var(--green-soft); }
 
 .faq-q {
     display: flex;
@@ -2606,7 +2580,6 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 
 .faq-a {
     padding: 0 1.4rem 1.3rem;
-    border-top: 1px solid var(--border);
 }
 /* 답변은 보통 굵기로 읽히고, 강조는 답변마다 핵심 한 곳만 둔다(2026-12-24, tests/faqEmphasis.test.js) */
 .faq-a-lead,
@@ -2632,8 +2605,6 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     align-items: center;
     gap: 0.4rem;
     margin: 1rem 0 0;
-    padding-top: 0.9rem;
-    border-top: 1px dashed var(--border);
 }
 .faq-refs-label {
     font-size: var(--fs-label);
@@ -2650,7 +2621,6 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     font-size: var(--fs-sm);
     color: var(--theme);
     background: var(--green-light);
-    border: 1px solid var(--green-soft);
     border-radius: var(--radius-pill);
     padding: 0.25rem 0.7rem;
     min-height: 36px;
@@ -2778,8 +2748,12 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 .next-step-cta {
     padding: calc(var(--section-pad) * 0.75) 0;
     background: var(--white);
-    border-top: 1px solid var(--border);
 }
+/* 선 대신 면으로 나눈다. 바로 위가 흰 구역이면 「다음 걸음」을 회백 면으로 뒤집는다(2026-12-24) */
+:is(.gc-section-alt, .section--white) + .next-step-cta,
+:has(> .gc-section-alt:last-child) + .next-step-cta { background: var(--cream); }
+:is(.gc-section-alt, .section--white) + .next-step-cta .btn-next:not(.btn-next--primary),
+:has(> .gc-section-alt:last-child) + .next-step-cta .btn-next:not(.btn-next--primary) { background: var(--white); }
 /* 빈 채로 보이면 본문보다 먼저 맨 위에 떴다가 밀려난다(휴대폰 흔들림 0.1, 2026-12-09). 채워진 뒤에만 보인다 */
 .next-step-cta:empty { display: none; }
 .next-step-cta .container {
@@ -2804,7 +2778,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     justify-content: center;
     gap: 0.8rem;
 }
-/* M3 outlined 버튼 — 투명 면 + outline 테두리 + primary 글자.
+/* 보조 버튼 — 선 없는 회백 알약(2026-12-24).
    상태 레이어는 위 "M3 공통 버튼 문법"에서 함께 정의한다. */
 .btn-next {
     display: inline-flex;
@@ -2814,16 +2788,16 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     padding: 0.6rem 1.5rem;
     font-size: var(--md-label-l);
     font-weight: 600;
-    background: var(--cream);
-    border: 1px solid var(--border);
+    background: var(--green-light);
+    border: 1px solid transparent;
     color: var(--heading);
     transition: box-shadow var(--dur) var(--md-ease-standard);
 }
 /* M3 filled 버튼 — primary 면. hover 때 높이 1단계 */
 .btn-next--primary {
-    background: var(--md-fill);
+    background: var(--md-cta);
     border-color: transparent;
-    color: var(--md-on-fill);
+    color: var(--md-on-cta);
 }
 .btn-next--primary:hover { box-shadow: var(--md-elevation-1); }
 .next-step-cta a:focus-visible { outline-color: var(--md-primary); }
@@ -2884,10 +2858,8 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     line-height: 1.6;
 }
 .liturgy-inner-quote {
-    background: var(--white);
     border-left: var(--accent-line) solid;
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-    padding: 1.2rem 1.5rem;
+    padding: 0.25rem 0 0.25rem 1.1rem;
     margin: 1.25rem 0;
     font-size: var(--fs-body);
     color: var(--text);
@@ -2900,10 +2872,9 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     display: flex;
     gap: 1.25rem;
     align-items: flex-start;
-    background: var(--white);
+    background: var(--card);
     border-radius: var(--radius-card);
     padding: 1.5rem 1.75rem;
-    border: 1px solid var(--border);
     transition: border-color var(--dur-slow) ease, box-shadow var(--dur-slow) ease, transform var(--dur-slow) var(--ease-out), opacity 0.6s ease;
 }
 .step-num {
@@ -2971,8 +2942,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     position: relative;
     display: flex;
     flex-direction: column;
-    background: var(--white);
-    border: 1px solid var(--border);
+    background: var(--card);
     border-radius: var(--radius-card);
     padding: 1.6rem 1.6rem 1.4rem;
     text-decoration: none;
@@ -3106,17 +3076,13 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 
 /* 전례독서 카드 */
 .lectionary-card {
-    background: var(--white);
-    border: 1px solid var(--border);
+    background: var(--card);
     border-radius: var(--radius-card);
     overflow: hidden;
     max-width: 560px;
 }
 .lectionary-card + .lectionary-card { margin-top: 1rem; }
-.lectionary-card--current {
-    border: 2px solid var(--green-mid);
-    box-shadow: 0 4px 16px color-mix(in srgb, var(--green-mid) 25%, transparent);
-}
+
 .lectionary-card-label {
     font-size: var(--fs-label);
     font-weight: 700;
@@ -3128,7 +3094,6 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 .lectionary-card-head {
     background: color-mix(in srgb, var(--season, var(--theme)) 12%, var(--white));
     padding: 1rem 1.25rem 0.85rem;
-    border-bottom: 1px solid var(--border);
 }
 .lectionary-card-week {
     font-size: var(--fs-lead);
@@ -3149,9 +3114,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     align-items: baseline;
     gap: 0.75rem;
     padding: 0.6rem 1.25rem;
-    border-bottom: 1px solid var(--border);
 }
-.lectionary-row:last-child { border-bottom: none; }
 .lectionary-role {
     flex: 0 0 4rem;
     font-size: var(--fs-label);
@@ -3246,20 +3209,19 @@ html:not([data-theme="dark"]) .lect-track-btn.is-active .lect-track-tag { backgr
 .lect-nav-btn {
     padding: 0.38rem 0.9rem;
     border-radius: var(--radius-pill);
-    border: 1px solid var(--border);
-    background: var(--white);
+    border: 0;
+    background: var(--md-secondary-container);
     color: var(--text);
     font-size: var(--fs-md);
     font-weight: 600;
     font-family: inherit;
     cursor: pointer;
-    transition: border-color var(--dur) ease, color var(--dur) ease, box-shadow var(--dur) ease;
+    transition: background var(--dur) ease;
     flex-shrink: 0;
 }
 .lect-nav-btn:hover:not(:disabled) {
-    border-color: var(--theme);
+    background: var(--md-fill);
     color: var(--heading);
-    box-shadow: var(--hover-shadow-sm);
 }
 .lect-nav-btn:disabled {
     opacity: 0.32;
@@ -3276,7 +3238,6 @@ html:not([data-theme="dark"]) .lect-track-btn.is-active .lect-track-tag { backgr
     color: var(--text-muted);
     padding: 0.6rem 1.25rem 0.85rem;
     margin: 0;
-    border-top: 1px solid var(--border);
 }
 html[data-theme="dark"] .lectionary-card-head {
     background: color-mix(in srgb, var(--season, var(--theme)) 18%, var(--white));
@@ -3297,8 +3258,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     display: flex;
     gap: 1.1rem;
     align-items: flex-start;
-    background: var(--white);
-    border: 1px solid var(--border);
+    background: var(--card);
     border-radius: var(--radius-card);
     padding: 1.5rem 1.6rem;
 }
@@ -3327,7 +3287,6 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 #main-footer {
     background: var(--green-light);
     color: var(--text-muted);
-    border-top: 1px solid var(--border);
     padding: clamp(1.5rem, 4vw, 3rem) 0 clamp(1.25rem, 2.5vw, 2rem);
     text-align: start;
 }
@@ -3374,8 +3333,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 
 /* Bottom bar */
 #main-footer .footer-bottom {
-    border-top: 1px solid var(--border);
-    padding-top: 0.75rem;
+    padding-top: 1.25rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -3609,9 +3567,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 .emmaus-lead:last-child { margin-bottom: 0; }
 
 .emmaus-scripture-block {
-    background: var(--md-secondary-container);
-    border-radius: 0 var(--radius-md) var(--radius-md) 0;
-    padding: 2rem;
+    padding: 0.25rem 0 0.25rem 1.1rem;
     border-left: var(--accent-line) solid var(--gold);
 }
 .emmaus-scripture-ref {
@@ -3646,14 +3602,11 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 @media (max-width: 768px) { .emmaus-stages { grid-template-columns: 1fr; } }
 
 .emmaus-stage {
-    background: var(--white);
+    background: var(--card);
     border-radius: var(--radius-card);
     padding: 2rem 1.75rem;
-    border: 1px solid var(--border);
 }
-.emmaus-stage--featured {
-    border-color: var(--theme);
-}
+
 .emmaus-stage-num {
     font-size: 2.8rem;
     font-weight: 800;
@@ -3697,8 +3650,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     font-size: var(--fs-label);
     font-weight: 600;
     color: var(--theme);
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--border);
+    padding-top: 0;
 }
 
 /* 양육 과정 6회 */
@@ -3713,9 +3665,8 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 @media (max-width: 768px) { .nurture-grid { grid-template-columns: 1fr; } }
 
 .nurture-part {
-    background: var(--white);
+    background: var(--card);
     border-radius: var(--radius-card);
-    border: 1px solid var(--border);
     padding: 1.5rem;
 }
 .nurture-part-label {
@@ -3767,11 +3718,9 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 .reference-list li {
     font-size: var(--fs-md);
     color: var(--text-muted);
-    padding: 0.75rem 0;
-    border-bottom: 1px solid var(--border);
+    padding: 0.5rem 0;
     line-height: 1.7;
 }
-.reference-list li:last-child { border-bottom: none; }
 
 /* ── Placeholder (준비중) ────────────────────────────────── */
 .placeholder-wrap {
@@ -3831,8 +3780,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     display: flex;
     gap: 1.3rem;
     align-items: flex-start;
-    background: var(--white);
-    border: 1px solid var(--border);
+    background: var(--card);
     border-radius: var(--radius-card);
     padding: 1.6rem 1.8rem;
     will-change: transform, opacity;
@@ -3875,17 +3823,11 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 }
 
 /* ── Map card (iframe-free 위치 카드) ────────────────────── */
-.map-card {
-    background: var(--white);
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border);
-    overflow: hidden;
-    margin-bottom: 1rem;
-}
+.map-card { margin-bottom: 1rem; }
 
 .map-preview {
     width: 100%;
-    border-top: 1px solid var(--border);
+    border-radius: var(--radius-md);
     aspect-ratio: 400 / 220;
     background: var(--cream);
     overflow: hidden;
@@ -3904,8 +3846,6 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 .map-embed:focus-visible { outline: 2px solid var(--theme); outline-offset: -2px; }
 
 .map-card-addr {
-    padding: 1.1rem 1.25rem;
-    border-bottom: 1px solid var(--border);
     display: flex;
     flex-direction: column;
     gap: 0.4rem;
@@ -3936,7 +3876,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 }
 
 .map-actions {
-    padding: 0.85rem;
+    padding: 1.1rem 0;
     display: flex;
     flex-direction: column;
     gap: 0.55rem;
@@ -3952,16 +3892,15 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     justify-content: center;
     gap: 0.55rem;
     padding: 0.95rem 1.1rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-    background: var(--white);
+    border-radius: var(--radius-pill);
+    background: var(--md-secondary-container);
     color: var(--heading);
     font-size: var(--fs-sm);
     font-weight: 700;
     transition: transform var(--dur-fast), box-shadow var(--dur-fast), border-color var(--dur-fast), background var(--dur-fast);
     text-decoration: none;
 }
-.map-btn:hover { border-color: var(--md-primary); }
+.map-btn:hover { background: var(--md-fill); }
 .map-btn-mark {
     display: inline-flex;
     align-items: center;
@@ -3983,13 +3922,13 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 .map-copy-btn {
     margin-left: auto;
     flex-shrink: 0;
-    padding: 0.35rem 0.7rem;
+    padding: 0.35rem 0.85rem;
     font-size: var(--fs-label);
     font-weight: 600;
     color: var(--md-primary);
-    background: none;
-    border: 1px solid var(--md-primary);
-    border-radius: 4px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
     cursor: pointer;
     transition: background var(--dur-fast), color var(--dur-fast);
     letter-spacing: 0.02em;
@@ -4019,8 +3958,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     #visit-full:has(> .visit-dedication) { grid-template-rows: auto 1fr; }
     #visit-full:has(> .visit-dedication) > #location { grid-row: 1 / span 2; }
     #visit-full > #new-church.visit-dedication { grid-column: 2; }
-    #visit-full > #parking:has(> .visit-note) { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }
-    #parking > .visit-note { margin-top: 0; }
+    #visit-full > #parking:has(> .visit-note) { align-self: stretch; display: flex; flex-direction: column; }
     #location .visit-contact { display: grid; grid-template-columns: 1fr 1.35fr 1.35fr; column-gap: 1rem; }
     #location .visit-contact .info-row,
     #location .visit-floors { flex-direction: column; gap: var(--space-1); margin: 0; }
@@ -4039,8 +3977,6 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 @media (min-width: 900px) { #new-church .newcomer-actions { justify-content: flex-start; } }
 .visit-note {
     margin-top: 1.5rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--border);
     font-size: var(--fs-md);
     color: var(--text-muted);
     line-height: 1.7;
@@ -4089,8 +4025,6 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     text-transform: none;
     color: var(--theme);
     margin-bottom: 1rem;
-    padding-bottom: 0.6rem;
-    border-bottom: 1px solid var(--border);
 }
 .links-grid {
     display: grid;
@@ -4101,8 +4035,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     display: flex;
     flex-direction: column;
     gap: 0.3rem;
-    background: var(--white);
-    border: 1px solid var(--border);
+    background: var(--card);
     border-radius: var(--radius-card);
     padding: 1.2rem 2.9rem 1.2rem 1.4rem;   /* 오른쪽은 ↗ 자리 */
     text-decoration: none;
@@ -4152,9 +4085,8 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 .video-card {
     display: flex;
     flex-direction: column;
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    background: var(--card);
+    border-radius: var(--radius-card);
     overflow: hidden;
     text-decoration: none;
     color: var(--text);
@@ -4277,7 +4209,6 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     display: flex;
     gap: clamp(0.25rem, 1vw, 0.75rem);
     margin-bottom: 1.25rem;
-    border-bottom: 1px solid var(--border);
     overflow-x: auto;
 }
 .photo-filter-btn {
@@ -4296,6 +4227,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 }
 .photo-filter-btn span {
     position: relative;
+    isolation: isolate;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -4306,8 +4238,10 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 .photo-filter-btn[aria-pressed="true"] span::after {
     content: "";
     position: absolute;
-    inset: auto 0 0;
-    border-bottom: 2px solid var(--md-primary);
+    inset: 0.3rem -0.8rem;
+    z-index: -1;
+    border-radius: var(--radius-pill);
+    background: var(--green-light);
 }
 @media (hover: hover) {
     .photo-filter-btn:hover { color: var(--heading); }
@@ -4506,7 +4440,7 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
 
 /* ── Dark Mode ────────────────────────────────────────── */
 /* 기본은 늘 밝은 화면이다. 휴대폰이 다크 모드여도 따라가지 않고,
-   머리글의 화면 모드 단추로 켰을 때만 html[data-theme="dark"]가 붙는다(2026-12-07 사용자 지시 「네이버 앱처럼」). */
+   전체 메뉴의 화면 모드 단추로 켰을 때만 html[data-theme="dark"]가 붙는다(2026-12-07 사용자 지시 「네이버 앱처럼」). */
 html[data-theme="dark"] {
     color-scheme: dark;
     --cream:        #141414;
@@ -4542,6 +4476,8 @@ html[data-theme="dark"] {
     --md-primary:                #dbdad9;  /* 밝은 회색 */
     --md-fill:                   #4b4b4a;
     --md-on-fill:                #f4f4f3;
+    --md-cta:                    #eceaea;
+    --md-on-cta:                 #1b1b1a;
     --md-outline:                #8e8d8c;  /* 카드 면 5.1:1 */
 }
 /* 절기색을 텍스트로 쓰는 요소 — 어두운 배경에서 가독성 확보 위해 밝게 보정 */
@@ -4672,7 +4608,6 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
     min-height: 44px;
     padding: 0.65rem 0.4rem;
     border: 0;
-    border-bottom: 1px solid var(--border);
     background: transparent;
     color: var(--text);
     font-size: var(--fs-sm);
@@ -4681,7 +4616,6 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
     line-height: 1.5;
     cursor: pointer;
 }
-.reading-contents-list button:last-child { border-bottom: 0; }
 .reading-contents-list .reading-contents-sub { padding-inline-start: 1.2rem; color: var(--text-muted); font-weight: 400; }
 .reading-contents-list button:is(:hover, :focus-visible) { color: var(--md-primary); }
 .reading-tools-active main :is(h2, h3) { scroll-margin-top: calc(var(--nav-h) + 1rem); }
@@ -4710,9 +4644,8 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
 .bishop-card {
     margin-bottom: 2.5rem;
     padding: 2.5rem 2rem;
-    background: var(--white);
+    background: var(--card);
     border-radius: var(--radius-card);
-    border: 1px solid var(--border);
 }
 .bishop-eyebrow {
     font-size: var(--fs-label);
@@ -4840,10 +4773,7 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
     position: sticky;
     top: var(--nav-h);
     z-index: 900;
-    background: var(--surface-nav);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid transparent;
     padding: 0;
 }
 .gc-page-nav .container {
@@ -4862,6 +4792,7 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
 .gc-nav-link {
     --tab-pad: 1.2rem;
     position: relative;
+    isolation: isolate;
     flex-shrink: 0;
     display: flex;
     align-items: center;
@@ -4875,21 +4806,22 @@ html[data-theme="dark"] .bus-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.
     transition: color var(--dur);
     white-space: nowrap;
 }
-/* 현재 탭은 글자 폭만큼의 짙은 밑줄로 표시(사진 갤러리 분류 탭과 같은 모양) */
+/* 현재 탭은 회백 알약으로 표시(사진 갤러리 분류 탭과 같은 모양). 가로선을 쓰지 않는다(2026-12-24 사용자 지시) */
 .gc-nav-link::after {
     content: "";
     position: absolute;
-    inset: auto var(--tab-pad) -2px;
-    height: 2px;
+    inset: 0.4rem max(0rem, calc(var(--tab-pad) - 0.7rem));
+    z-index: -1;
+    border-radius: var(--radius-pill);
     background: transparent;
     transition: background-color var(--dur);
 }
 .gc-nav-link.is-active { color: var(--heading); }
-.gc-nav-link.is-active::after { background: var(--heading); }
+.gc-nav-link.is-active::after { background: var(--green-light); }
 /* 터치 기기에서 sticky-hover 오작동 방지 — 마우스 환경에서만 hover 적용 */
 @media (hover: hover) {
     .gc-nav-link:hover { color: var(--heading); }
-    .gc-nav-link:not(.is-active):hover::after { background: color-mix(in srgb, var(--md-primary) 45%, transparent); }
+    .gc-nav-link:not(.is-active):hover::after { background: var(--cream); }
 }
 @media (max-width: 640px) {
     .gc-page-nav .container { padding-inline: 0; }
@@ -4959,7 +4891,6 @@ html:has(.gc-page-nav) .liturgy-section[id] { scroll-margin-top: var(--section-p
     align-items: center;
     gap: 0.5rem;
     padding: 0.85rem 1rem;
-    border-bottom: 1px solid var(--border);
     flex-shrink: 0;
 }
 /* M3 search bar — 테두리 없는 채운 알약(높이 56px). 입력 중에는 primary 테두리로 초점을 보인다 */
@@ -4989,7 +4920,7 @@ html:has(.gc-page-nav) .liturgy-section[id] { scroll-margin-top: var(--section-p
     font-family: inherit;
 }
 .menu-search-input:focus { outline: none; }
-.menu-search-input::placeholder { color: var(--text-muted); opacity: 0.7; }
+.menu-search-input::placeholder { color: var(--text-muted); opacity: 1; }
 
 .menu-overlay-close {
     display: flex;
@@ -5027,13 +4958,28 @@ html:has(.gc-page-nav) .liturgy-section[id] { scroll-margin-top: var(--section-p
     font-size: var(--fs-body);
     font-weight: 700;
     color: var(--heading);
-    padding-bottom: 0.5rem;
     margin-bottom: 0.5rem;
-    border-bottom: 2px solid var(--theme);
     transition: color var(--dur-fast);
 }
 .menu-sitemap-title:hover { color: var(--theme); }
 .menu-sitemap-list { list-style: none; }
+.menu-sitemap-toggle, .menu-overlay-logo { display: none; }
+.menu-overlay-foot { flex-shrink: 0; padding: 0.75rem 1.25rem; }
+.nav-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 1.1rem;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--green-light);
+    color: var(--heading);
+    font: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    cursor: pointer;
+}
 .menu-sitemap-list li a {
     display: block;
     padding: 0.45rem 0.5rem;
@@ -5055,7 +5001,7 @@ html:has(.gc-page-nav) .liturgy-section[id] { scroll-margin-top: var(--section-p
     flex-direction: column;
     gap: 0.3rem;
     padding: 0.8rem 0.75rem;
-    border-bottom: 1px solid var(--border);
+    border-radius: var(--radius-md);
     transition: background var(--dur-fast);
 }
 .menu-results-list li a:hover { background: var(--green-light); }
@@ -5105,14 +5051,10 @@ mark { background: var(--gold-bg); color: var(--heading); padding: 0 0.1em; bord
 .bulletin-list {
     max-width: 760px;
     margin: 0 auto;
-    background: var(--white);
-    border: 1px solid var(--border);
+    background: var(--card);
     border-radius: var(--radius-card);
     overflow: hidden;
-    box-shadow: var(--shadow-sm);
 }
-.bulletin-item { border-bottom: 1px solid var(--border); }
-.bulletin-item:last-child { border-bottom: none; }
 
 .bulletin-row {
     width: 100%;
@@ -5197,7 +5139,6 @@ mark { background: var(--gold-bg); color: var(--heading); padding: 0 0.1em; bord
 .bulletin-drawer {
     padding: 1.5rem 1.5rem 1.75rem;
     background: var(--cream);
-    border-top: 1px solid var(--border);
 }
 .bulletin-drawer[hidden] { display: none; }
 .bulletin-verse {
@@ -5442,21 +5383,21 @@ html[data-theme="dark"] .bulletin-pag-btn { background: var(--white); color: var
    숨긴 부분(.more-body)은 버튼 바로 아래로 펼쳐진다. 버튼 위아래 간격은 같은 값으로 통일 */
 .more-toggle {
     display: flex; align-items: center; justify-content: center; gap: 0.4rem;
-    width: 100%;
+    width: min(100%, 24rem);
     min-height: 48px;   /* 터치 타깃 */
-    margin: 1.25rem 0 0;
+    margin: 1.25rem auto 0;
     padding: 0.6rem 1rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-    background: var(--white);
+    border-radius: var(--radius-pill);
+    border: 0;
+    background: var(--md-secondary-container);
     color: var(--heading);
     font-size: var(--fs-sm); font-weight: 600; font-family: inherit;
     cursor: pointer;
-    transition: border-color var(--dur) ease, box-shadow var(--dur) ease;
+    transition: background var(--dur) ease;
 }
 /* 블록 맨 앞에 오는 버튼(사제 이력)은 블록 자체 여백이 있으므로 위 간격을 더하지 않음 */
 .more-toggle:first-child { margin-top: 0; }
-.more-toggle:hover { border-color: var(--theme); box-shadow: var(--hover-shadow-sm); }
+.more-toggle:hover { background: var(--md-fill); }
 .more-toggle:focus-visible { outline: 2px solid var(--theme); outline-offset: 2px; }
 .more-toggle-icon { transition: transform var(--dur) ease; flex-shrink: 0; }
 .more-toggle[aria-expanded="true"] .more-toggle-icon { transform: rotate(180deg); }
@@ -5530,7 +5471,7 @@ html[data-theme="dark"] .bulletin-pag-btn { background: var(--white); color: var
 
     /* 카드 안쪽 여백 */
     .card, .info-card, .bishop-card { padding: 1.5rem 1.25rem; }
-    .emmaus-stage, .emmaus-scripture-block { padding: 1.5rem 1.25rem; }
+    .emmaus-stage { padding: 1.5rem 1.25rem; }
     .bishop-card { margin-bottom: 1.75rem; }
 
     /* 블록 사이 간격 */
@@ -5582,6 +5523,9 @@ html[data-theme="dark"] .bulletin-pag-btn { background: var(--white); color: var
         --shadow-md: none;
         --shadow-lg: none;
     }
+    /* 종이에서는 면 색이 모두 희므로 카드 경계를 선으로 되살린다 */
+    :is(.card, .info-card, .resource-card, .story-value, .space-item, .liturgy-step, .anglican-pillar, .clergy-card, .bishop-card, .officer-card, .faq-item, .press-item, .emmaus-stage, .hope-step, .lectionary-card, .bulletin-list, .sermon-card-link),
+    .home main > .section > .container { border: 1px solid var(--border); }
     .skip-link,
     #main-nav,
     #main-footer,
@@ -5686,6 +5630,9 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     height: 0.9em;
     vertical-align: 0;
 }
+/* 흰 구역의 회백 카드 안에서는 버튼과 아이콘 원이 묻히지 않게 흰 면으로 뒤집는다 */
+:is(.gc-section-alt, .section--white) :is(.story-value, .info-card, .resource-card, .space-item, .anglican-pillar, .emmaus-stage)
+    :is(.more-toggle, .btn-next:not(.btn-next--primary), .story-value-icon, .resource-icon, .card-icon, .anglican-pillar-icon, .space-icon, .emmaus-join-icon) { background: var(--white); }
 
 /* ── M3 카드 상호작용 (docs/design-material-plan.md 2단계) ──────
    정보만 담은 카드(.card, .info-card, .anglican-pillar, .mission-mark, .liturgy-step)는
@@ -5738,7 +5685,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 /* ── 교회 소식 (news.html) — 목록은 .bulletin-list를 재사용 ── */
 .news-intro, .news-empty { max-width: 760px; margin: 0 auto 1rem; font-size: var(--fs-label); color: var(--text-muted); }
 .news-post { max-width: 40rem; }
-.news-post + .news-post { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+.news-post + .news-post { margin-top: 2rem; }
 .news-post-title { font-size: var(--fs-body); line-height: var(--lh-snug); color: var(--heading); margin: 0 0 0.4rem; }
 .news-post p { margin: 0; line-height: 1.8; color: var(--text); }
 .news-post p + p { margin-top: 0.3rem; }
@@ -5761,9 +5708,8 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 }
 .sermon-toc {
     margin: 0.75rem 0 1.5rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    background: var(--cream);
+    border-radius: var(--radius-card);
+    background: var(--card);
 }
 .sermon-toc summary {
     min-height: 44px;
@@ -5784,16 +5730,15 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     flex-direction: column;
     gap: 0.6rem;
     padding: clamp(1.1rem, 3vw, 1.5rem);
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    background: var(--card);
+    border-radius: var(--radius-card);
     color: inherit;
     text-decoration: none;
     transition: border-color var(--dur), box-shadow var(--dur);
 }
 .sermon-card-link:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 2px; }
 @media (hover: hover) {
-    .sermon-card-link:hover { border-color: var(--md-primary); box-shadow: var(--shadow-md); }
+    .sermon-card-link:hover { box-shadow: var(--shadow-md); }
     .sermon-card-link:hover .sermon-card-title { text-decoration: underline; text-underline-offset: 0.2em; }
 }
 .sermon-card-title {
@@ -5823,18 +5768,16 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     font-size: var(--fs-label);
     line-height: 1.5;
 }
-/* 최신 1편: 흰 카드에 초록 윗선. 진초록 면은 사이트에서 혼자 무거웠다(2026-12-18 사용자 확정) */
+/* 최신 1편: 다른 카드와 같은 흰 면. 둥근 모서리에서 휘던 굵은 윗선은 뺐다(2026-12-24) */
 .sermon-card--feature .sermon-card-link {
     gap: 0.85rem;
     padding: clamp(1.35rem, 4vw, 2.25rem);
-    border-top: 4px solid var(--md-primary);
 }
 @media (hover: hover) {
     .sermon-card--feature .sermon-card-link:hover { background: color-mix(in srgb, var(--md-primary) 4%, var(--white)); }
 }
 .sermon-card--feature .sermon-card-title { font-size: clamp(1.35rem, 3vw, 1.875rem); line-height: 1.35; }
 .sermon-card--feature .sermon-card-quote {
-    border-left-color: var(--md-primary);
     color: var(--text);
     font-size: var(--fs-lead);
     -webkit-line-clamp: 4;
@@ -5885,7 +5828,6 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .sermon-subsection { margin: 1.6rem 0 0.5rem; font-size: var(--fs-body); font-weight: 700; line-height: 1.5; color: var(--heading); word-break: keep-all; }
 /* 절 번호 제목(1. 2. …) */
 .sermon-section { display: flex; align-items: center; gap: 0.6rem; margin: 2rem 0 0.9rem; font-size: var(--fs-label); font-weight: 700; letter-spacing: 0.08em; color: var(--heading); font-variant-numeric: tabular-nums; }
-.sermon-section::after { content: ""; flex: 1; height: 1px; background: var(--border); }
 /* 각주 번호: 위첨자로 두되 손가락으로 누를 만한 크기 */
 .sermon-fn-ref { font-size: 0.75em; line-height: 0; vertical-align: super; }
 .sermon-fn-ref a { position: relative; color: var(--heading); font-weight: 600; text-decoration: none; padding: 0 0.1em; }
@@ -5893,7 +5835,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .sermon-fn-ref a::after { content: ""; position: absolute; left: 50%; top: 50%; inline-size: 24px; block-size: 24px; transform: translate(-50%, -50%); }
 .sermon-fn-ref a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 2px; }
 /* 편집자 주석 목록 */
-.sermon-notes { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: var(--fs-label); color: var(--text-muted); line-height: 1.7; }
+.sermon-notes { margin-top: 2.5rem; font-size: var(--fs-label); color: var(--text-muted); line-height: 1.7; }
 .sermon-notes ol { margin: 0; padding-left: 1.25rem; }
 .sermon-notes li + li { margin-top: 0.4rem; }
 .sermon-notes li a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 28px; vertical-align: middle; color: var(--heading); text-decoration: none; }
@@ -5926,15 +5868,12 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     max-width: none;
     margin: 0;
     padding: 1rem 1.15rem 1.1rem;
-    background: var(--white);
-    border: 1px solid var(--border);
+    background: var(--card);
     border-radius: var(--radius-md);
 }
-.news-grid .news-post + .news-post { margin-top: 0; padding-top: 1rem; border-top: 1px solid var(--border); }
+.news-grid .news-post + .news-post { margin-top: 0; padding-top: 1rem; }
 .news-grid .news-post-title {
     margin-bottom: 0.55rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid var(--border);
 }
 @media (min-width: 720px) {
     .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -5961,7 +5900,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .privacy-h2 { font-size: var(--fs-sub); font-weight: 700; margin: 2rem 0 0.75rem; color: var(--heading); }
 .privacy-list { margin: 0.75rem 0 1rem 1.25rem; color: var(--text-muted); }
 .privacy-list li { margin-bottom: 0.5rem; }
-.privacy-foot { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: var(--fs-md); color: var(--text-muted); }
+.privacy-foot { margin-top: 2.5rem; font-size: var(--fs-md); color: var(--text-muted); }
 .privacy-doc a { color: var(--theme); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 
 /* 최종 검수 보정 — 두 단계 안쪽 전례 안내의 가장자리 margin, 소제목 */
@@ -6010,14 +5949,14 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 /* 어린이 예배 */
 .children-lead { max-width: var(--content-read); margin-inline: auto; font-size: var(--fs-lead); line-height: var(--lh-relaxed); color: color-mix(in srgb, var(--text) 72%, var(--white)); width: fit-content; text-align: start; word-break: keep-all; overflow-wrap: break-word; }
 .children-intro .children-service-summary { margin-top: 0; }
-.children-service-summary { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2rem; margin: 1.5rem 0 0; padding: 1rem 0; border-block: 1px solid var(--border); }
+.children-service-summary { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2rem; margin: 1.5rem 0 0; padding: 1rem 0; }
 .children-service-summary > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .65rem; }
 .children-service-summary dt { font-size: var(--fs-sm); color: var(--text-muted); }
 .children-service-summary dd { margin: 0; color: var(--heading); font-weight: 650; }
 .children-rhythm { padding-block: clamp(2.75rem, 5vw, 4.5rem); }
 .children-rhythm > .container > .section-title { text-align: center; }
 .children-rhythm-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2rem; margin-top: 2rem; }
-.children-rhythm-grid article { border-top: 1px solid var(--border); padding-top: 1.5rem; }
+.children-rhythm-grid article { padding-top: 1.5rem; }
 .children-rhythm-grid article > div { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; margin-bottom: .85rem; }
 .children-rhythm-grid .section-eyebrow { margin: 0; padding: 0; letter-spacing: var(--ls-label); flex-shrink: 0; display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: color-mix(in srgb, var(--heading) 9%, var(--white)); font-size: var(--fs-sm); }
 .children-rhythm-grid h3 { font-size: var(--fs-sub); color: var(--heading); margin: 0; line-height: 1.35; }
@@ -6035,25 +5974,22 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .children-join .children-service { max-width: 560px; margin: 1.75rem auto 0; }
 .children-service dl { margin: 0 0 1.5rem; }
 .children-service dl:last-child { margin-bottom: 0; }
-.children-service dl > div { display: grid; grid-template-columns: 2.5rem minmax(0,1fr); gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--border); align-items: baseline; }
-.children-service dl > div:first-child { border-top: 1px solid var(--border); }
+.children-service dl > div { display: grid; grid-template-columns: 2.5rem minmax(0,1fr); gap: 1rem; padding: 0.7rem 0; align-items: baseline; }
 .children-service dt { color: var(--text-muted); font-size: var(--fs-sm); }
 .children-service dd { margin: 0; font-weight: 600; color: var(--heading); }
 /* 어린이 예배: 가는 줄로 나눈 표 모양 대신 사이트 공통의 둥근 흰 카드로 묶는다(2026-12-11 사용자 지적 「아마추어 같다」).
    희망터(hope-facts)도 같은 클래스를 쓰므로 #children-full 안에서만 바꾼다. */
 #children-full .children-intro { padding-block: 1.25rem 0; }
 #children-full .page-hero { border-bottom: 0; }
-#children-full .children-service-summary { border: 0; background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: .9rem 1.5rem; margin: 0 auto; width: fit-content; max-width: 100%; }
+#children-full .children-service-summary { border: 0; background: var(--white); border-radius: var(--radius-card); padding: .9rem 1.5rem; margin: 0 auto; width: fit-content; max-width: 100%; }
 #children-full .children-rhythm { padding-block: clamp(2.75rem, 5vw, 3.75rem) clamp(3rem, 5vw, 4rem); }
 #children-full .children-rhythm-grid { gap: .75rem; margin-top: 1.5rem; }
-#children-full .children-rhythm-grid article { border: 0; background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 1.15rem 1.25rem 1.25rem; }
+#children-full .children-rhythm-grid article { border: 0; background: var(--white); border-radius: var(--radius-card); padding: 1.15rem 1.25rem 1.25rem; }
 #children-full .children-rhythm-grid article > div { flex-direction: row; align-items: center; gap: .7rem; margin-bottom: .5rem; }
 #children-full .children-rhythm-grid .section-eyebrow { width: 2rem; height: 2rem; font-size: .8rem; }
 #children-full .children-rhythm-grid h3 { font-size: var(--fs-lead); }
 #children-full .children-rhythm-grid article > p:last-child { margin: 0; line-height: 1.65; }
-#children-full .children-service { background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: .25rem 1.25rem; }
-#children-full .children-service dl > div:first-child { border-top: 0; }
-#children-full .children-service dl > div:last-child { border-bottom: 0; }
+#children-full .children-service { background: var(--white); border-radius: var(--radius-card); padding: .25rem 1.25rem; }
 #children-full .children-parents .children-service { background: var(--cream); box-shadow: none; }
 .children-service > p { line-height: var(--lh-relaxed); color: color-mix(in srgb, var(--text) 72%, var(--white)); text-align: center; }
 /* 광명 희망터 (hopecenter.html) — 어린이 예배 페이지의 lead·요약·참여 블록을 재사용 */
@@ -6062,7 +5998,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .hope-intro-photo { max-width: 1000px; margin: 2rem auto 0; border-radius: var(--radius-md); overflow: hidden; }
 .hope-intro-photo img { display: block; width: 100%; height: auto; }
 .hope-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; max-width: 1080px; margin: 0 auto; padding: 0; counter-reset: none; }
-.hope-step { display: flex; flex-direction: column; min-width: 0; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-card); overflow: hidden; }
+.hope-step { display: flex; flex-direction: column; min-width: 0; background: var(--card); border-radius: var(--radius-card); overflow: hidden; }
 .hope-step figure { margin: 0; aspect-ratio: 3 / 2; overflow: hidden; }
 .hope-step img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .hope-step-body { padding: 1.25rem 1.25rem 1.5rem; }
@@ -6077,8 +6013,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .hope-history-body { min-width: 0; }
 .hope-history-text { margin: 0 0 1.5rem; color: var(--text); line-height: var(--lh-relaxed); word-break: keep-all; }
 .hope-programs { list-style: none; margin: 0; padding: 0; }
-.hope-programs li { display: flex; align-items: center; gap: .85rem; padding: .9rem 0; border-bottom: 1px solid var(--border); color: var(--heading); font-weight: 600; }
-.hope-programs li:first-child { border-top: 1px solid var(--border); }
+.hope-programs li { display: flex; align-items: center; gap: .85rem; padding: .7rem 0; color: var(--heading); font-weight: 600; }
 .hope-program-icon { display: inline-grid; place-items: center; flex-shrink: 0; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: color-mix(in srgb, var(--heading) 9%, var(--white)); color: var(--heading); }
 .hope-vision { padding-block: clamp(3rem, 6vw, 4.5rem); }
 .hope-vision-quote { max-width: var(--content-read); margin: 0 auto; padding: 0; border: 0; text-align: center; }
@@ -6133,18 +6068,17 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .shorts-more { margin-top: 0.75rem; text-align: center; }
 .shorts-more-btn {
     padding: 0.65rem 1.5rem; border-radius: var(--radius-pill);
-    border: 1px solid var(--border); background: var(--white); color: var(--heading);
+    border: 0; background: var(--md-secondary-container); color: var(--heading);
     font-weight: 700; font-size: var(--fs-sm); cursor: pointer;
 }
-.shorts-more-btn:hover { background: var(--cream); }
+.shorts-more-btn:hover { background: var(--md-fill); }
 .shorts-all {
     list-style: decimal inside; text-align: left; margin: 1rem 0 0; padding: 0.5rem 1rem;
-    max-height: 22rem; overflow-y: auto; border: 1px solid var(--border);
-    border-radius: var(--radius-lg); background: var(--white);
+    max-height: 22rem; overflow-y: auto;
+    border-radius: var(--radius-lg); background: var(--card);
 }
 .shorts-all[hidden] { display: none; }
-.shorts-all li { padding: 0.5rem 0; border-bottom: 1px solid var(--border); color: color-mix(in srgb, var(--text) 72%, var(--white)); }
-.shorts-all li:last-child { border-bottom: 0; }
+.shorts-all li { padding: 0.5rem 0; color: color-mix(in srgb, var(--text) 72%, var(--white)); }
 .shorts-all a { color: var(--heading); text-decoration: none; line-height: 1.5; }
 .shorts-all a:hover { text-decoration: underline; }
 @media (max-width: 768px) {
@@ -6199,7 +6133,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 /* 메뉴 막대 자리는 app.js가 채우기 전부터 비워 둔다. 빈 막대를 숨기고 여백을 뺐다가 채울 때 되돌리면
    본문 전체가 68px 밀려 내려갔다(느린 망 CLS 0.073, 2026-11-29). */
 .sermon-reading article { max-inline-size: var(--sermon-measure); margin-inline: auto; }
-.sermon-reading-header { border-block-end: 1px solid var(--border); padding-block-end: 1.15rem; }
+.sermon-reading-header { padding-block-end: 1.15rem; }
 .sermon-archive-link {
     display: inline-flex;
     align-items: center;
@@ -6229,7 +6163,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .sermon-reading-meta dd { margin: 0; overflow-wrap: anywhere; }
 .sermon-scripture-ref { display: inline-block; }
 .sermon-reading-layout { position: relative; display: grid; gap: 1.4rem; margin-block-start: 1.3rem; }
-.sermon-reading .sermon-toc { margin: 0; min-inline-size: 0; border-radius: var(--radius-sm); }
+.sermon-reading .sermon-toc { margin: 0; min-inline-size: 0; }
 .sermon-reading .sermon-toc summary { min-block-size: 44px; padding: 0.6rem 0.8rem; }
 .sermon-reading .sermon-toc ol { list-style: none; padding: 0 0.8rem 0.45rem; margin: 0; max-block-size: min(55dvh, 30rem); overflow-y: auto; overscroll-behavior: contain; }
 .sermon-reading .sermon-toc a { min-block-size: 44px; font-size: var(--fs-sm); overflow-wrap: anywhere; }
@@ -6261,9 +6195,8 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
    설교 원문과 구별되도록 옅은 바탕과 「편집자 보충」 표시를 쓴다. */
 .sermon-reading .sermon-context {
     margin: var(--space-6) 0 0;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    background: var(--cream);
+    border-radius: var(--radius-card);
+    background: var(--card);
 }
 /* 2026-12-13 사용자 지시: 목차 상자와 같은 줄(▶ 위치·글자 크기·색), 「편집자 보충」은 제목 뒤 작은 꼬리표 */
 .sermon-reading .sermon-context summary {
@@ -6277,8 +6210,8 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     display: inline-block;
     margin-inline-start: 0.5rem;
     padding: 0.05rem 0.5rem;
-    border: 1px solid var(--border);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
+    background: var(--white);
     color: var(--text-muted);
     font-size: var(--fs-label);
     font-weight: 600;
@@ -6293,9 +6226,8 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .sermon-reading .sermon-reflect {
     margin-block-start: var(--space-6);
     padding: clamp(1.1rem, 3vw, 1.6rem);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    background: var(--cream);
+    border-radius: var(--radius-card);
+    background: var(--card);
 }
 .sermon-reflect h2 { margin: 0 0 var(--space-4); color: var(--heading); font-size: var(--fs-lead); }
 .sermon-reflect h3 { margin: var(--space-5) 0 var(--space-2); color: var(--heading); font-size: var(--fs-body); }
@@ -6304,14 +6236,14 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
 .sermon-reflect li { word-break: keep-all; overflow-wrap: anywhere; }
 .sermon-reflect li + li { margin-block-start: var(--space-2); }
 .sermon-reflect .sermon-books { list-style: none; padding-inline-start: 0; }
-.sermon-books li + li { margin-block-start: var(--space-4); padding-block-start: var(--space-4); border-block-start: 1px solid var(--border); }
+.sermon-books li + li { margin-block-start: var(--space-5); }
 .sermon-books p { margin: 0; }
 .sermon-book-title cite { color: var(--heading); font-style: normal; font-weight: 650; }
 .sermon-book-title cite::before { content: "『"; }
 .sermon-book-title cite::after { content: "』"; }
 .sermon-book-title span { margin-inline-start: 0.35rem; color: var(--text-muted); font-size: var(--fs-sm); }
 .sermon-book-original { color: var(--text-muted); font-size: var(--fs-label); }
-.sermon-reading .sermon-reading-footer { border-block-start: 1px solid var(--border); margin-block-start: var(--space-6); padding-block-start: var(--space-4); }
+.sermon-reading .sermon-reading-footer { margin-block-start: var(--space-6); padding-block-start: var(--space-4); }
 .sermon-source { margin: 0 0 var(--space-4); font-size: var(--fs-label); }
 .sermon-source a { display: inline-block; padding-block: 0.5rem; color: var(--text-muted); text-underline-offset: 0.2em; }
 /* 2026-12-13: 공유와 목록은 같은 크기의 두 버튼으로 한 줄에 둔다 */
@@ -6323,9 +6255,9 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     min-block-size: 48px;
     margin: 0;
     padding: 0.5rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    background: transparent;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--md-secondary-container);
     color: var(--md-primary);
     font: inherit;
     font-size: var(--md-label-l);
@@ -6334,7 +6266,7 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     text-decoration: none;
     cursor: pointer;
 }
-.sermon-reading-footer .sermon-actions :is(.sermon-archive-link, .sermon-share-btn):hover { border-color: var(--md-primary); }
+.sermon-reading-footer .sermon-actions :is(.sermon-archive-link, .sermon-share-btn):hover { background: var(--md-fill); }
 .sermon-actions :only-child { grid-column: 1 / -1; }
 .sermon-share-status { grid-column: 1 / -1; color: var(--text-muted); font-size: var(--fs-label); text-align: center; }
 .sermon-share-status:empty { display: none; }
@@ -6379,9 +6311,8 @@ html:active-view-transition-type(menu-swipe)::view-transition-new(root) { animat
     flex-direction: column;
     gap: 0.3rem;
     padding: 1rem 1.1rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    background: var(--white);
+    border-radius: var(--radius-card);
+    background: var(--card);
     color: inherit;
     text-decoration: none;
     transition: border-color var(--dur), box-shadow var(--dur);
@@ -6442,11 +6373,9 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
     .emmaus-stage-note { grid-column: 1 / -1; }
     .emmaus-stage-desc:last-child { margin-bottom: 0; }
 
-    .nurture-grid { gap: 0; padding: 0.5rem 1.25rem; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-card); }
-    .nurture-part { padding: 1rem 0; background: none; border: 0; border-radius: 0; }
-    .nurture-part + .nurture-part { border-top: 1px solid var(--border); }
+    .nurture-grid { gap: 0; padding: 0.5rem 1.25rem; background: var(--card); border-radius: var(--radius-card); }
+    .nurture-part { padding: 0.8rem 0; background: none; border: 0; border-radius: 0; }
     .nurture-part-label { margin-bottom: 0.15rem; }
-    .nurture-grid + .guide-banner { padding: 1.25rem; }
 
     .emmaus-join-card { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.75rem; align-items: center; }
     .emmaus-join-card > .emmaus-join-icon,
@@ -6508,6 +6437,34 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
     #main-nav .nav-toggle { display: none; }
     #nav-menu-trigger .icon-search { display: none; }
     #nav-menu-trigger .icon-menu { display: block; }
+}
+
+/* 휴대폰 전체 메뉴(2026-12-24 사용자 지시, 토스 메뉴 구성): 반투명한 화면 전체에 큰 글자 여섯 줄, 꺾쇠로 하위 메뉴, 맨 아래 화면 모드 단추 */
+@media (max-width: 768px) {
+    .menu-overlay-backdrop { background: color-mix(in srgb, var(--white) 88%, transparent); -webkit-backdrop-filter: saturate(180%) blur(28px); backdrop-filter: saturate(180%) blur(28px); }
+    .menu-overlay-panel { width: 100%; height: 100vh; height: 100svh; max-height: none; margin: 0; border-radius: 0; background: transparent; box-shadow: none; }
+    .menu-overlay-bar { flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; padding: 0 1rem; border-bottom: 0; }
+    .menu-overlay-logo { display: flex; align-items: center; gap: 0.7rem; height: var(--nav-h); color: var(--heading); }
+    .menu-overlay-close { margin-right: -0.25rem; color: var(--heading); }
+    .menu-search-box { order: 3; flex: 0 0 100%; min-height: 48px; background: color-mix(in srgb, var(--heading) 6%, transparent); }
+    .menu-overlay-scroll { flex: 1; min-height: 0; padding: 0.75rem 1rem 1rem; }
+    .menu-sitemap { display: block; }
+    .menu-sitemap-group { display: grid; grid-template-columns: minmax(0, 1fr) 48px; align-items: center; }
+    .menu-sitemap-title { display: flex; align-items: center; min-height: 58px; margin: 0; padding: 0 0.25rem; border: 0; font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; }
+    .menu-sitemap-toggle { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text-muted); cursor: pointer; }
+    .menu-sitemap-toggle::before { content: ""; width: 10px; height: 16px; background: currentColor; -webkit-mask: var(--chevron-right) center / contain no-repeat; mask: var(--chevron-right) center / contain no-repeat; transform: rotate(90deg); transition: transform var(--dur) var(--ease-out); }
+    .menu-sitemap-toggle[aria-expanded="true"]::before { transform: rotate(-90deg); }
+    .menu-sitemap-list { display: none; grid-column: 1 / -1; padding-bottom: 0.75rem; }
+    .menu-sitemap-toggle[aria-expanded="true"] + .menu-sitemap-list { display: block; }
+    .menu-sitemap-list li a { display: flex; align-items: center; min-height: 44px; padding: 0 0.25rem; color: var(--text); font-size: 1.0625rem; }
+    .menu-overlay-foot { padding: 0.75rem 1rem calc(1rem + env(safe-area-inset-bottom)); border-top: 0; }
+    .menu-overlay-foot .nav-theme-toggle { background: color-mix(in srgb, var(--heading) 7%, transparent); }
+}
+
+/* 휴대폰 보조 글: 작고 흐려 보인다는 의견(2026-12-24). 홈 날짜·설명은 15px, 바닥글은 14px 아래로 내리지 않는다 */
+@media (max-width: 768px) {
+    .home .home-worship-summary { font-size: var(--fs-desc); }
+    #main-footer :is(.footer-info-label, .footer-visitors, .footer-bottom span) { font-size: var(--fs-md); }
 }
 
 /* 손가락으로 누르는 기기: 글자 크기와 배치는 그대로 두고 누르는 자리만 44px 안팎으로 넓힌다(2026-12-22) */
