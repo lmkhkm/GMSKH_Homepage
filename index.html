@@ -25,14 +25,14 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <!-- 해가 떠 있으면 낮, 지면 밤 그림을 일찍 받는다. 계산은 app.js ChurchSky.isNight와 같다. link preload는 WebKit이 같은 그림을 두 번 받아서 쓰지 않는다 -->
-    <script>(()=>{const r=Math.PI/180,d=Date.now()/864e5-10957.5,g=(357.529+.98560028*d)*r,l=(280.459+.98564736*d+1.915*Math.sin(g)+.02*Math.sin(2*g))*r,e=23.439*r,c=Math.asin(Math.sin(e)*Math.sin(l)),a=Math.atan2(Math.cos(e)*Math.sin(l),Math.cos(l)),h=(280.4606+360.9856473*d+126.82)*r-a,t=37.46*r;window.churchNight=Math.sin(t)*Math.sin(c)+Math.cos(t)*Math.cos(c)*Math.cos(h)<-.01454;const p=window.churchPic=new Image;p.fetchPriority='high';p.sizes='(max-width: 480px) calc(100vw - 2rem), (max-width: 799px) 90vw, (max-width: 1040px) 45vw, 500px';p.srcset=[672,960,1120,1344].map(w=>`images/hero/church-${churchNight?'night':'day'}-${w}.webp ${w}w`).join(', ')})()</script>
+    <script>(()=>{const r=Math.PI/180,d=Date.now()/864e5-10957.5,g=(357.529+.98560028*d)*r,l=(280.459+.98564736*d+1.915*Math.sin(g)+.02*Math.sin(2*g))*r,e=23.439*r,c=Math.asin(Math.sin(e)*Math.sin(l)),a=Math.atan2(Math.cos(e)*Math.sin(l),Math.cos(l)),h=(280.4606+360.9856473*d+126.82)*r-a,t=37.46*r;window.churchNight=Math.sin(t)*Math.sin(c)+Math.cos(t)*Math.cos(c)*Math.cos(h)<-.01454;const p=window.churchPic=new Image;p.fetchPriority='high';p.sizes='(max-width: 480px) calc(100vw - 2rem), (max-width: 799px) 90vw, (max-width: 1040px) 45vw, 500px';p.srcset=[720,960,1120,1344].map(w=>`images/hero/church-${churchNight?'night':'day'}-${w}.webp ${w}w`).join(', ')})()</script>
     <link rel="preload" href="fonts/pretendard/pretendardvariable-dynamic-subset.css" as="style">
     <link rel="stylesheet" href="fonts/pretendard/pretendardvariable-dynamic-subset.css">
     <!-- 첫 화면 글자의 98%가 든 조각 3개(91·90·89, 78KB)를 일찍 받는다. 낮은 우선순위라 CSS·첫 그림을 늦추지 않는다 -->
     <link rel="preload" href="fonts/pretendard/woff2/PretendardVariable.subset.91.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
     <link rel="preload" href="fonts/pretendard/woff2/PretendardVariable.subset.90.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
     <link rel="preload" href="fonts/pretendard/woff2/PretendardVariable.subset.89.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
-    <link rel="stylesheet" href="style.css?v=4aebcfe">
+    <link rel="stylesheet" href="style.css?v=147e4cc">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -93,13 +93,13 @@
             <div class="home-hero-copy">
                 <h1 id="hero-title"><span class="hero-title-lead">모든 생명을</span> <span class="hero-title-key">환대하는 교회</span></h1>
                 <p class="hero-sub" id="hero-sub">하느님 나라를 살아가는 사랑의 공동체</p>
-                <div class="home-hero-visit" id="hero-visit"><p class="home-hero-when"><a class="home-hero-when-link" href="worship.html#guide"><svg class="ico" aria-hidden="true" focusable="false"><use href="images/icons.svg?v=4aebcfe#calendar"/></svg>주일 예배 오전 11:00</a></p><div class="home-actions"><a class="btn-next btn-next--tonal" id="hero-bulletin" href="bulletin.html#bulletin-2026-12-20">주보 보기</a><a class="btn-next btn-next--primary" href="visit.html">오시는 길</a></div></div><!-- /hero-visit -->
+                <div class="home-hero-visit" id="hero-visit"><p class="home-hero-when"><a class="home-hero-when-link" href="worship.html#guide"><svg class="ico" aria-hidden="true" focusable="false"><use href="images/icons.svg?v=147e4cc#calendar"/></svg>주일 예배 오전 11:00</a></p><div class="home-actions"><a class="btn-next btn-next--tonal" id="hero-bulletin" href="bulletin.html#bulletin-2026-12-20">주보 보기</a><a class="btn-next btn-next--primary" href="visit.html">오시는 길</a></div></div><!-- /hero-visit -->
                 <div id="hero-notice"></div>
             </div>
             <!-- 낮·밤 그림(2026-12-24): 바로 아래에서 머리 스크립트가 받아 둔 그림으로 바꿔 끼운다. loading="lazy"는 그 전에 낮 그림을 먼저 받지 않게 막는다 -->
-            <img class="hero-illustration home-hero-image" src="images/hero/church-day-672.webp"
-                 srcset="images/hero/church-day-672.webp 672w, images/hero/church-day-960.webp 960w, images/hero/church-day-1120.webp 1120w, images/hero/church-day-1344.webp 1344w"
-                 sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 799px) 90vw, (max-width: 1040px) 45vw, 500px" width="672" height="448"
+            <img class="hero-illustration home-hero-image" src="images/hero/church-day-720.webp"
+                 srcset="images/hero/church-day-720.webp 720w, images/hero/church-day-960.webp 960w, images/hero/church-day-1120.webp 1120w, images/hero/church-day-1344.webp 1344w"
+                 sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 799px) 90vw, (max-width: 1040px) 45vw, 500px" width="720" height="480"
                  alt="새 성당 건물 예상 모습" loading="lazy" fetchpriority="high">
             <script>(()=>{const i=document.querySelector('.home-hero-image'),p=window.churchPic;for(const{name:n,value:v}of i.attributes)if(!['src','srcset','sizes','loading','fetchpriority'].includes(n))p.setAttribute(n,v);i.replaceWith(p)})()</script>
         </div>
@@ -140,8 +140,8 @@
 
     <footer id="main-footer"></footer>
 
-    <script src="data.js?v=4aebcfe" defer></script>
-    <script src="app.js?v=4aebcfe" defer></script>
+    <script src="data.js?v=147e4cc" defer></script>
+    <script src="app.js?v=147e4cc" defer></script>
     <span id="swipe-ready" hidden></span>
 </body>
 </html>
