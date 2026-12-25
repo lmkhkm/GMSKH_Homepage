@@ -165,7 +165,7 @@ const MapHelper = {
                 </div>
                 <div class="map-actions">
                     <a href="${this.naverUrl}" target="_blank" rel="noopener" class="map-btn map-btn--naver">
-                        <span class="map-btn-mark">N</span>
+                        <span class="map-btn-mark map-btn-mark--naver">N</span>
                         <span class="map-btn-label">네이버 길찾기</span>
                     </a>
                     <a href="${this.kakaoUrl}" target="_blank" rel="noopener" class="map-btn map-btn--kakao">
@@ -605,7 +605,7 @@ const IndexRenderer = {
         const items = this._latestSermons(CHURCH_DATA.sermons.items, 2);
         el.closest('section').hidden = !items.length;
         if (!items.length) return;
-        this._header('recent-sermon-header', text);
+        this._header('recent-sermon-header', text, 'sermons.html');
         el.innerHTML = `
             <ul class="home-worship-list home-sermon-list">
                 ${items.map(item => `
@@ -614,17 +614,16 @@ const IndexRenderer = {
                     <span class="home-worship-summary">${SermonsRenderer._dateLabel(item.date)} · ${item.preacher}</span>
                 </a></li>`).join('')}
             </ul>
-            <div class="home-about-more">
-                <a href="sermons.html" class="home-detail-link">${text.more}</a>
-            </div>
         `;
     },
 
-    _header(id, { title, sub }) {
+    // 제목 왼쪽, 그 구역의 자세한 쪽으로 가는 글자 링크 오른쪽(2026-12-25)
+    _header(id, { title, sub, more }, href) {
         const el = document.getElementById(id);
         if (!el) return;
         el.innerHTML = `
             <h2 class="section-title" id="${id}-title">${title}</h2>
+            ${href ? `<a class="home-more-link" href="${href}">${more}</a>` : ''}
             ${sub ? `<p class="section-sub">${sub}</p>` : ''}
         `;
     },
@@ -698,10 +697,10 @@ const IndexRenderer = {
         if (!el) return;
         const { established } = CHURCH_DATA.info;
         const { about } = CHURCH_DATA.home;
-        this._header('about-brief-header', about);
+        this._header('about-brief-header', about, 'about.html');
         const { photo } = about;
         el.innerHTML = `
-            ${photo ? `<img class="home-about-photo" src="${photo.src}-660.webp" srcset="${photo.src}-660.webp 660w, ${photo.src}-900.webp 900w" sizes="(max-width: 600px) calc(100vw - 4rem), (max-width: 959px) 34rem, 27rem" width="900" height="600" alt="${photo.alt}" loading="lazy" decoding="async">` : ''}
+            ${photo ? `<img class="home-about-photo" src="${photo.src}-660.webp" srcset="${photo.src}-660.webp 660w, ${photo.src}-900.webp 900w" sizes="(max-width: 799px) calc(100vw - 4rem), (max-width: 1040px) 45vw, 27rem" width="900" height="600" alt="${photo.alt}" loading="lazy" decoding="async">` : ''}
             ${about.facts ? `<dl class="home-facts">${about.facts.map(f => `<div><dt>${f.label}</dt><dd>${f.value}</dd></div>`).join('')}</dl>`
                 : `<p class="home-worship-time">${icon('calendar')}<span>설립 ${established}</span></p>`}
             <ul class="home-worship-list">
@@ -712,9 +711,6 @@ const IndexRenderer = {
                         </a></li>
                     `).join('')}
             </ul>
-            <div class="home-about-more">
-                <a href="about.html" class="home-detail-link">${about.more}</a>
-            </div>
         `;
     },
 
@@ -729,7 +725,7 @@ const IndexRenderer = {
         if (!el) return;
         const { main, guide: guideText } = CHURCH_DATA.worship;
         const home = CHURCH_DATA.home.worship;
-        this._header('worship-header', home);
+        this._header('worship-header', home, 'worship.html');
         // 예배 시각이 모두 같으면 제목 아래 한 번만 보이고, 다르면 줄마다 오른쪽에 보인다.
         const times = [...new Set(main.map(w => w.time).filter(Boolean))];
         const sharedTime = times.length === 1 ? times[0] : '';
@@ -756,9 +752,6 @@ const IndexRenderer = {
                         </a></li>
                     `).join('')}
             </ul>
-            <div class="home-about-more">
-                <a href="worship.html" class="home-detail-link">${home.more}</a>
-            </div>
         `;
         const guide = document.getElementById('worship-guide');
         if (guide) {
@@ -3464,7 +3457,7 @@ const NextStepRenderer = {
         document.querySelectorAll('[data-next-step]').forEach(el => {
             const p = d.pages[el.dataset.nextStep];
             if (!p) return;
-            // data.js의 첫 버튼이 주된 행동이다. 녹색으로 만들고 오른쪽에 놓는다. quiet 페이지는 녹색 없이 보조 버튼만 둔다.
+            // data.js의 첫 버튼이 주된 행동이다. 핵심 버튼(파랑)으로 만들고 오른쪽에 놓는다. quiet 페이지는 핵심 버튼 없이 보조 버튼만 둔다.
             const actions = p.actions.map((key, i) => {
                 const l = d.links[key];
                 return `<a href="${l.href}" class="btn-next${i === 0 && !p.quiet ? ' btn-next--primary' : ''}">${icon(l.icon)} ${l.label}</a>`;
@@ -4092,7 +4085,7 @@ const SundaysRenderer = {
 
         return `
             <div class="lit-cal">
-                <div class="lit-cal-hd">
+                <div class="lit-cal-hd${monthSeason?.colorName === '백색' ? ' is-white' : ''}"${monthSeason?.color ? ` style="--season:${monthSeason.color}"` : ''}>
                     <div class="lit-cal-hd-nav">
                         <button class="lit-cal-nav" data-cal-dir="-1" aria-label="이전 달"></button>
                         <span class="lit-cal-hd-month">${monthLabel}</span>
@@ -4325,9 +4318,8 @@ const App = {
             const r = document.documentElement.style;
             r.setProperty('--season',       cs.color);
             r.setProperty('--season-light', cs.colorLight);
-            // 금색 절기는 밝아서 글자색(ink)·위 글자색(onColor)을 따로 둔다 — WCAG AA
+            // 금색 절기는 밝아서 글자색(ink)을 따로 둔다 — WCAG AA
             r.setProperty('--season-ink',   cs.ink || cs.color);
-            r.setProperty('--season-on',    cs.onColor || '#fff');
         }
 
         // 한 부분이 실패해도 나머지 화면과 기능은 살아 있도록 하나씩 따로 실행한다
