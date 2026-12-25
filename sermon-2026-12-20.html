@@ -31,7 +31,7 @@
     <link rel="preload" href="fonts/pretendard/woff2/PretendardVariable.subset.89.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
     <!-- JS가 꺼져 있으면 메뉴 막대가 끝내 비어 있으므로 그 자리를 숨기고 여백을 줄인다(설교 읽기 페이지) -->
     <noscript><style>.nav-header:empty:has(+ .sermon-reading) { display: none; } .nav-header:empty + .sermon-reading { padding-block-start: clamp(1rem, 2vw, 2rem); }</style></noscript>
-    <link rel="stylesheet" href="style.css?v=9b0acc8">
+    <link rel="stylesheet" href="style.css?v=83f8623">
     <script>
         try {
             if (sessionStorage.getItem('menu-swipe-transition')) {
@@ -115,7 +115,11 @@
                             <span class="sermon-pager-title">세례 요한이 기뻐할 수 있는 이유</span>
                             <span class="sermon-pager-meta">2026년 12월 13일 · 이남호(사도요한) 사제</span>
                         </a>
-
+                        <a class="sermon-pager-link sermon-pager-link--next" href="sermon-2026-12-24.html" rel="next">
+                            <span class="sermon-pager-dir">다음 설교</span>
+                            <span class="sermon-pager-title">빈방 있습니까?</span>
+                            <span class="sermon-pager-meta">2026년 12월 24일 · 이남호(사도요한) 사제</span>
+                        </a>
                         </nav>
                         <div class="sermon-actions">
                             <a class="sermon-archive-link" href="sermons.html#sermons-full">설교와 강연 목록</a>
@@ -128,8 +132,8 @@
 
     <footer id="main-footer"></footer>
 
-    <script src="data.js?v=9b0acc8" defer></script>
-    <script src="app.js?v=9b0acc8" defer></script>
+    <script src="data.js?v=83f8623" defer></script>
+    <script src="app.js?v=83f8623" defer></script>
     <span id="swipe-ready" hidden></span>
 </body>
 </html>
