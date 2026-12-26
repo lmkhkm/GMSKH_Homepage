@@ -731,6 +731,11 @@ main:has(.page-hero) {
 
 /* ── Sections ────────────────────────────────────────────── */
 .section { padding: var(--section-pad) 0; }
+/* 본문을 바꿔 끼운 직후 아직 꺼내지 않은 덩어리(app.js PageSwitch._showRest). 그동안 바닥글이 올라와 보이지 않게 본문을 길게 둔다.
+   content-visibility: hidden은 사파리에서 빨라지지 않았다 */
+main.is-building { min-height: 200vh; }
+main.is-building .section > :not(.container, .is-ready),
+main.is-building .section > .container > :not(.is-ready) { display: none !important; }
 .section.gc-section-alt { background: var(--white); }
 .section.gc-section-alt, .section--white, .sermon-reading { --card: var(--cream); }
 html[data-theme="dark"] :is(.section.gc-section-alt, .section--white, .sermon-reading) { --card: var(--green-light); }
@@ -3448,12 +3453,12 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     #main-footer .footer-inner { grid-template-columns: minmax(0, 1fr); }
     #main-footer .footer-col h2 { margin-bottom: 0; }
     #main-footer .footer-links { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
-    /* 주소와 전화는 한 묶음이다. 두 줄 사이를 제목과 주소 사이(약 30px)에 맞춘다. 누르는 자리는 바깥쪽으로 넓혀 겹치지 않게 40px을 지킨다(2026-12-26) */
+    /* 주소와 전화는 한 묶음이다. 두 줄 사이는 26px로 제목과 주소 사이(약 30px)보다 조금 좁다. 누르는 자리는 바깥쪽으로 넓혀 겹치지 않게 40px을 지킨다(2026-12-26) */
     #main-footer .footer-info-row { align-items: baseline; }
-    #main-footer .footer-info-row:not(:last-child) { margin-top: -5px; }
-    #main-footer .footer-info-row:not(:last-child) .footer-info-link { padding-top: calc(0.25rem + 10px); }
-    #main-footer .footer-info-row:last-child { margin-bottom: -5px; }
-    #main-footer .footer-info-row:last-child .footer-info-link { padding-bottom: calc(0.25rem + 10px); }
+    #main-footer .footer-info-row:not(:last-child) { margin-top: -7px; }
+    #main-footer .footer-info-row:not(:last-child) .footer-info-link { padding-block: 16.5px 2.5px; }
+    #main-footer .footer-info-row:last-child { margin-bottom: -7px; }
+    #main-footer .footer-info-row:last-child .footer-info-link { padding-block: 2.5px 16.5px; }
 }
 
 /* ── Utilities ───────────────────────────────────────────── */
