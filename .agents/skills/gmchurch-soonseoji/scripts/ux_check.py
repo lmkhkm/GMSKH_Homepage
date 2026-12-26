@@ -104,6 +104,17 @@ def weak(job):
                 top = pg.evaluate(f"{last}.getBoundingClientRect().top")
                 ok(150 < top < 250, f'악보를 크게 본 채 눕혔다 닫으면 그 악보가 {top:.0f}px로 밀림')
                 pg.set_viewport_size({'width': 390, 'height': 660}); pg.wait_for_timeout(300)
+            # 붙어 있는 악보는 이어서 열리고, 누른 악보가 맨 위에 온다. 크게 본 채 돌려도 보던 줄이 남는다(2026-12-26)
+            if pg.evaluate("(()=>{const x=document.querySelector('#order .score + .score');x?.click();return !!x})()"):
+                pg.wait_for_timeout(400)
+                spot = "(()=>{const y=viewerBody.getBoundingClientRect().top,b=viewerPages.children[1]?.getBoundingClientRect();return b?(y-b.top)/b.height:9})()"
+                ok(abs(pg.evaluate(spot)) < .02, '이어진 악보에서 누른 악보가 맨 위에 오지 않음')
+                pg.tap('#viewerZoom'); pg.evaluate("viewerBody.scrollTop+=viewerPages.children[1].offsetHeight*.3"); pg.wait_for_timeout(300)
+                was = pg.evaluate(spot)
+                pg.set_viewport_size({'width': 844, 'height': 340}); pg.wait_for_timeout(400)
+                ok(abs(pg.evaluate(spot) - was) < .03, f'크게 본 채 눕히면 보던 줄이 {was:.2f}에서 {pg.evaluate(spot):.2f}로 밀림')
+                pg.set_viewport_size({'width': 390, 'height': 660}); pg.wait_for_timeout(300)
+                pg.tap('#viewerClose'); pg.wait_for_timeout(400)
             pg.evaluate("document.querySelector('.tab[href=\"#part-3\"]')?.click()"); pg.wait_for_timeout(500)
             pg.evaluate('scrollTo(0,0)'); pg.wait_for_timeout(400)
             ok(pg.inner_text('#nowName') == '예배 순서', '맨 위로 돌아가도 지금 순서가 그대로 남음')
@@ -130,6 +141,20 @@ def weak(job):
             ok(pg.evaluate("getComputedStyle(document.documentElement).overflowY") == 'hidden', '설정 창을 연 채 밀면 뒤의 순서지가 밀림')
             pg.tap('#sheetClose'); pg.wait_for_timeout(400)
             ok(pg.evaluate("getComputedStyle(document.documentElement).overflowY") != 'hidden', '설정 창을 닫아도 순서지가 밀리지 않음')
+            # 돌려도 읽던 대목이 남고, 구역을 눌렀다가 뒤로 가면 읽던 자리로 돌아온다(2026-12-26)
+            mid = "[...document.querySelectorAll('.item .tx,.item .plain')].find(x=>x.getClientRects().length&&x.getBoundingClientRect().bottom>130)"
+            pg.set_viewport_size({'width': 390, 'height': 660}); pg.wait_for_timeout(500)
+            pg.evaluate("()=>{const e=[...document.querySelectorAll('.item .tx')].at(-6);scrollTo(0,scrollY+e.getBoundingClientRect().top-140)}"); pg.wait_for_timeout(400)
+            was = pg.evaluate(f"(()=>{{const e={mid};e.dataset.was=1;return e.getBoundingClientRect().top}})()")
+            here = "document.querySelector('[data-was]').getBoundingClientRect().top"
+            pg.set_viewport_size({'width': 844, 'height': 340}); pg.wait_for_timeout(600)
+            now = pg.evaluate(here); ok(0 < now < 300, f'눕히니 읽던 글이 {was:.0f}px에서 {now:.0f}px로 밀림')
+            pg.set_viewport_size({'width': 390, 'height': 660}); pg.wait_for_timeout(600)
+            now = pg.evaluate(here); ok(abs(now - was) < 4, f'다시 세우니 읽던 글이 {was:.0f}px에서 {now:.0f}px로 밀림')
+            pg.locator('.tab').last.tap(); pg.wait_for_timeout(400); pg.go_back(); pg.wait_for_timeout(500)
+            ok('/jubo/' in pg.url, '구역을 누른 뒤 뒤로 가면 순서지가 닫힘')
+            now = pg.evaluate(here) if '/jubo/' in pg.url else 9999
+            ok(abs(now - was) < 4, f'구역을 누른 뒤 뒤로 가니 읽던 글이 {now:.0f}px에 있음')
             pg.evaluate("document.querySelector('.tab').click()"); pg.wait_for_timeout(400)
             ok(pg.inner_text('#nowName') == pg.inner_text('.item .lbl b'), f"첫 구역을 눌러도 지금 순서가 「{pg.inner_text('#nowName')}」")
         except Exception as e:
