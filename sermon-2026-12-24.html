@@ -31,7 +31,7 @@
     <link rel="preload" href="fonts/pretendard/woff2/PretendardVariable.subset.89.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
     <!-- JS가 꺼져 있으면 메뉴 막대가 끝내 비어 있으므로 그 자리를 숨기고 여백을 줄인다(설교 읽기 페이지) -->
     <noscript><style>.nav-header:empty:has(+ .sermon-reading) { display: none; } .nav-header:empty + .sermon-reading { padding-block-start: clamp(1rem, 2vw, 2rem); }</style></noscript>
-    <link rel="stylesheet" href="style.css?v=0744a43">
+    <link rel="stylesheet" href="style.css?v=0ffa8dd">
     <script>
         try {
             if (sessionStorage.getItem('menu-swipe-transition')) {
@@ -125,7 +125,11 @@
                             <span class="sermon-pager-title">하느님은 어디에 사실까요?</span>
                             <span class="sermon-pager-meta">2026년 12월 20일 · 민숙희(마가렛) 사제</span>
                         </a>
-
+                        <a class="sermon-pager-link sermon-pager-link--next" href="sermon-2026-12-25.html" rel="next">
+                            <span class="sermon-pager-dir">다음 설교</span>
+                            <span class="sermon-pager-title">주님과 함께 걷는 성탄의 길</span>
+                            <span class="sermon-pager-meta">2026년 12월 25일 · 민숙희(마가렛) 사제</span>
+                        </a>
                         </nav>
                         <div class="sermon-actions">
                             <a class="sermon-archive-link" href="sermons.html#sermons-full">설교와 강연 목록</a>
@@ -138,8 +142,8 @@
 
     <footer id="main-footer"></footer>
 
-    <script src="data.js?v=0744a43" defer></script>
-    <script src="app.js?v=0744a43" defer></script>
+    <script src="data.js?v=0ffa8dd" defer></script>
+    <script src="app.js?v=0ffa8dd" defer></script>
     <span id="swipe-ready" hidden></span>
 </body>
 </html>
