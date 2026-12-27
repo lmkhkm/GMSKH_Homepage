@@ -57,8 +57,10 @@ const LiturgicalCalendar = (() => {
         ordinary:  { key: "ordinary",  name: "성령강림 후 연중 시기", colorName: "녹색", color: "#4a7038", colorLight: "#eaf0e6", onColor: "#fff",     symbol: "leaf",   note: "그리스도인의 일상"      }
     };
 
-    function compute(today = new Date()) {
-        const day       = startOfDay(today);
+    // 날짜를 주지 않으면 한국의 오늘로 센다(2026-12-27). 시험은 날짜를 직접 준다
+    function compute(today) {
+        const kst       = today || new Date(Date.now() + 9 * 3600000);
+        const day       = today ? startOfDay(today) : new Date(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate());
         const y         = day.getFullYear();
         const easter    = easterDate(y);
         const ashWed    = addDays(easter, -46);
@@ -614,10 +616,10 @@ const CHURCH_DATA = {
             year: "B년",
             date: "2027년 1월 3일",
             items: [
-                { role: "제1독서", ref: "예레미야 31:7-14" },
-                { role: "시편", ref: "시편 147:12-20" },
-                { role: "서신서", ref: "에페소 1:3-14" },
-                { role: "복음", ref: "요한 1:10-18" }
+                { role: "제1독서", ref: "이사야 60:1-6" },
+                { role: "시편", ref: "시편 72편" },
+                { role: "서신서", ref: "에페소 3:1-12" },
+                { role: "복음", ref: "마태 2:1-6" }
             ]
         },
         main: [
@@ -2113,7 +2115,7 @@ const CHURCH_DATA = {
                 pageId: "2026-05-31",
                 toc: [{ index: 0, label: "창세기에 담긴 삼위일체" }, { index: 2, label: "지성·의지·감정의 비유" }, { index: 4, label: "체험으로 만난 삼위일체 하느님" }, { index: 8, label: "삶 속에서 함께 일하시는 삼위일체 하느님" }],
                 title: "우리 안에서의 삼위의 움직임",
-                scripture: "창세 1:1-2:4상 / 시편 8 / 2고린 13:11-13 / 마태 28:16-22",
+                scripture: "창세 1:1-2:4상 / 시편 8 / 2고린 13:11-13 / 마태 28:16-20",
                 preacher: "이남호(사도요한) 사제",
                 source: { label: "원문 보기(네이버 블로그)", url: "https://m.blog.naver.com/brave9955/224301998494" },
                 quote: "우리의 마음은 하나이지만 셋이고 셋이지만 하나이듯이 하느님도 한 분이지만 세 위격을 지니고 있다는 것입니다.",
