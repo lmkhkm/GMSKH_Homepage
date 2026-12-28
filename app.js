@@ -4607,19 +4607,18 @@ const SundaysRenderer = {
 /* ── App bootstrap ───────────────────────────────────────── */
 // 누름 표시 — 아이폰은 손가락이 닿자마자 :active를 켜서, 스크롤하려고 손만 대도 줄이 회색으로 눌려 보였다(2026-12-28).
 // 닿은 뒤 잠깐은 .no-press로 표시를 미루고, 그 사이 밀기 시작하면 손을 뗄 때까지 켜지 않는다.
-// 톡 누르고 떼면 :active가 뜰 틈이 없어 누른 느낌 없이 넘어갔다. .is-pressed로 바로 칠하고, KEEP만큼은 보인 뒤에 넘어간다.
+// 톡 누르고 떼면 :active가 뜰 틈이 없어 .is-pressed로 바로 칠하고 곧 부드럽게 지운다. 이 표시를 보이려고 이동을 늦추지 않는다(애플 방식, 같은 날 사용자 선택).
 const TapFeedback = {
     HOLD: 100,   // 이만큼 머무르면 누른 것으로 본다(ms)
     SLOP: 6,     // 이만큼 움직이면 미는 것으로 본다(px)
-    KEEP: 50,   // 넘어가기 전에 눌린 모습을 적어도 이만큼 보인다(ms)
-    _els: [], _timer: 0, _x: 0, _y: 0, _moved: false, _scrolledAt: -1e9, _shownAt: 0, _clear: 0,
+    KEEP: 120,   // 손을 뗀 뒤 눌린 색을 두는 시간(ms). 이동은 기다리지 않는다
+    _els: [], _timer: 0, _x: 0, _y: 0, _moved: false, _scrolledAt: -1e9, _clear: 0,
     _mark(on) { this._els.forEach(el => el.classList.toggle('no-press', on)); },
     _press(on) { this._els.forEach(el => el.classList.toggle('is-pressed', on)); },
     _show() {
         clearTimeout(this._timer);
         this._mark(false);
         this._press(true);
-        this._shownAt ||= performance.now();
     },
     _reset() {
         clearTimeout(this._timer);
@@ -4627,14 +4626,8 @@ const TapFeedback = {
         this._mark(false);
         this._press(false);
         this._els = [];
-        this._shownAt = 0;
     },
-    // 다른 쪽으로 가는 링크는 새 쪽이 뜰 때까지, 나머지는 잠깐만 눌린 모습을 둔다
-    _leaving(link) {
-        return link?.origin === location.origin && !link.target && !link.hasAttribute('download')
-            && link.pathname + link.search !== location.pathname + location.search;
-    },
-    _hide() { clearTimeout(this._timer); this._moved = true; this._mark(true); this._press(false); this._shownAt = 0; },
+    _hide() { clearTimeout(this._timer); this._moved = true; this._mark(true); this._press(false); },
     init() {
         const on = (type, fn) => document.addEventListener(type, fn, { capture: true, passive: true });
         on('touchstart', event => {
@@ -4661,17 +4654,7 @@ const TapFeedback = {
         on('touchend', () => {
             if (this._moved || !this._els.length) return;
             this._show();
-            this._clear = setTimeout(() => this._reset(), this._els.some(el => this._leaving(el)) ? 1500 : 180);
-        });
-        // 다른 처리기가 이미 맡은 누름은 건드리지 않게 맨 마지막에 본다
-        window.addEventListener('click', event => {
-            const link = event.target.closest?.('a[href]');
-            if (!this._shownAt || event.defaultPrevented || !this._els.includes(link) || !this._leaving(link)
-                || event.metaKey || event.ctrlKey || event.shiftKey) return;
-            const wait = this.KEEP - (performance.now() - this._shownAt);
-            if (wait <= 0) return;
-            event.preventDefault();
-            setTimeout(() => location.assign(link.href), wait);
+            this._clear = setTimeout(() => this._reset(), this.KEEP);
         });
         // 뒤로 돌아왔을 때 눌린 채로 남지 않게 한다
         window.addEventListener('pageshow', () => this._reset());
