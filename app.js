@@ -1666,16 +1666,17 @@ const ClergyRenderer = {
         const { intro, closing } = CHURCH_DATA.philosophy;
         const { vision, motto } = CHURCH_DATA.info;
         const dm = CHURCH_DATA.dioceseMotto || {};
+        const mottoEl = document.getElementById('philosophy-motto');
+        if (mottoEl) mottoEl.textContent = motto;
         el.innerHTML = `
+            <div class="philosophy-intro">
+                ${intro.map(p => `<p>${p}</p>`).join('')}
+            </div>
             <dl class="church-mottoes">
                 <div><dt>교구 표어</dt><dd>${vision}</dd>${dm.theme ? `
                     <dd class="church-motto-theme">${dm.theme}</dd>` : ''}${dm.verse ? `
-                    <dd class="church-motto-verse">“${dm.verse.text}”<cite>${dm.verse.ref}</cite></dd>` : ''}</div>
-                <div><dt>교회 표어</dt><dd>${motto}</dd></div>
-            </dl>
-            <div class="philosophy-intro">
-                ${intro.map(p => `<p>${p}</p>`).join('')}
-            </div>`;
+                    <dd class="church-motto-verse">“${dm.verse.text}” <cite>${dm.verse.ref}</cite></dd>` : ''}</div>
+            </dl>`;
         const end = document.getElementById('philosophy-closing');
         if (end && closing) end.innerHTML = `<div class="philosophy-closing"><p>${closing}</p></div>`;
     }
@@ -4597,7 +4598,7 @@ const SundaysRenderer = {
 const TapFeedback = {
     HOLD: 100,   // 이만큼 머무르면 누른 것으로 본다(ms)
     SLOP: 6,     // 이만큼 움직이면 미는 것으로 본다(px)
-    KEEP: 100,   // 넘어가기 전에 눌린 모습을 적어도 이만큼 보인다(ms)
+    KEEP: 50,   // 넘어가기 전에 눌린 모습을 적어도 이만큼 보인다(ms)
     _els: [], _timer: 0, _x: 0, _y: 0, _moved: false, _scrolledAt: -1e9, _shownAt: 0, _clear: 0,
     _mark(on) { this._els.forEach(el => el.classList.toggle('no-press', on)); },
     _press(on) { this._els.forEach(el => el.classList.toggle('is-pressed', on)); },
