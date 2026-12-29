@@ -448,6 +448,7 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
         word-break: keep-all;
     }
     #main-nav .nav-mega a.nav-mega-head { color: var(--md-primary); font-weight: 700; }
+    #main-nav .nav-mega a.is-current { color: var(--heading); font-weight: 700; }
     #main-nav .nav-mega a:hover { color: var(--text); background: color-mix(in srgb, var(--md-primary) 8%, transparent); }
     .nav-mega a:focus-visible { outline-color: var(--point); outline-offset: -3px; }
 }
@@ -1630,9 +1631,9 @@ html[data-theme="dark"] .lit-current-tag {
 #main-nav :is(.nav-link:hover, .nav-item:hover > .nav-link, .nav-link.active) {
     color: var(--md-primary);
 }
-/* PC 머리글의 지금 쪽: 밑줄 대신 옅은 알약 */
+/* PC 머리글의 지금 쪽: 밑줄 대신 쪽 안 목차와 같은 회백 알약과 굵기(2026-12-29) */
 @media (min-width: 769px) {
-    #main-nav .nav-link.active { height: 2.5rem; border-radius: var(--radius-pill); background: var(--cream); }
+    #main-nav .nav-link.active { height: 2.5rem; border-radius: var(--radius-pill); background: var(--green-light); font-weight: 600; }
 }
 html:not(.is-pointing) #main-nav .nav-menu-trigger:focus-visible {
     color: var(--heading);
@@ -2478,7 +2479,7 @@ html[data-theme="dark"] .home-about-photo { filter: brightness(0.9); }
 
 /* ── Bus Chips ──────────────────────────────────────────── */
 .bus-list {
-    display: inline-flex;
+    display: flex;
     flex-wrap: wrap;
     gap: 0.35rem;
     margin-top: 0.45rem;
@@ -2772,7 +2773,7 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
 .liturgy-guide:not(.liturgy-guide--brand) .section-eyebrow { color: var(--season-ink, var(--season)); }
 .liturgy-guide .liturgy-inner-quote    { border-left-color: var(--season); }
 /* 예배 페이지: 구조 요소와 순서 번호는 무채색, 전례색은 절기 표시에만. 번호 면에 금색을 칠하면 갈색으로 보인다(2026-12-25 사용자 지적) */
-.liturgy-guide--brand .liturgy-inner-quote { border-left-color: var(--md-primary); }
+.liturgy-guide--brand .liturgy-inner-quote { border-left-color: var(--gold); }
 .liturgy-guide .liturgy-card           { border-left-color: var(--season); }
 .liturgy-guide:not(.liturgy-guide--brand) .resource-link { color: var(--season-ink, var(--season)); }
 .liturgy-guide .check-icon             { color: var(--season-ink, var(--season)); }
@@ -2835,7 +2836,8 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
         padding: 2rem 2.25rem;
     }
     .newcomer-visit .info-card h3 { grid-column: 1 / 3; grid-row: 1; margin: 0; }
-    .newcomer-visit .btn-next { grid-column: 3; grid-row: 1; justify-self: end; margin-top: 0; }
+    /* .btn-next--go의 가운데 맞춤보다 점수가 높아야 카드 오른쪽 선에 맞는다(2026-12-29) */
+    .newcomer-visit .info-card .btn-next--go { grid-column: 3; grid-row: 1; justify-self: end; margin-top: 0; }
     .newcomer-visit .info-row {
         grid-row: 2;
         flex-direction: column;
@@ -3120,6 +3122,8 @@ html[data-theme="dark"] .liturgy-season-badge.is-white .season-name { color: var
     word-break: keep-all;
     overflow-wrap: break-word;
 }
+/* 교회력 절기 카드: 남는 높이를 줄마다 나눠 가지면 카드마다 날짜 줄 높이가 달라진다. 위부터 차례로 쌓는다(2026-12-29) */
+.season-cards .resource-desc { flex-grow: 0; }
 .resource-link { color: var(--md-primary); font-size: var(--fs-md); font-weight: 700; letter-spacing: 0.01em; }
 
 /* 휴대폰: 예배 페이지의 링크 카드는 「아이콘 · 이름 · 설명 · 화살표」 한 줄 목록으로 줄인다 */
@@ -3969,6 +3973,8 @@ html[data-theme="dark"] .lectionary-card-label { color: color-mix(in srgb, var(-
     letter-spacing: -0.005em;
 }
 .story-value-text + .story-value-text { margin-top: 0.65rem; }
+/* 인용으로 끝나는 카드의 아래 여백을 다른 카드와 같게 한다(2026-12-29) */
+.story-value-text + .quote-block:last-child { margin-bottom: 0; }
 .story-value-text a,
 .logo-ref-text a { color: var(--point); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 
@@ -5181,6 +5187,19 @@ html:has(.gc-page-nav) .liturgy-section[id] { scroll-margin-top: var(--section-p
 }
 @media (hover: hover) { .menu-sitemap-title:hover { color: var(--theme); } }
 .menu-sitemap-list { list-style: none; }
+/* 전체 메뉴의 지금 쪽: 이름 옆에 작은 글자로 알린다. 굵기만으로는 접힌 휴대폰 메뉴에서 어느 줄인지 알 수 없었다(2026-12-29).
+   면을 칠하면 누른 자국처럼 보이므로 글자만 쓴다. 하위 쪽이면 휴대폰에서 접힌 동안만 묶음 이름 옆에 보인다. 화면 낭독기는 aria-current로 읽는다. */
+.menu-sitemap a[aria-current] { color: var(--heading); }
+.menu-sitemap-list a[aria-current] { font-weight: 700; }
+.menu-sitemap a[aria-current="page"]::after {
+    content: "지금 보는 곳";
+    content: "지금 보는 곳" / "";
+    margin-left: 0.5rem;
+    color: var(--text-muted);
+    font-size: var(--fs-label);
+    font-weight: 500;
+    letter-spacing: 0;
+}
 .menu-sitemap-toggle, .menu-overlay-logo { display: none; }
 .menu-overlay-foot { flex-shrink: 0; padding: 0.75rem 1.25rem; }
 .nav-theme-toggle {
@@ -6786,12 +6805,19 @@ html[data-theme="dark"] .children-rhythm-grid .section-eyebrow { color: var(--he
     .menu-sitemap-list { display: none; grid-column: 1 / -1; padding-bottom: 0.75rem; }
     .menu-sitemap-toggle[aria-expanded="true"] + .menu-sitemap-list { display: block; }
     .menu-sitemap-list li a { display: flex; align-items: center; min-height: 44px; margin: 0 -0.5rem; padding: 0 0.75rem; color: var(--text); font-size: 1.0625rem; }
-    /* 지금 보는 쪽은 바탕을 칠하지 않고 굵은 글자로만 알린다. 회색 바탕은 방금 누른 자국이 남은 것처럼 보였다(2026-12-25 사용자 지적) */
-    .menu-sitemap a[aria-current] { color: var(--heading); }
+    /* 지금 보는 쪽은 바탕을 칠하지 않고 글자로만 알린다. 회색 바탕은 방금 누른 자국이 남은 것처럼 보였다(2026-12-25 사용자 지적) */
+    .menu-sitemap-group:has(> .menu-sitemap-toggle[aria-expanded="false"]) > a[aria-current="true"]::after {
+        content: "지금 보는 곳";
+        content: "지금 보는 곳" / "";
+        margin-left: 0.5rem;
+        color: var(--text-muted);
+        font-size: var(--fs-label);
+        font-weight: 500;
+        letter-spacing: 0;
+    }
     /* 누른 뒤 남는 hover가 바탕을 칠하거나 글자를 밀지 않게 한다 */
     @media (hover: hover) { .menu-overlay .menu-sitemap-list li a:hover { padding-left: 0.75rem; } }
     @media (hover: hover) { .menu-overlay .menu-sitemap-list li a:not(.is-going, :active):hover { background: none; } }
-    .menu-sitemap-list a[aria-current] { font-weight: 700; }
     /* 누름 표시는 옅은 회색 하나만 쓴다(2026-12-25 사용자 지적 「번쩍 깜박거리면서 눌려」). 손을 뗀 뒤 is-going이 붙기까지 바탕이 비면 깜박이므로 잠깐 늦게 지운다 */
     .menu-overlay :is(.menu-sitemap-title, .menu-sitemap-list li a, .menu-results-list li a, .menu-overlay-logo, .menu-sitemap-toggle, .menu-overlay-close),
     #main-nav #nav-menu-trigger { transition: background-color 0.12s linear 0.12s; }
