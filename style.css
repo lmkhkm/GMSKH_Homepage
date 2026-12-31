@@ -1817,14 +1817,27 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
 /* 휴대폰 홈은 제목·소개·그림을 하위 쪽 첫 화면과 같은 높이에 둔다. 스와이프로 넘겨도 그림이 오르내리지 않는다.
    그래서 제목은 한 줄, 예배 시각과 버튼은 그림 아래다(2026-12-12 사용자 지시). */
 @media (max-width: 799px) {
-    .home .hero-content { display: flex; flex-direction: column; gap: 0; }
+    /* 제목부터 이전 안내까지 흰 카드 하나로 묶는다. 폭과 사이는 아래 구역 카드와 같다(2026-12-31 사용자 확정 1안) */
+    .home .hero { background: var(--cream); }
+    .home .hero-content { grid-template-areas: "title" "sub" "image" "note" "visit" "notice"; gap: 0; max-width: none; padding-block: 0.75rem clamp(0.5rem, 1.4vw, 0.875rem); padding-inline: clamp(1rem, 3vw, 1.5rem); }
+    .home .hero-content::before {   /* 흰 카드. 칸마다 따로 칠하면 이음새에 가는 선이 비친다 */
+        content: "";
+        grid-area: 1 / 1 / 7 / 2;
+        border-radius: 28px;
+        background: var(--white);
+    }
+    .home .hero-content > *, .home-hero-copy > * { position: relative; z-index: 1; }
+    .home .hero h1 { grid-area: title; padding-top: 1.75rem; }
+    .home .hero-sub, html[lang="en"] .home .hero h1 { padding-inline: 1rem; }
+    html[lang="en"] .home .hero h1 { white-space: normal; }   /* 단어 중간에서 끊기지 않게 */
+    .home .hero-sub { grid-area: sub; }
+    .home .hero-illustration.home-hero-image { width: calc(100% - 2rem); margin: 1.25rem 1rem 0; border-radius: 16px; }   /* 카드 안 사진은 글 선에 맞추고 모서리를 둥글린다 */
     .home-hero-copy { display: contents; }
     .home .hero h1 { max-width: none; margin: 0; font-size: min(2rem, 8.2vw); line-height: calc(2rem * var(--lh-tight)); white-space: nowrap; }
     .home .hero-sub { margin-top: 0.65rem; line-height: var(--lh-body); }
-    .home-hero-image { margin-top: 1rem; max-width: 25rem; align-self: center; }
-    .home-hero-visit { order: 1; margin-top: 1.1rem; text-align: center; }
-    #hero-notice { order: 2; }
-    .home-hero-visit .home-actions, .home-hero-notice { max-width: 25rem; }   /* 그림과 같은 폭 */
+    .home-hero-visit { grid-area: visit; margin-top: 0.75rem; padding-inline: 1rem; text-align: center; }
+    #hero-notice { grid-area: notice; margin-bottom: 1.25rem; padding-inline: 1rem; }
+    .home-hero-visit .home-actions, .home-hero-notice { max-width: 25rem; }
 }
 
 
@@ -1839,7 +1852,7 @@ html[data-theme="dark"] .hero-illustration { filter: brightness(0.9); }   /* 어
     background: transparent;
     scroll-margin-top: var(--nav-h);
 }
-.home main > .hero + .section { padding-top: clamp(1.25rem, 3.5vw, 2.25rem); }
+@media (min-width: 800px) { .home main > .hero + .section { padding-top: clamp(1.25rem, 3.5vw, 2.25rem); } }   /* 휴대폰은 첫 카드와 다른 카드 사이 간격을 같게 둔다 */
 /* 홈 모서리 체계(2026-12-12): 카드·첫 그림 28px, 카드 안 상자 14px(동심), 버튼 알약. 떠 있는 둥근 머리글은 사용자가 거절(#1335~#1338 되돌림) */
 .home .hero-illustration { border-radius: 28px; }
 .home main > .section > .container {
