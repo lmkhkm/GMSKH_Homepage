@@ -499,6 +499,8 @@ html:not([data-view]) .viewbtn{visibility:hidden}
   .item > .body{display:block;padding:0 20px 14px}
   .item > .news-in{display:none}
   .score img{break-inside:avoid}
+  /* 인쇄로 바뀌는 순간 「서서히 나타나기」가 다시 시작되면 투명한 첫 장면이 찍혀 예배 순서가 백지가 된다(2027-01-02) */
+  .view{animation:none!important}
 }
   </style>
 </head>
@@ -556,7 +558,7 @@ html:not([data-view]) .viewbtn{visibility:hidden}
     </div>
     <div class="vbody" id="viewerBody"><div id="viewerPages"></div></div>
   </dialog>
-  <script src="../data.js?v=8327d30"></script>
+  <script src="../data.js?v=6f00380"></script>
   <script>
   // Cloudflare 통계(app.js Analytics와 같은 설정 사용). 실패해도 주보 화면에는 영향 없음.
   (() => { try { const c = CHURCH_DATA.analytics, t = c && c.tokens[location.hostname]; if (!t) return;
